@@ -1,7 +1,7 @@
 name: 错误报告
 description: 如果你找到了一个错误，且通读手册后认为这并非作者本意，则可于此报告
 title: "[Bug]: "
-labels: [ Bug ]
+labels: [ bug ]
 body:
   - type: markdown
     attributes:

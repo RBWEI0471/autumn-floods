@@ -1,7 +1,7 @@
 name: 功能建议
 description: 想要新的内容理应在此提议，理论上，这会使整合包的提议页面更加丰富多彩
 title: "[功能]: "
-labels: ["功能建议"]
+labels: [ enhancement ]
 body:
   - type: markdown
     attributes:
