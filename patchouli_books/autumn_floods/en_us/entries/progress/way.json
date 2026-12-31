@@ -1,0 +1,73 @@
+{
+  "advancement": "homo:xinwu",
+  "secret": true,
+  "name": "道术",
+  "icon": "hexcasting:scroll",
+  "category": "patchouli:progress",
+  "sortnum": 3,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "成型的咒术流传于世上，也流向没有心的生灵。$(br2)它不知道应该向谁诉说，也不知何时应缄默不言。$(br2)但真正的咒法能为真理辩护，也能与灵魂共同生长。$(br2)他使创作的心灵永垂不朽，领会的意识得到最高的幸福。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:runtime_escape",
+      "anchor": "hexcasting:runtime_escape",
+      "input": "",
+      "output": "any",
+      "text": "将下一个 iota 直接返回，而不运行。$(br2)类似于$(l:patterns/elements#hexcasting:escape)$(action)考察/$，但在$(l:patterns/elements#hexcasting:open_paren)$(action)内省/$中，深思自身写入列表，待列表运行时才生效。"
+    },
+    {
+      "type": "patchouli:manual_pattern",
+      "header": "hexcasting.action.hexcasting:open_paren",
+      "anchor": "hexcasting:open_paren",
+      "text": "将此后绘制的图案写入列表，而不运行，直至绘制$(l:patterns/elements#hexcasting:close_paren)$(action)反思/$。",
+      "patterns": {
+        "startdir": "WEST",
+        "signature": "qqq"
+      }
+    },
+    {
+      "type": "patchouli:manual_pattern",
+      "header": "hexcasting.action.hexcasting:close_paren",
+      "anchor": "hexcasting:close_paren",
+      "text": "结束$(l:patterns/elements#hexcasting:open_paren)$(action)内省/$，返回写成的列表。",
+      "patterns": {
+        "startdir": "EAST",
+        "signature": "eee"
+      }
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:write",
+      "anchor": "hexcasting:write",
+      "input": "any",
+      "output": "",
+      "text": "将 any 写入副手的物品，替换原有内容；法术书与咒术笔记写入当前页。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:read",
+      "anchor": "hexcasting:read",
+      "input": "",
+      "output": "any",
+      "text": "返回副手物品中所存的 iota，没有则为 null；法术书与咒术笔记读取当前页。若副手没有合适的物品，则改用施法的手。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:halt",
+      "anchor": "hexcasting:halt",
+      "text": "直至上一处边界为止，停止咒术的运行；若没有边界，则全部停止并清空栈。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:eval",
+      "anchor": "hexcasting:eval",
+      "input": "pattern | [pattern]",
+      "output": "many",
+      "text": "设立边界后运行图案列表，返回运行结果。接受单个可执行 iota 时也将运行。"
+    }
+  ]
+}

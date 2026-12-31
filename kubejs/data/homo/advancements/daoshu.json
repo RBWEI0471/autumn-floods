@@ -1,0 +1,13 @@
+{
+  "parent": "homo:xinwu",
+  "criteria": {
+    "judged": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "judged"
+    ]
+  ]
+}

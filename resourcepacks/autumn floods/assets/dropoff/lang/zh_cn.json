@@ -1,5 +1,5 @@
 {
-  "dropoff.dump_nearby" : "将物品全部转移至附近容器中",
+  "dropoff.dump_nearby" : "将物品无序转移至附近容器中",
   "dropoff.quick_stack" : "将物品快速堆叠至附近容器中",
   "dropoff.key.dump": "Dump",
   "dropoff.key.deposit": "Deposit",

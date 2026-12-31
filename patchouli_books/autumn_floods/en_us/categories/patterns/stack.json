@@ -1,0 +1,8 @@
+{
+  "secret": true,
+  "name": "栈操作",
+  "icon": "minecraft:textures/item/book.png",
+  "description": "$(o)        断竹，续竹。$(br2)$(br)        飞土，逐宍。/$",
+  "parent": "patchouli:patterns",
+  "sortnum": 0
+}

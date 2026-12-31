@@ -1,0 +1,97 @@
+{
+  "advancement": "homo:daoshu",
+  "secret": true,
+  "name": "装饰",
+  "icon": "hexcasting:scroll",
+  "category": "patchouli:items",
+  "sortnum": 2,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "咒术运行时会带上施法者意识的颜色。构筑光源在夜间发出的辉芒，哨卫巡弋时留下的轨迹，乃至施法粒子的色泽，都由这个颜色决定。绘彩可以安全地改变它。$(br2)绘彩是凝聚了特定颜色的小块结晶。施放内化绘彩，便会将施法者意识的颜色永久更换为手中绘彩所携的颜色。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "九种单色绘彩各以一种矿物为原料：红石、铜锭、金锭、绿宝石、海晶砂粒、青金石、紫水晶碎片、石英与煤，对应九种颜色。$(br2)灵魂闪光绘彩的颜色取自施法者自身，每个人得到的都独一无二。手持灵魂闪光绘彩右击某些生物，可以从中萃取出那种生物所对应的绘彩，消耗一个。$(br2)能够萃取的共七种：鹦鹉、美西螈、猫、雪傀儡、海豚、狐狸与豹猫。"
+    },
+    {
+      "type": "patchouli:crafting_multi",
+      "heading": "绘彩",
+      "recipes": [
+        "minecraft:kjs/hexcasting_dye_colorizer_red",
+        "minecraft:kjs/hexcasting_dye_colorizer_orange",
+        "minecraft:kjs/hexcasting_dye_colorizer_yellow",
+        "minecraft:kjs/hexcasting_dye_colorizer_green",
+        "minecraft:kjs/hexcasting_dye_colorizer_cyan",
+        "minecraft:kjs/hexcasting_dye_colorizer_blue",
+        "minecraft:kjs/hexcasting_dye_colorizer_purple",
+        "minecraft:kjs/hexcasting_dye_colorizer_white",
+        "minecraft:kjs/hexcasting_dye_colorizer_black",
+        "minecraft:kjs/hexcasting_uuid_colorizer",
+        "minecraft:kjs/hexcasting_default_colorizer",
+        "minecraft:kjs/hexcasting_ancient_colorizer"
+      ],
+      "text": "空无绘彩不带任何特殊颜色，使用后意识的颜色便会重置为初始状态。远古绘彩以火把花为原料，色调古旧而沉稳。"
+    },
+    {
+      "type": "patchouli:crafting_multi",
+      "heading": "卷轴",
+      "recipes": [
+        "hexcasting:scroll_small",
+        "hexcasting:scroll_medium",
+        "hexcasting:scroll"
+      ],
+      "text": "卷轴可以存储或展示一个图案，挂在墙上便成为装饰性的实体。对挂在墙上的卷轴使用紫水晶粉，可以令其显示笔顺。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "minecraft:kjs/hexcasting_scroll_paper",
+      "text": "纸卷轴是轻薄的建材，质感近似裱糊的纸面，适合用来装饰墙壁与天花板。切石机中可与远古纸卷轴相互转换。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "minecraft:kjs/hexcasting_edified_wood",
+      "text": "以紫水晶粉右击一棵樱花树苗，树苗便会在瞬间长成一棵启迪树。启迪树高大挺拔，树叶有晶紫、砂蓝、晶黄三种，每棵树随机长出其中一种。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "hexcasting:slate_block",
+      "text": "紫水晶、石板等材料还可以制作多种装饰性方块，配方见后。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "minecraft:kjs/hexcasting_amethyst_bricks",
+      "recipe2": "minecraft:kjs/hexcasting_amethyst_tiles"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "minecraft:kjs/hexcasting_slate_bricks",
+      "recipe2": "minecraft:kjs/hexcasting_slate_tiles"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "minecraft:kjs/hexcasting_slate_bricks_small",
+      "recipe2": "minecraft:kjs/hexcasting_slate_pillar"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "minecraft:kjs/hexcasting_slate_amethyst_bricks",
+      "recipe2": "minecraft:kjs/hexcasting_slate_amethyst_tiles"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "minecraft:kjs/hexcasting_slate_amethyst_bricks_small",
+      "recipe2": "minecraft:kjs/hexcasting_slate_amethyst_pillar"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "minecraft:kjs/hexcasting_quenched_allay_bricks",
+      "recipe2": "minecraft:kjs/hexcasting_quenched_allay_tiles"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "minecraft:kjs/hexcasting_amethyst_sconce"
+    }
+  ]
+}

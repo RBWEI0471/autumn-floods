@@ -1,0 +1,257 @@
+{
+  "advancement": "homo:zhouye",
+  "secret": true,
+  "name": "实体",
+  "icon": "minecraft:andesite",
+  "category": "patchouli:patterns",
+  "sortnum": 0,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:get_caster",
+      "anchor": "hexcasting:get_caster",
+      "input": "",
+      "output": "entity | null",
+      "text": "返回施法者。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:print",
+      "anchor": "hexcasting:print",
+      "input": "any",
+      "output": "any",
+      "text": "向施法者揭示栈顶的 iota。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:entity_pos/eye",
+      "anchor": "hexcasting:entity_pos/eye",
+      "input": "entity",
+      "output": "vec",
+      "text": "返回指定实体的眼部位置。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:entity_pos/foot",
+      "anchor": "hexcasting:entity_pos/foot",
+      "input": "entity",
+      "output": "vec",
+      "text": "返回指定实体的足部位置。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:raye",
+      "anchor": "homo:raye",
+      "input": "",
+      "output": "entity | null",
+      "text": "返回施法者视线触及的实体。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:rayb",
+      "anchor": "homo:rayb",
+      "input": "",
+      "output": "vec | null",
+      "text": "返回施法者视线触及的方块的坐标。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:get_entity_look",
+      "anchor": "hexcasting:get_entity_look",
+      "input": "entity",
+      "output": "vec",
+      "text": "返回指定实体视线方向上的单位向量。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:head",
+      "anchor": "homo:head",
+      "input": "entity",
+      "output": "vec",
+      "text": "返回垂直于指定实体视线，并指向其头部的单位向量。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:get_hand",
+      "anchor": "homo:get_hand",
+      "output": "bool",
+      "text": "判断本次施法用手是否为主手。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:get_hand_slot",
+      "anchor": "homo:get_hand_slot",
+      "output": "num",
+      "text": "返回施法者主手物品的$(l:patterns/storage#homo:slot)槽位/$。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:slot_name",
+      "anchor": "homo:slot_name",
+      "input": "num",
+      "output": "str | null",
+      "text": "返回$(l:patterns/storage#homo:slot)指定槽位/$物品的命名空间。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:slot_count",
+      "anchor": "homo:slot_count",
+      "input": "num",
+      "output": "num | null",
+      "text": "返回$(l:patterns/storage#homo:slot)指定槽位/$的物品数量。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:slot_nbt",
+      "anchor": "homo:slot_nbt",
+      "input": "num",
+      "output": "dict | null",
+      "text": "返回$(l:patterns/storage#homo:slot)指定槽位/$物品的数据。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexal:health",
+      "anchor": "hexal:health",
+      "input": "entity",
+      "output": "num",
+      "text": "返回指定实体的剩余生命值。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:entity_name",
+      "anchor": "homo:entity_name",
+      "input": "entity",
+      "output": "str",
+      "text": "返回指定实体的命名空间。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:entity_nbt",
+      "anchor": "homo:entity_nbt",
+      "input": "entity",
+      "output": "dict",
+      "text": "返回指定实体的数据。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:get_tag",
+      "anchor": "homo:get_tag",
+      "input": "entity | num | vec | str | mote",
+      "output": "[str]",
+      "text": "$(br)返回目标的全部标签。目标可以是物品实体、指定槽位的物品、坐标处的方块、指定命名空间的物品或指定物元。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:has_tag",
+      "anchor": "homo:has_tag",
+      "input": "entity | num | vec | str | mote, str",
+      "output": "bool",
+      "text": "$(br)判断目标是否带有指定标签。目标可以是物品实体、指定槽位的物品、坐标处的方块、指定命名空间的物品或指定物元。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:get_entity_velocity",
+      "anchor": "hexcasting:get_entity_velocity",
+      "input": "entity",
+      "output": "vec",
+      "text": "返回指定实体的速度向量，单位为格 / tick。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:get_entity_height",
+      "anchor": "hexcasting:get_entity_height",
+      "input": "entity",
+      "output": "num",
+      "text": "返回指定实体的身高。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexal:armour",
+      "anchor": "hexal:armour",
+      "input": "entity",
+      "output": "num",
+      "text": "返回指定实体的护甲值。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexal:toughness",
+      "anchor": "hexal:toughness",
+      "input": "entity",
+      "output": "num",
+      "text": "返回指定实体的盔甲韧性。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:get_media",
+      "anchor": "hexcasting:get_media",
+      "input": "",
+      "output": "num",
+      "text": "返回等效于当前施法总可用值的媒质量，单位为紫水晶粉。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:shift",
+      "anchor": "homo:shift",
+      "input": "entity",
+      "output": "bool",
+      "text": "判断指定玩家是否处于潜行状态。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:ride_bool",
+      "anchor": "homo:ride_bool",
+      "input": "entity",
+      "output": "bool",
+      "text": "判断指定实体是否处于骑乘或被骑乘状态。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:mind",
+      "anchor": "homo:mind",
+      "input": "num",
+      "output": "bool",
+      "text": "判断施法者是否正按住 num 对应的按键，num 为 0 ~ 9 的整数。各数对应的按键须先在控制设置中绑定。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:flight/can_fly",
+      "anchor": "hexcasting:flight/can_fly",
+      "input": "entity",
+      "output": "bool",
+      "text": "判断指定玩家是否拥有$(l:patterns/spells/entity#hexcasting:flight/range)$(action)隐士之飞行/$或$(l:patterns/spells/entity#hexcasting:flight/time)$(action)旅者之飞行/$给予的飞行。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:entity_age",
+      "anchor": "homo:entity_age",
+      "input": "entity",
+      "output": "num",
+      "text": "返回指定实体的存在时间，单位为 tick。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexal:mote/villager/level/get",
+      "anchor": "hexal:mote/villager/level/get",
+      "input": "entity",
+      "output": "num",
+      "text": "返回指定村民的熟练度。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexal:mote/trade/get",
+      "anchor": "hexal:mote/trade/get",
+      "input": "entity",
+      "output": "list",
+      "text": "返回指定村民所有的交易。每条为 [材料, 产物]；材料是一至两个 [物品, 数量] 组成的列表，产物是一个 [物品, 数量]。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:titrate",
+      "anchor": "homo:titrate",
+      "input": "entity → [str]$(br)entity, str",
+      "output": "dict | null",
+      "text": "$(br)返回指定实体身上全部状态效果的命名空间；若给出效果的命名空间，则返回该效果的剩余时长与等级，时长单位为 tick，等级自 0 起。"
+    }
+  ]
+}

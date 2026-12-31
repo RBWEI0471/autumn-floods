@@ -1,0 +1,23 @@
+{
+  "advancement": "hexcasting:enlightenment",
+  "secret": true,
+  "name": "流转",
+  "icon": "minecraft:nautilus_shell",
+  "category": "patchouli:patterns/great_spells",
+  "sortnum": 8,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:focus",
+      "anchor": "homo:focus",
+      "input": "entity, vec | num | entity",
+      "output": "",
+      "text": "根据第二个参数的类型，以不同的方式改变指定实体的速度。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "若为 vec，则令速度转向该向量的方向，速率不变。$(br2)若为 entity，则交换两个实体的速度。$(br2)若为 num，则将速度暂存并归零，num tick 后返还。暂存期间再次施放，则将此时的速度一并存入，并以新延迟为准。"
+    }
+  ]
+}

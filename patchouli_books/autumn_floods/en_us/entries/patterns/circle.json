@@ -1,0 +1,176 @@
+{
+  "advancement": "hexcasting:opened_eyes",
+  "secret": true,
+  "name": "代行",
+  "icon": "minecraft:lodestone",
+  "category": "patchouli:patterns",
+  "sortnum": 6,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "代行施法类似于修普诺斯之策略，新开进程时并不改变施法者，但具有专属的施法环境。除去元运行外，还有两种方式：法术环与咒灵。$(br2)$(l:items/spellcircles)$(thing)法术环/$是固定在世界中的回路，启动之后，媒质波沿途运行石板上的图案。而咒灵由媒质构成，写入一列图案后自行施法，施法范围与媒质消耗都从它自身算起。"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "咒灵",
+      "text": "弹射式咒灵在与方块或实体碰撞时施放咒术，随即消散；循环式咒灵默认静止，每 tick 施放咒术，一次施法至多召唤一个咒灵。同一施法者的全部咒灵每 tick 合计施法至多 10 次，超出则顺延。$(br2)召唤咒灵时需要分配 num 份紫水晶粉充入媒质库，用于施法与维持自身，维持每 tick 消耗 50 点，暂停期间则不消耗；媒质耗尽或发生事故时消散。召唤咒灵时，其将继承当前进程的$(l:patterns/memory#hexcasting:write/local)$(thing)渡鸦之思/$。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexal:wisp/summon/projectile",
+      "anchor": "hexal:wisp/summon/projectile",
+      "input": "[pattern], vec.1, vec.2, num",
+      "output": "",
+      "text": "在 vec.1 处召唤一个咒灵，施法范围为 4 格。沿 vec.2 的方向飞行，速率为 vec.2 的模长，碰撞时运行图案列表。初始栈依次为咒灵和碰撞的实体或方块坐标。消耗 (num + vec.2 模长²) * 10,000 点媒质。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexal:wisp/summon/ticking",
+      "anchor": "hexal:wisp/summon/ticking",
+      "input": "[pattern], vec, num",
+      "output": "",
+      "text": "在坐标处召唤一个咒灵，施法范围为 8 格。每 tick 运行一次图案列表。首次运行时，初始栈中只有咒灵，此后每个进程都接续上一次的栈与$(l:patterns/memory#hexcasting:write/local)$(thing)渡鸦之思/$。消耗 (num + 1) * 10,000 点媒质。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexal:wisp/consume",
+      "anchor": "hexal:wisp/consume",
+      "input": "entity",
+      "output": "",
+      "text": "拆解指定的咒灵，返还其剩余媒质的 95%%。由咒灵施放时，返还的媒质存入媒质库，由施法者施放时，返还的媒质只能抵扣本次施法中随后的消耗。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexal:wisp/self",
+      "anchor": "hexal:wisp/self",
+      "input": "",
+      "output": "entity",
+      "text": "由咒灵施放时，返回咒灵自身。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexal:wisp/media",
+      "anchor": "hexal:wisp/media",
+      "input": "",
+      "output": "num",
+      "text": "由咒灵施放时，返回自身媒质库中剩余的媒质，单位为紫水晶粉。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexal:wisp/hex",
+      "anchor": "hexal:wisp/hex",
+      "input": "entity",
+      "output": "[any]",
+      "text": "返回指定咒灵携带的图案列表，不受施法范围限制。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexal:wisp/move/target/set",
+      "anchor": "hexal:wisp/move/target/set",
+      "input": "vec",
+      "output": "",
+      "text": "由循环式咒灵施放时，令其向 vec 移动，直至抵达，再次施放则更换目的地，不受施法范围限制。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexal:wisp/trigger/move",
+      "anchor": "hexal:wisp/trigger/move",
+      "input": "",
+      "output": "",
+      "text": "由循环式咒灵施放时，将其下一次施法推迟，直至抵达$(l:patterns/circle#hexal:wisp/move/target/set)$(action)目的地/$。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexal:wisp/trigger/tick",
+      "anchor": "hexal:wisp/trigger/tick",
+      "input": "num",
+      "output": "",
+      "text": "由循环式咒灵施放时，推迟其下一次施法，时长为 num，单位为 tick。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexal:wisp/move/speed/set",
+      "anchor": "hexal:wisp/move/speed/set",
+      "input": "num",
+      "output": "",
+      "text": "由循环式咒灵施放时，将其最大飞行速率设为 num，单位为格 / tick。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexal:wisp/move/speed/get",
+      "anchor": "hexal:wisp/move/speed/get",
+      "input": "",
+      "output": "num",
+      "text": "由循环式咒灵施放时，返回其设定的最大飞行速率，单位为格 / tick。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:wisp_view",
+      "anchor": "homo:wisp_view",
+      "input": "entity | null",
+      "output": "",
+      "text": "共享指定循环式咒灵的视野；若给出 null，或按住 Shift、受伤、超出视距，则解除。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:phase",
+      "anchor": "homo:phase",
+      "input": "entity, bool",
+      "output": "",
+      "text": "若 bool 为 True，则令指定的循环式咒灵能够穿过方块；若为 False，则解除。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:split_soul",
+      "anchor": "homo:split_soul",
+      "input": "[pattern], num, [num | mote]",
+      "output": "",
+      "text": "召唤一个生命值为 num 的意识，代行图案列表。列表中的物品依次作为其主手、副手与七格背包，取自槽位或物元，null 代表留空，运行完成后意识散去，归还物品。消耗 num * 50,000 点媒质。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:circle/impetus_pos",
+      "anchor": "hexcasting:circle/impetus_pos",
+      "input": "",
+      "output": "vec",
+      "text": "返回法术环中促动石的坐标。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:circle/impetus_dir",
+      "anchor": "hexcasting:circle/impetus_dir",
+      "input": "",
+      "output": "vec",
+      "text": "返回促动石朝向的单位向量。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:circle/bounds/min",
+      "anchor": "hexcasting:circle/bounds/min",
+      "input": "",
+      "output": "vec",
+      "text": "返回法术环范围内 x、y、z 最小的边角坐标。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:circle/bounds/max",
+      "anchor": "hexcasting:circle/bounds/max",
+      "input": "",
+      "output": "vec",
+      "text": "返回法术环范围内 x、y、z 最大的边角坐标。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:assign_jar",
+      "anchor": "homo:assign_jar",
+      "input": "vec →$(br)vec, 0 → num$(br)vec, num.1, num.2",
+      "output": "",
+      "text": "$(br2)指派坐标处的板岩罐作为法术环的副手与背包；若给出编号，则检视或整理罐中的格子。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "仅给出 vec 时，指派该处的板岩罐，再次指派则替换。此用法只能由法术环施放。板岩罐共有 27 格，编号从 1 到 27，法术可以从中取用物品；其中一格可标记为副手格，格中物品即为法术环的副手。$(br)$(li)若给出 vec 与 0，则返回副手格的编号，若未标记，则返回 0。$(li)若给出两个非零编号，则互换两格物品。$(li)若两个编号中仅一个为 0，则将另一格标记为副手格。$(li)若两个编号均为 0，则清除副手格标记。"
+    }
+  ]
+}

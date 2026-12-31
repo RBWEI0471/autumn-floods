@@ -1,0 +1,70 @@
+{
+  "advancement": "homo:zhouye",
+  "secret": true,
+  "name": "心物",
+  "icon": "minecraft:elytra",
+  "category": "patchouli:progress",
+  "sortnum": 2,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "   心灵是能动的，$(br)   也是不朽的。$(br2)   永不脱离自身，$(br)   因而永不休止。$(br2)   他拖曳沉重的肉体，$(br)   逃离坚实的地面，$(br2)   最后再度飞到起点，$(br)   证成上下一致的奥秘。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:construct_vec",
+      "anchor": "hexcasting:construct_vec",
+      "input": "num.1, num.2, num.3",
+      "output": "vec",
+      "text": "组成向量 (num.1, num.2, num.3)。"
+    },
+    {
+      "type": "patchouli:manual_pattern",
+      "op_id": "hexcasting:number",
+      "anchor": "Numbers",
+      "input": "",
+      "output": "num",
+      "text": "通过图案绘制数字一共有两种可用的方法。",
+      "patterns": [
+        {
+          "startdir": "SOUTH_EAST",
+          "signature": "aqaa"
+        },
+        {
+          "startdir": "NORTH_EAST",
+          "signature": "dedd",
+          "q": 3
+        }
+      ]
+    },
+    {
+      "type": "patchouli:text",
+      "text": "首先，绘制左页两图案中的一种，默认数值为 0。然后，每一画相对于上一画的$(italic)方向/$会以对应方式修改该数值。$(li)前方：加 1$(li)左前方：加 5$(li)右前方：加 10$(li)左后方：乘 2$(li)右后方：除以 2$(br)顺时针绘制，也即左页右图，会在绘制完成后取相反数，如左图逆时针绘制则不取。$(p)绘制完成后会返回对应数。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:add",
+      "anchor": "hexcasting:add",
+      "input": "num | vec, num | vec",
+      "output": "num | vec",
+      "text": "$(br)$(li)若为两个数，返回其和。$(li)若为两个向量，将对应分量相加。$(li)若为数和向量，将向量的每个分量与该数相加。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:mul",
+      "anchor": "hexcasting:mul",
+      "input": "num | vec, num | vec",
+      "output": "num | vec",
+      "text": "$(br)$(li)若为两个数，返回其积。$(li)若为两个向量，返回其点积。$(li)若为数和向量，将向量的每个分量与该数相乘。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:add_motion",
+      "anchor": "hexcasting:add_motion",
+      "input": "entity, vec",
+      "output": "",
+      "text": "推动指定实体，将 vec 叠加到其速度上。消耗 vec 模长² * 2,000 点媒质；本次施法中再次驱动同一实体时，每次额外消耗 2,000 点。"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "advancement": "hexcasting:root",
+  "secret": true,
+  "name": "昼夜",
+  "icon": "minecraft:ender_eye",
+  "category": "patchouli:progress",
+  "sortnum": 1,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "对于最完美的事物的知识是从眼睛开始的。白天和黑夜的区别、月份和星球的运行产生了关于时间的知识，并引起我们去研究整体的性质。$(br2)这样我们就赢得了咒法；这个世界的伟业，从来没有，也永不会再有比咒法更伟大的东西。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:entity_pos/eye",
+      "anchor": "hexcasting:entity_pos/eye",
+      "input": "entity",
+      "output": "vec",
+      "text": "返回指定实体的眼部位置。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:swap",
+      "anchor": "hexcasting:swap",
+      "input": "any.1, any.2",
+      "output": "any.2, any.1",
+      "text": "交换栈顶的两个元素。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:conjure_light",
+      "anchor": "hexcasting:conjure_light",
+      "input": "vec",
+      "output": "",
+      "text": "在坐标处构筑一个光源。"
+    }
+  ]
+}

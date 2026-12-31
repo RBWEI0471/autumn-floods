@@ -1,0 +1,19 @@
+{
+  "advancement": "hexcasting:enlightenment",
+  "secret": true,
+  "name": "冲刺",
+  "icon": "minecraft:ender_eye",
+  "category": "patchouli:patterns/great_spells",
+  "sortnum": 5,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:kcit",
+      "anchor": "homo:kcit",
+      "input": "vec",
+      "output": "",
+      "text": "将坐标处的方块运行时间减少 1 tick，并有 1/64 的概率触发随机刻，消耗 10 点媒质。"
+    }
+  ]
+}

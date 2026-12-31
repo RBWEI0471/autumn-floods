@@ -1,0 +1,29 @@
+{
+  "advancement": "hexcasting:enlightenment",
+  "secret": true,
+  "name": "剥离",
+  "icon": "hexcasting:quenched_allay_shard",
+  "category": "patchouli:patterns/great_spells",
+  "sortnum": 0,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:enlightenment",
+      "anchor": "homo:enlightenment",
+      "input": "entity, vec",
+      "output": "",
+      "text": "将意识从神经中解放，升华至永恒。$(br2)首次施放需要 922 京，即 9.22 × 10¹⁸ 点媒质。"
+    },
+    {
+      "type": "patchouli:brainsweep",
+      "recipe": "hexcasting:brainsweep/quench_allay",
+      "text": "将一个悦灵淬炼进紫水晶块中，使其成为淬灵晶块，消耗 100,000 点媒质。$(br2)它们对于音乐的反应已然昭示，随后被谱进永恒的旋律中，由我。"
+    },
+    {
+      "type": "patchouli:brainsweep",
+      "recipe": "hexcasting:brainsweep/budding_amethyst",
+      "text": "将一个村民的意识剥离进紫水晶块中，成为一块生长的媒质，消耗 100,000 点媒质。$(br2)我见证直接与中介来复往返，隔阂的自我诉说永恒的渴望；琳琅乐声此呼彼应，母岩逸散着幽微的光。"
+    }
+  ]
+}

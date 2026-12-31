@@ -1,0 +1,70 @@
+{
+  "advancement": "hexcasting:enlightenment",
+  "secret": true,
+  "name": "质道",
+  "icon": "hexcasting:quenched_allay_shard",
+  "category": "patchouli:items",
+  "sortnum": 3,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "构筑的光源是一团凝聚的意志，终究会消散。而淬灵晶锭的共鸣则能将其撕开，使光源的位置化为一道裂口——质道，并掉落一颗水晶花种子。$(br2)质道起初是沉寂的，靠近后才会正式开启。启动后大约每四秒外溢出一只咒灵。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "咒灵存在三百刻后自行消散，携带的媒质从十万点起始，随存在的时间增长至二十五万。同一片区域内至多同时游荡二十只，满额时暂停释放。$(br2)而如果以咒法的石材与纸卷搭成瓶状结构，将质道密封其中，便能得到一只容量无限的媒质之瓶。搭好结构后按下按钮，整个结构清空，得到的瓶起初是空的。$(br2)但只要放在背包中，它每秒回复相当于十个紫水晶粉的媒质。一个世界只能做出一次。"
+    },
+    {
+      "type": "patchouli:multiblock",
+      "name": "玻璃中心包围的方块即为质道",
+      "multiblock": {
+        "pattern": [
+          [
+            "   ",
+            " A ",
+            "   "
+          ],
+          [
+            "BBB",
+            "BCB",
+            "BBB"
+          ],
+          [
+            "PSP",
+            "S_S",
+            "PSP"
+          ],
+          [
+            "QFQ",
+            "FGF",
+            "QFQ"
+          ],
+          [
+            "TST",
+            "S0S",
+            "TST"
+          ],
+          [
+            "HHH",
+            "HHH",
+            "HHH"
+          ]
+        ],
+        "mapping": {
+          "A": "minecraft:polished_blackstone_button[face=floor]",
+          "B": "minecraft:polished_blackstone_slab[type=bottom]",
+          "C": "minecraft:chiseled_polished_blackstone",
+          "P": "hexcasting:slate_pillar[axis=y]",
+          "S": "hexcasting:scroll_paper",
+          "Q": "hexcasting:slate_amethyst_pillar[axis=y]",
+          "F": "minecraft:glass",
+          "G": "hexal:slipway",
+          "T": "hexcasting:slate_amethyst_tiles",
+          "H": "minecraft:polished_blackstone"
+        },
+        "symmetrical": true
+      }
+    }
+  ]
+}

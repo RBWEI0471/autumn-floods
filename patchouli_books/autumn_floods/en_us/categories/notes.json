@@ -1,0 +1,7 @@
+{
+  "secret": true,
+  "name": "笔记",
+  "icon": "hexcasting:textures/item/lore_fragment.png",
+  "description": "琥珀与昆虫都没什么可贵，只是人们在振翅的刹那看见了时与风。$(br2)$(br)这就是真理，确凿无疑的真理。$(br2)$(br)可你还在文字中寻找什么？",
+  "sortnum": 3
+}

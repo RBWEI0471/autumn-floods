@@ -1,0 +1,19 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.yhy.autumnfloods.mixin.time",
+  "compatibilityLevel": "JAVA_17",
+  "refmap": "autumnfloods.refmap.json",
+  "mixins": [
+    "LevelTimeMixin", "ServerLevelTimeAccess", "ServerLevelTimeMixin",
+    "EntityTimeMixin", "LivingTimeMixin", "PlayerTimeMixin", "GameModeTimeMixin",
+    "BlockStateTimeMixin", "ServerTimeMixin", "ForgeTimeMixin",
+    "ChunkCacheTimeMixin", "ScheduledTimeMixin", "ScheduledServerTimeMixin"
+  ],
+  "client": [
+    "ClientLevelTimeMixin", "MinecraftTimeMixin", "ParticleTimeMixin", "TextureTimeMixin",
+    "SoundTimeMixin", "BlockEntityRenderTimeMixin", "EntityRenderTimeMixin",
+    "LevelRenderTimeMixin", "HandRenderTimeMixin"
+  ],
+  "injectors": { "defaultRequire": 1 }
+}

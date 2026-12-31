@@ -1,0 +1,23 @@
+{
+  "advancement": "hexcasting:enlightenment",
+  "secret": true,
+  "name": "升华",
+  "icon": "minecraft:totem_of_undying",
+  "category": "patchouli:patterns/great_spells",
+  "sortnum": 1,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:infinite",
+      "anchor": "homo:infinite",
+      "input": "entity",
+      "output": "",
+      "text": "升华指定实体，接管其生命，消耗 64,000 点媒质。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "当指定实体下一次受到伤害时，记录其数值，不能少于 1 点。$(br2)此后 6 秒内，禁止其生命值与最大生命值的改变，仅当受到伤害时，以记录值为伤害，生命值与最大生命值随实际损失减少。升华结束后，还原最大生命值。"
+    }
+  ]
+}

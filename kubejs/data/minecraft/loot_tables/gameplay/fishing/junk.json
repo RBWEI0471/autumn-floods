@@ -25,7 +25,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "'minecraft:golden_carrot'",
+          "name": "minecraft:golden_carrot",
           "weight": 10
         },
         {

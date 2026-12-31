@@ -1,17 +1,8 @@
 {
   "parent": "hexcasting:y_u_no_cast_angy",
   "criteria": {
-    "health_used": {
-      "conditions": {
-        "health_used": {
-          "min": 0.99
-        },
-        "mojang_i_am_begging_and_crying_please_add_an_entity_health_criterion": {
-          "max": 0.01,
-          "min": 2.2250738585072014E-308
-        }
-      },
-      "trigger": "hexcasting:overcast"
+    "brainsweep": {
+      "trigger": "minecraft:impossible"
     }
   },
   "display": {
@@ -31,7 +22,7 @@
   },
   "requirements": [
     [
-      "health_used"
+      "brainsweep"
     ]
   ],
   "sends_telemetry_event": true

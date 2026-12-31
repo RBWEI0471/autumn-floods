@@ -1,0 +1,29 @@
+{
+  "name": "序章",
+  "icon": "minecraft:heart_of_the_sea",
+  "category": "patchouli:progress",
+  "sortnum": 0,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "   公无渡河，公竟渡河！$(br2)$(br)   堕河而死，其奈公何？"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:get_caster",
+      "anchor": "hexcasting:get_caster",
+      "input": "",
+      "output": "entity | null",
+      "text": "返回施法者。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:print",
+      "anchor": "hexcasting:print",
+      "input": "any",
+      "output": "any",
+      "text": "向施法者揭示栈顶的 iota。"
+    }
+  ]
+}

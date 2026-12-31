@@ -1,0 +1,19 @@
+{
+  "advancement": "homo:zhouye",
+  "secret": true,
+  "name": "教程 - 昼夜",
+  "icon": "minecraft:target",
+  "category": "patchouli:notes",
+  "sortnum": 2,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "探知中的图案只是发问，图案名下的记号就是发问的格式：箭头左侧是它问的东西，右侧就是回答。$(br2)譬如$(l:patterns/information#homo:block_id)$(action)地势之纯化/$记作 vec → str，因为要先有一处位置才问得出那里的方块叫什么，把位置给他，他就要给你一段文本，那里的方块在造出来时取的什么名字，就放到了你的栈上。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "凡这些位置，文本之类，从它们都是一个对象的角度来看，纵然来源与用途各不相同，但进了栈里，就只算作一份信息，即 iota。$(br2)要问的对象，问出的结果，由于类型不一样，问的方式与所能问出的东西也就不一样，由此 iota 又分出许多类型来。$(br2)若问错了对象，法术就一定要把出错这事告诉你，让你去改；或者有时问得不错，但得到的结果没什么可说的，就单单得到一个 null。"
+    }
+  ]
+}

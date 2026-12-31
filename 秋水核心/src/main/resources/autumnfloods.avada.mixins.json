@@ -1,0 +1,17 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.yhy.autumnfloods.mixin.avada",
+  "compatibilityLevel": "JAVA_17",
+  "refmap": "autumnfloods.refmap.json",
+  "plugin": "com.yhy.autumnfloods.mixin.avada.AvadaMixinPlugin",
+  "mixins": [
+    "ServerAvadaMixin",
+    "EntityAvadaMixin",
+    "LivingAvadaMixin",
+    "SynchedDataAvadaMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

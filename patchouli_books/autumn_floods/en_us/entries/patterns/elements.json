@@ -1,0 +1,173 @@
+{
+  "advancement": "homo:daoshu",
+  "secret": true,
+  "name": "元素",
+  "icon": "minecraft:jukebox",
+  "category": "patchouli:patterns",
+  "sortnum": 5,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "patchouli:manual_pattern",
+      "header": "hexcasting.action.hexcasting:open_paren",
+      "anchor": "hexcasting:open_paren",
+      "text": "将此后绘制的图案写入列表，而不运行，直至绘制$(l:patterns/elements#hexcasting:close_paren)$(action)反思/$。",
+      "patterns": {
+        "startdir": "WEST",
+        "signature": "qqq"
+      }
+    },
+    {
+      "type": "patchouli:manual_pattern",
+      "header": "hexcasting.action.hexcasting:close_paren",
+      "anchor": "hexcasting:close_paren",
+      "text": "结束$(l:patterns/elements#hexcasting:open_paren)$(action)内省/$，返回写成的列表。",
+      "patterns": {
+        "startdir": "EAST",
+        "signature": "eee"
+      }
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:reflect",
+      "anchor": "homo:reflect",
+      "input": "",
+      "output": "",
+      "text": "将所在列表中此后的非图案 iota 直接返回，而不运行。其间的图案照常运行，内层运行的列表不受影响。"
+    },
+    {
+      "type": "patchouli:manual_pattern",
+      "header": "hexcasting.action.hexcasting:escape",
+      "anchor": "hexcasting:escape",
+      "text": "将下一个图案直接返回，而不运行。",
+      "patterns": {
+        "startdir": "WEST",
+        "signature": "qqqaw"
+      }
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:runtime_escape",
+      "anchor": "hexcasting:runtime_escape",
+      "input": "",
+      "output": "any",
+      "text": "将下一个 iota 直接返回，而不运行。$(br2)类似于$(l:patterns/elements#hexcasting:escape)$(action)考察/$，但在$(l:patterns/elements#hexcasting:open_paren)$(action)内省/$中，深思自身写入列表，待列表运行时才生效。"
+    },
+    {
+      "type": "patchouli:manual_pattern",
+      "header": "hexcasting.action.hexcasting:undo",
+      "anchor": "hexcasting:undo",
+      "text": "移除$(l:patterns/elements#hexcasting:open_paren)$(action)内省/$中最后写入列表的 iota。若列表为空，则退出内省。",
+      "patterns": {
+        "startdir": "EAST",
+        "signature": "eeedw"
+      }
+    },
+    {
+      "type": "patchouli:manual_pattern",
+      "anchor": "homo:unquote",
+      "op_id": "homo:unquote",
+      "text": "暂时解除$(l:patterns/elements#hexcasting:open_paren)$(action)内省/$状态，直至绘制$(l:patterns/elements#homo:requote)$(action)反观/$。$(br2)其间初始栈为空。",
+      "header": "hexcasting.action.homo:unquote",
+      "patterns": [
+        {
+          "startdir": "NORTH_EAST",
+          "signature": "aqqq"
+        }
+      ]
+    },
+    {
+      "type": "patchouli:pattern",
+      "anchor": "homo:requote",
+      "op_id": "homo:requote",
+      "text": "将$(l:patterns/elements#homo:unquote)$(action)内化/$期间栈中剩余的全部 iota 依次写入列表，然后继续$(l:patterns/elements#hexcasting:open_paren)$(action)内省/$。$(br2)栈与$(l:patterns/memory#hexcasting:write/local)$(thing)渡鸦之思/$均还原至内化之前。",
+      "header": "hexcasting.action.homo:requote"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:read_into_parens",
+      "anchor": "hexcasting:read_into_parens",
+      "input": "",
+      "output": "",
+      "text": "在$(l:patterns/elements#hexcasting:open_paren)$(action)内省/$中，将副手物品中的 iota 写入列表。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:open_n_parens",
+      "anchor": "hexcasting:open_n_parens",
+      "input": "num",
+      "output": "",
+      "text": "开始 num 层$(l:patterns/elements#hexcasting:open_paren)$(action)内省/$，须绘制 num 次$(l:patterns/elements#hexcasting:close_paren)$(action)反思/$才能结束。除最后一次外，这些反思均写入列表。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:close_all_parens",
+      "anchor": "hexcasting:close_all_parens",
+      "input": "",
+      "output": "num, list",
+      "text": "结束全部$(l:patterns/elements#hexcasting:open_paren)$(action)内省/$，返回其层数与写成的列表。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:probe",
+      "anchor": "homo:probe",
+      "input": "",
+      "output": "str | null",
+      "text": "试探下一个运行的图案：若其发生事故，则取消事故，将栈还原至该图案运行之前，然后返回事故的文本；否则返回 null。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:stack/size",
+      "anchor": "homo:stack/size",
+      "input": "",
+      "output": "num",
+      "text": "返回栈中 iota 的数量，列表仅计为 1。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:stack/all_size",
+      "anchor": "homo:stack/all_size",
+      "input": "",
+      "output": "num",
+      "text": "返回栈中 iota 的总量，栈的上限以此为准。列表计为 1 加上其中各元素的总量。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:thanatos",
+      "anchor": "hexcasting:thanatos",
+      "output": "num",
+      "text": "返回本次施法尚能运行的图案数量，初始为 100,000。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:grid",
+      "anchor": "homo:grid",
+      "input": "num",
+      "output": "",
+      "text": "将施法者咒术网格的缩放设为 num，默认值为 1，数值越大则网格越密。"
+    },
+    {
+      "advancement": "hexcasting:opened_eyes",
+      "type": "patchouli:pattern",
+      "op_id": "homo:roulette",
+      "anchor": "homo:roulette",
+      "input": "num.1, num.2, list",
+      "output": "bool",
+      "text": "以媒质为押注，进行一局俄罗斯轮盘。于弹巢中装入 num.2 发子弹，待图案列表运行完毕，扣动扳机，返回是否击发。若未击发，则赢得相应的媒质；若击发，则失去押注。"
+    },
+    {
+      "advancement": "hexcasting:opened_eyes",
+      "type": "patchouli:text",
+      "text": "弹巢共六膛，仅转动一次；每次施法仅能进行一局。赌本为 num.1 与本局盈亏之和，单位为紫水晶粉；开局不消耗媒质，击发时才扣除押注。$(br2)扣动扳机时，若栈顶为数，则取走并以其为押注，否则以全部赌本为押注，均不超过施法者所有的媒质。若未击发，则赢得 押注 * num.2 / (6 - num.2)，仅能在本次施法中使用。"
+    },
+    {
+      "advancement": "hexcasting:opened_eyes",
+      "type": "patchouli:pattern",
+      "op_id": "homo:silence",
+      "anchor": "homo:silence",
+      "input": "",
+      "output": "",
+      "text": "取消本次施法的全部施法音效，法术效果自身的声音不受影响。"
+    }
+  ]
+}

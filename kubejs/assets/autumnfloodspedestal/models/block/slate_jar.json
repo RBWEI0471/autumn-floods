@@ -1,0 +1,612 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "autumnfloodspedestal:block/slate_jar_body",
+    "body": "autumnfloodspedestal:block/slate_jar_body",
+    "rim": "autumnfloodspedestal:block/slate_jar_rim",
+    "foot": "autumnfloodspedestal:block/slate_jar_foot",
+    "inner": "autumnfloodspedestal:block/slate_jar_inner"
+  },
+  "elements": [
+    {
+      "name": "tier_1",
+      "from": [
+        1.5,
+        0,
+        1.5
+      ],
+      "to": [
+        14.5,
+        2,
+        14.5
+      ],
+      "faces": {
+        "up": {
+          "texture": "#foot"
+        },
+        "down": {
+          "texture": "#foot"
+        },
+        "north": {
+          "texture": "#foot"
+        },
+        "south": {
+          "texture": "#foot"
+        },
+        "east": {
+          "texture": "#foot"
+        },
+        "west": {
+          "texture": "#foot"
+        }
+      }
+    },
+    {
+      "name": "tier_2",
+      "from": [
+        4.0,
+        2,
+        4.0
+      ],
+      "to": [
+        12.0,
+        4,
+        12.0
+      ],
+      "faces": {
+        "up": {
+          "texture": "#foot"
+        },
+        "down": {
+          "texture": "#foot"
+        },
+        "north": {
+          "texture": "#foot"
+        },
+        "south": {
+          "texture": "#foot"
+        },
+        "east": {
+          "texture": "#foot"
+        },
+        "west": {
+          "texture": "#foot"
+        }
+      }
+    },
+    {
+      "name": "tier_3",
+      "from": [
+        3.0,
+        4,
+        3.0
+      ],
+      "to": [
+        13.0,
+        6,
+        13.0
+      ],
+      "faces": {
+        "up": {
+          "texture": "#body"
+        },
+        "down": {
+          "texture": "#body"
+        },
+        "north": {
+          "texture": "#body"
+        },
+        "south": {
+          "texture": "#body"
+        },
+        "east": {
+          "texture": "#body"
+        },
+        "west": {
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "tier_4_north",
+      "from": [
+        1.25,
+        6,
+        1.25
+      ],
+      "to": [
+        14.75,
+        11.5,
+        4.0
+      ],
+      "faces": {
+        "up": {
+          "texture": "#body"
+        },
+        "down": {
+          "texture": "#body"
+        },
+        "north": {
+          "texture": "#body"
+        },
+        "south": {
+          "texture": "#inner"
+        },
+        "east": {
+          "texture": "#body"
+        },
+        "west": {
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "tier_4_south",
+      "from": [
+        1.25,
+        6,
+        12.0
+      ],
+      "to": [
+        14.75,
+        11.5,
+        14.75
+      ],
+      "faces": {
+        "up": {
+          "texture": "#body"
+        },
+        "down": {
+          "texture": "#body"
+        },
+        "north": {
+          "texture": "#inner"
+        },
+        "south": {
+          "texture": "#body"
+        },
+        "east": {
+          "texture": "#body"
+        },
+        "west": {
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "tier_4_west",
+      "from": [
+        1.25,
+        6,
+        4.0
+      ],
+      "to": [
+        4.0,
+        11.5,
+        12.0
+      ],
+      "faces": {
+        "up": {
+          "texture": "#body"
+        },
+        "down": {
+          "texture": "#body"
+        },
+        "west": {
+          "texture": "#body"
+        },
+        "east": {
+          "texture": "#inner"
+        }
+      }
+    },
+    {
+      "name": "tier_4_east",
+      "from": [
+        12.0,
+        6,
+        4.0
+      ],
+      "to": [
+        14.75,
+        11.5,
+        12.0
+      ],
+      "faces": {
+        "up": {
+          "texture": "#body"
+        },
+        "down": {
+          "texture": "#body"
+        },
+        "east": {
+          "texture": "#body"
+        },
+        "west": {
+          "texture": "#inner"
+        }
+      }
+    },
+    {
+      "name": "tier_5_north",
+      "from": [
+        1.75,
+        11.5,
+        1.75
+      ],
+      "to": [
+        14.25,
+        13,
+        4.0
+      ],
+      "faces": {
+        "up": {
+          "texture": "#body"
+        },
+        "down": {
+          "texture": "#body"
+        },
+        "north": {
+          "texture": "#body"
+        },
+        "south": {
+          "texture": "#inner"
+        },
+        "east": {
+          "texture": "#body"
+        },
+        "west": {
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "tier_5_south",
+      "from": [
+        1.75,
+        11.5,
+        12.0
+      ],
+      "to": [
+        14.25,
+        13,
+        14.25
+      ],
+      "faces": {
+        "up": {
+          "texture": "#body"
+        },
+        "down": {
+          "texture": "#body"
+        },
+        "north": {
+          "texture": "#inner"
+        },
+        "south": {
+          "texture": "#body"
+        },
+        "east": {
+          "texture": "#body"
+        },
+        "west": {
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "tier_5_west",
+      "from": [
+        1.75,
+        11.5,
+        4.0
+      ],
+      "to": [
+        4.0,
+        13,
+        12.0
+      ],
+      "faces": {
+        "up": {
+          "texture": "#body"
+        },
+        "down": {
+          "texture": "#body"
+        },
+        "west": {
+          "texture": "#body"
+        },
+        "east": {
+          "texture": "#inner"
+        }
+      }
+    },
+    {
+      "name": "tier_5_east",
+      "from": [
+        12.0,
+        11.5,
+        4.0
+      ],
+      "to": [
+        14.25,
+        13,
+        12.0
+      ],
+      "faces": {
+        "up": {
+          "texture": "#body"
+        },
+        "down": {
+          "texture": "#body"
+        },
+        "east": {
+          "texture": "#body"
+        },
+        "west": {
+          "texture": "#inner"
+        }
+      }
+    },
+    {
+      "name": "tier_6_north",
+      "from": [
+        2.75,
+        13,
+        2.75
+      ],
+      "to": [
+        13.25,
+        14.5,
+        4.0
+      ],
+      "faces": {
+        "up": {
+          "texture": "#inner"
+        },
+        "down": {
+          "texture": "#inner"
+        },
+        "north": {
+          "texture": "#inner"
+        },
+        "south": {
+          "texture": "#inner"
+        },
+        "east": {
+          "texture": "#inner"
+        },
+        "west": {
+          "texture": "#inner"
+        }
+      }
+    },
+    {
+      "name": "tier_6_south",
+      "from": [
+        2.75,
+        13,
+        12.0
+      ],
+      "to": [
+        13.25,
+        14.5,
+        13.25
+      ],
+      "faces": {
+        "up": {
+          "texture": "#inner"
+        },
+        "down": {
+          "texture": "#inner"
+        },
+        "north": {
+          "texture": "#inner"
+        },
+        "south": {
+          "texture": "#inner"
+        },
+        "east": {
+          "texture": "#inner"
+        },
+        "west": {
+          "texture": "#inner"
+        }
+      }
+    },
+    {
+      "name": "tier_6_west",
+      "from": [
+        2.75,
+        13,
+        4.0
+      ],
+      "to": [
+        4.0,
+        14.5,
+        12.0
+      ],
+      "faces": {
+        "up": {
+          "texture": "#inner"
+        },
+        "down": {
+          "texture": "#inner"
+        },
+        "west": {
+          "texture": "#inner"
+        },
+        "east": {
+          "texture": "#inner"
+        }
+      }
+    },
+    {
+      "name": "tier_6_east",
+      "from": [
+        12.0,
+        13,
+        4.0
+      ],
+      "to": [
+        13.25,
+        14.5,
+        12.0
+      ],
+      "faces": {
+        "up": {
+          "texture": "#inner"
+        },
+        "down": {
+          "texture": "#inner"
+        },
+        "east": {
+          "texture": "#inner"
+        },
+        "west": {
+          "texture": "#inner"
+        }
+      }
+    },
+    {
+      "name": "tier_7_north",
+      "from": [
+        0.5,
+        14.5,
+        0.5
+      ],
+      "to": [
+        15.5,
+        16,
+        3.0
+      ],
+      "faces": {
+        "up": {
+          "texture": "#rim"
+        },
+        "down": {
+          "texture": "#rim"
+        },
+        "north": {
+          "texture": "#rim"
+        },
+        "south": {
+          "texture": "#inner"
+        },
+        "east": {
+          "texture": "#rim"
+        },
+        "west": {
+          "texture": "#rim"
+        }
+      }
+    },
+    {
+      "name": "tier_7_south",
+      "from": [
+        0.5,
+        14.5,
+        13.0
+      ],
+      "to": [
+        15.5,
+        16,
+        15.5
+      ],
+      "faces": {
+        "up": {
+          "texture": "#rim"
+        },
+        "down": {
+          "texture": "#rim"
+        },
+        "north": {
+          "texture": "#inner"
+        },
+        "south": {
+          "texture": "#rim"
+        },
+        "east": {
+          "texture": "#rim"
+        },
+        "west": {
+          "texture": "#rim"
+        }
+      }
+    },
+    {
+      "name": "tier_7_west",
+      "from": [
+        0.5,
+        14.5,
+        3.0
+      ],
+      "to": [
+        3.0,
+        16,
+        13.0
+      ],
+      "faces": {
+        "up": {
+          "texture": "#rim"
+        },
+        "down": {
+          "texture": "#rim"
+        },
+        "west": {
+          "texture": "#rim"
+        },
+        "east": {
+          "texture": "#inner"
+        }
+      }
+    },
+    {
+      "name": "tier_7_east",
+      "from": [
+        13.0,
+        14.5,
+        3.0
+      ],
+      "to": [
+        15.5,
+        16,
+        13.0
+      ],
+      "faces": {
+        "up": {
+          "texture": "#rim"
+        },
+        "down": {
+          "texture": "#rim"
+        },
+        "east": {
+          "texture": "#rim"
+        },
+        "west": {
+          "texture": "#inner"
+        }
+      }
+    },
+    {
+      "name": "inside_floor",
+      "from": [
+        4.0,
+        9.5,
+        4.0
+      ],
+      "to": [
+        12.0,
+        10.5,
+        12.0
+      ],
+      "faces": {
+        "up": {
+          "texture": "#foot"
+        },
+        "down": {
+          "texture": "#foot"
+        }
+      }
+    }
+  ]
+}

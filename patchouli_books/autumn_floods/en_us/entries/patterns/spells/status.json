@@ -1,0 +1,119 @@
+{
+  "advancement": "homo:unlock/spell_3",
+  "autumnfloods:reveal": "homo:daoshu",
+  "name": "状态",
+  "icon": "minecraft:sculk_catalyst",
+  "category": "patchouli:patterns/spells",
+  "sortnum": 4,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:tags",
+      "anchor": "homo:tags",
+      "input": "entity, str, bool →$(br)entity, str, null",
+      "output": "bool",
+      "text": "$(br)为指定实体添加或移除名为 str 的标签，或判断其是否持有。True 添加，False 移除，null 返回是否持有。str 为空字符串时将标签改为发光效果。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:effect",
+      "anchor": "homo:effect",
+      "input": "entity.1, entity.2",
+      "output": "",
+      "text": "将 entity.1 的全部状态效果转移给 entity.2。消耗 100,000 点媒质。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:potion/weakness",
+      "anchor": "hexcasting:potion/weakness",
+      "input": "entity, num.1, num.2",
+      "output": "",
+      "text": "给予指定实体虚弱效果，持续时长为 num.1，单位为秒，等级为 num.2。消耗 num.1 * num.2² * 100 点媒质。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:potion/levitation",
+      "anchor": "hexcasting:potion/levitation",
+      "input": "entity, num",
+      "output": "",
+      "text": "给予指定实体漂浮效果，持续时长为 num，单位为秒。消耗 num * 100 点媒质。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:potion/wither",
+      "anchor": "hexcasting:potion/wither",
+      "input": "entity, num.1, num.2",
+      "output": "",
+      "text": "给予指定实体凋零效果，持续时长为 num.1，单位为秒，等级为 num.2。消耗 num.1 * num.2² * 100 点媒质。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:potion/poison",
+      "anchor": "hexcasting:potion/poison",
+      "input": "entity, num.1, num.2",
+      "output": "",
+      "text": "给予指定实体中毒效果，持续时长为 num.1，单位为秒，等级为 num.2。消耗 num.1 * num.2² * 100 点媒质。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:potion/slowness",
+      "anchor": "hexcasting:potion/slowness",
+      "input": "entity, num.1, num.2",
+      "output": "",
+      "text": "给予指定实体缓慢效果，持续时长为 num.1，单位为秒，等级为 num.2。消耗 num.1 * num.2² * 100 点媒质。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:potion/regeneration",
+      "anchor": "hexcasting:potion/regeneration",
+      "input": "entity, num.1, num.2",
+      "output": "",
+      "text": "给予指定实体再生效果，持续时长为 num.1，单位为秒，等级为 num.2。消耗 num.1 * num.2³ * 1,000 点媒质。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:potion/night_vision",
+      "anchor": "hexcasting:potion/night_vision",
+      "input": "entity, num",
+      "output": "",
+      "text": "给予指定实体夜视效果，持续时长为 num，单位为秒。消耗 num * 1,000 点媒质。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:potion/absorption",
+      "anchor": "hexcasting:potion/absorption",
+      "input": "entity, num.1, num.2",
+      "output": "",
+      "text": "给予指定实体伤害吸收效果，持续时长为 num.1，单位为秒，等级为 num.2。消耗 num.1 * num.2³ * 1,000 点媒质。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:potion/haste",
+      "anchor": "hexcasting:potion/haste",
+      "input": "entity, num.1, num.2",
+      "output": "",
+      "text": "给予指定实体急迫效果，持续时长为 num.1，单位为秒，等级为 num.2。消耗 num.1 * num.2³ * 1,000 点媒质。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:potion/strength",
+      "anchor": "hexcasting:potion/strength",
+      "input": "entity, num.1, num.2",
+      "output": "",
+      "text": "给予指定实体力量效果，持续时长为 num.1，单位为秒，等级为 num.2。消耗 num.1 * num.2³ * 1,000 点媒质。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:plague",
+      "anchor": "homo:plague",
+      "input": "[entity], bool",
+      "output": "",
+      "text": "令状态效果在列表中的生物之间传染，若 bool 为 True，则为正面效果；若为 False，则为负面效果。每个生物有一半概率受到传染，否则适应自身已有的一种效果。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "传染时，随机获得一种自身没有、而其他生物拥有的效果，其等级为各生物中的最高等级加一，时长为最长时长的一半。$(br2)适应时，随机一种自身效果的等级减一，时长加倍；若等级已是最低，则视为群体均已适应，列表中的所有生物移除这种效果。"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "hexcasting.action.homo:guard": "拒斥",
+  "hexcasting.action.homo:stop": "时停",
+  "hexcasting.action.homo:impression": "印象",
+  "hexcasting.action.homo:silence": "屏蔽",
+  "hexcasting.action.homo:phase": "虚化",
+  "hexcasting.action.homo:wisp_view": "凭依",
+  "hexcasting.action.homo:contract": "契约",
+  "hexcasting.mishap.invalid_value.class.ticking_wisp": "一个循环式咒灵",
+  "entity.autumnfloods.impression": "印象"
+}

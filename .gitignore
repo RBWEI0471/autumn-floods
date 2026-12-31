@@ -1,52 +1,49 @@
-**
-!.gitignore
-!.gitattributes
-!.README.md
-!manifest.json
-!modlist.html
-!.mods/
-!.mods/**
-!.github/
-!.github/**
-!.resourcepacks/
-!.resourcepacks/**
+# 仓库根目录就是游戏目录：只跟踪整合包内容，运行时产物一律忽略。
+/*
+!/.gitignore
+!/.gitattributes
+!/.github/
+!/README.md
+!/LICENSE
+!/manifest.json
+!/docs/
+!/config/
+!/defaultconfigs/
+!/kubejs/
+!/resourcepacks/
+!/patchouli_books/
+!/mods/
+!/options.txt
+!/journeymap/
+!/秋水核心/
 
-## Config
-!config/
-!config/hexdebug/server.toml
-!config/jade/plugins.json
-!config/jei/blacklist.cfg
-!config/chunkloaders-common.toml
-!config/fml.toml
-!config/hexcasting-client.toml
-!config/hexcasting-common.toml
-!config/hexoverpowered-common.toml
-!config/hexparse-common.toml
-!config/hextweaks.json
-!config/quark-common.toml
-!config/quickstack-client.toml
-!config/waystones-common.toml
+# 第三方模组靠 manifest.json 下载
+/mods/*
+!/mods/focus-2.0.0.jar
+!/mods/blackhand-2.0.0.jar
+!/mods/hexcellular-forge-1.20.1-1.0.3.1.jar
 
-## Defaultconfigs
-!defaultconfigs/
-!defaultconfigs/constructionwand-server.toml
-!defaultconfigs/hexal-server.toml
-!defaultconfigs/hexcasting-server.toml
-!defaultconfigs/moreiotas-server.toml
-!defaultconfigs/packingtape-server.toml
-!defaultconfigs/xptome-server.toml
+/resourcepacks/*
+!/resourcepacks/autumn floods/
+/patchouli_books/*
+!/patchouli_books/autumn_floods/
 
-## journeymap
-!journeymap/config/5.10
+# 旅行地图只带配置，不带地图数据
+/journeymap/*
+!/journeymap/config/
 
-## KubeJS
-!kubejs/assets
-!kubejs/assets/**
-!kubejs/client_scripts
-!kubejs/client_scripts/**
-!kubejs/data
-!kubejs/data/**
-!kubejs/server_scripts
-!kubejs/server_scripts/**
-!kubejs/startup_scripts
-!kubejs/startup_scripts/**
+# 游戏自动生成
+/config/autumnfloods-*
+/config/hex-spell-wheel*
+/config/jei/world/
+/config/jei/ingredient-list-mod-sort-order.ini
+/config/jei/recipe-category-sort-order.ini
+/kubejs/probe/
+/秋水核心/.gradle/
+/秋水核心/build/
+/秋水核心/run/
+
+*.log
+Thumbs.db
+desktop.ini
+.DS_Store

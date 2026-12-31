@@ -16,5 +16,6 @@
 
 	"hexcasting.mishap.invalid_unquote": "未先绘制内化。",
 	"hexcasting.mishap.invalid_key_type": "%s类型的iota不可用作键。",
-	"hexcasting.mishap.invalid_value.class.int_list": "一个数字列表"
+	"hexcasting.mishap.invalid_value.class.int_list": "一个数字列表",
+	"hexcasting.action.hexthings:make_range": "范限之提整"
 }

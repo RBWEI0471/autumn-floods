@@ -1,0 +1,116 @@
+{
+  "advancement": "homo:daoshu",
+  "secret": true,
+  "name": "逻辑",
+  "icon": "minecraft:observer",
+  "category": "patchouli:patterns/stack",
+  "sortnum": 5,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:if",
+      "anchor": "hexcasting:if",
+      "input": "bool, any.1, any.2",
+      "output": "any",
+      "text": "若 bool 为 True，则返回 any.1；若为 False，则返回 any.2。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:equals",
+      "anchor": "hexcasting:equals",
+      "input": "any.1, any.2",
+      "output": "bool",
+      "text": "判断 any.1 与 any.2 是否相等。$(br)比较数与向量时，允许 0.0001 的误差。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:bool_coerce",
+      "anchor": "hexcasting:bool_coerce",
+      "input": "any",
+      "output": "bool",
+      "text": "判断指定 iota 的真假：0、null、False、空列表、空字符串、空键值、零向量、全零矩阵、注释、无效 iota，以及已空的物元为 False；其余为 True。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "header": "hexcasting.action.book.hexcasting:bool_to_number",
+      "op_id": "hexcasting:abs",
+      "anchor": "hexcasting:abs",
+      "input": "bool",
+      "output": "num",
+      "text": "若 bool 为 True，则返回 1；若为 False，则返回 0。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:not",
+      "anchor": "hexcasting:not",
+      "input": "num | bool",
+      "output": "num | bool",
+      "text": "若为布尔值，则返回相反的布尔值；若为数，则返回其相反数减一。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:not_equals",
+      "anchor": "hexcasting:not_equals",
+      "input": "any.1, any.2",
+      "output": "bool",
+      "text": "判断 any.1 与 any.2 是否不相等。$(br)比较数与向量时，允许 0.0001 的误差。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:or",
+      "anchor": "hexcasting:or",
+      "input": "bool.1, bool.2",
+      "output": "bool",
+      "text": "判断 bool.1 与 bool.2 是否至少有一个为 True。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:and",
+      "anchor": "hexcasting:and",
+      "input": "bool.1, bool.2",
+      "output": "bool",
+      "text": "判断 bool.1 与 bool.2 是否均为 True。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:xor",
+      "anchor": "hexcasting:xor",
+      "input": "bool.1, bool.2",
+      "output": "bool",
+      "text": "判断 bool.1 与 bool.2 是否恰有一个为 True。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:greater",
+      "anchor": "hexcasting:greater",
+      "input": "num.1, num.2",
+      "output": "bool",
+      "text": "判断 num.1 是否大于 num.2。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:less",
+      "anchor": "hexcasting:less",
+      "input": "num.1, num.2",
+      "output": "bool",
+      "text": "判断 num.1 是否小于 num.2。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:greater_eq",
+      "anchor": "hexcasting:greater_eq",
+      "input": "num.1, num.2",
+      "output": "bool",
+      "text": "判断 num.1 是否大于或等于 num.2。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:less_eq",
+      "anchor": "hexcasting:less_eq",
+      "input": "num.1, num.2",
+      "output": "bool",
+      "text": "判断 num.1 是否小于或等于 num.2。"
+    }
+  ]
+}

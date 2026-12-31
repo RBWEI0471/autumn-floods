@@ -1,0 +1,96 @@
+{
+  "advancement": "homo:daoshu",
+  "secret": true,
+  "name": "元件",
+  "icon": "hexcasting:focus",
+  "category": "patchouli:items",
+  "sortnum": 1,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "咒术在施放的瞬间便已消散，图案画过不留痕迹。要将 iota 留存下来，就需要能够承载它的器物。我着手寻找合适的材质，逐一做出了下面这些。$(br2)覆有媒质的丝线柔韧而易于导引。我将媒质沿丝线的纹理写入，使之导引为固定的印记——这便是结念绳。初始状态下，结念绳中仅含一个虚指。结念绳一经写入便不可覆写，亦不可清除。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "结念绳写入之后便再不可改，用来调试并不方便。换用铜锭为骨架、黄金与媒质相融的材质，就是可以覆写的核心。$(br2)核心可用于合成。将一个写有内容的核心放入合成栏，副手另持一个核心，合成所得的核心中，放入核心的列表排在前面，副手核心的列表接在其后。而在讲台中放有书时，潜行并手持写有内容的核心右击讲台，核心中的图案会自动转录为书与笔，每十四行翻过一页。若潜行并手持空白的核心右击放有书的讲台，则将书中的内容读入核心。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "在结念绳和核心中存入图案列表，每次施放都要经由$(l:patterns/meta#hexcasting:eval)$(action)赫尔墨斯之策略/$来运行。于是，我设计出可以自行运行的版本。$(br2)缀品仿照核心的思路，以一点灵感的火花引线；造物则模仿唱片机的构造，将 iota 铭刻的痕迹重新放出。$(br2)写入图案列表之后，右键使用便会运行其中的咒术。将核心与缀品或造物相合成，核心中的图案列表便会复制给后者，若原先没有容量，则容量上限设为六十四万点。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "缀品和造物起初没有容量。二者的区别在于能源。缀品自带的媒质耗尽后必须重新充能，方可再次使用；造物则可以消耗施法者随身携带的媒质继续施法。$(br2)造物的图案首次写入时，注入的媒质量即为容量上限。此后再以造物的图案写入，新注入的媒质加在原有之上；若注入后的总量超过了原来的上限，上限便随之提高，否则不变。$(br2)而左击充能只将补充，不会提高上限。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "hexcasting:thought_knot",
+      "recipe2": "minecraft:kjs/hexcasting_focus"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "minecraft:kjs/hexcasting_trinket",
+      "recipe2": "hexcasting:artifact"
+    },
+    {
+      "type": "patchouli:multiblock",
+      "name": "法术书",
+      "multiblock": {
+        "pattern": [
+          [
+            "CXC",
+            "Z_Z",
+            "CXC"
+          ],
+          [
+            "Y_Y",
+            "_M_",
+            "Y_Y"
+          ],
+          [
+            "CXC",
+            "Z0Z",
+            "CXC"
+          ]
+        ],
+        "mapping": {
+          "C": "minecraft:chiseled_polished_blackstone",
+          "X": "hexcasting:slate_amethyst_pillar[axis=z]",
+          "Z": "hexcasting:slate_amethyst_pillar[axis=x]",
+          "Y": "hexcasting:slate_amethyst_pillar[axis=y]",
+          "M": "hexcasting:akashic_record"
+        },
+        "symmetrical": true
+      }
+    },
+    {
+      "type": "patchouli:text",
+      "text": "法术书共有六十四页，每页各存一个 iota。置于主手时，潜行并使用滚轮翻页；打开施法网格时，可直接使用滚轮翻页。可以改变每张书页的名字。$(br2)搭建法术书的结构以阿卡夏记录为中心。手持核心右击中心的阿卡夏记录，核心将被消耗，整个结构清空，得到一本空白的法术书。"
+    },
+    {
+      "type": "patchouli:crafting_multi",
+      "heading": "阿卡夏",
+      "recipes": [
+        "minecraft:kjs/hexcasting_akashic_record",
+        "minecraft:kjs/hexcasting_akashic_bookshelf",
+        "minecraft:kjs/hexcasting_akashic_connector"
+      ],
+      "text": "阿卡夏记录、阿卡夏书架和阿卡夏桥接块，三者可以搭建一座阿卡夏图书馆。阿卡夏记录作为管理核心，阿卡夏书架用于存储数据，二者必须相互连接：书架之间也可传递连接，桥接块亦可作为中介。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "在阿卡夏记录中写入一个图案和对应的 iota，它们便会被存入一个空闲的阿卡夏书架。同一图案若已存在，则不会写入，须先将原有的记录抹去。$(br2)此后，只要通过$(l:patterns/memory#hexcasting:akashic/read)$(action)阿卡夏之馏化/$映射传入写入时的图案，便可返回对应的 iota。读取不受施法范围限制，但须在同一维度之内。$(br2)潜行且主手为空时，右击一个存有数据的阿卡夏书架，可以将其中的记录抹去。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "hexcasting:slate",
+      "text": "石板可以存储或展示一个图案，可以依附于方块的任意侧面。对物品状态的石板使用$(l:patterns/storage#hexcasting:write)$(action)书吏之策略/$，或对方块状态的石板使用$(l:patterns/storage#hexcasting:write/entity)$(action)史家之策略/$，即可使其变为有图案的石板。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "hexcasting:abacus",
+      "text": "算盘可以存储一个数值。手持算盘时，潜行或施法中使用滚轮可以调整：主手持有时每次令个位加减一，副手持有时每次令十分位加减零点一；按住 Ctrl 时，主手为十位加减十，副手为百分位加减零点零一。"
+    }
+  ]
+}

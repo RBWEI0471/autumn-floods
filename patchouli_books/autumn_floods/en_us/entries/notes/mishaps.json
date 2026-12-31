@@ -1,0 +1,89 @@
+{
+  "advancement": "homo:zhouye",
+  "secret": true,
+  "name": "事故",
+  "icon": "minecraft:textures/mob_effect/poison.png",
+  "category": "patchouli:items",
+  "sortnum": -1,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "在进行错误操作时，往往会引发事故。事故会终止咒术，返回垃圾，后果通常不是很严重，主要用于对我进行提示。$(br2)$(li)Iota 错误$(br2)栈中的 iota 参数不满足此操作的条件，错误信息只会提示最先压入的参数。$(br2)产生灰色火花，将无效的 iota 替换为$(action)垃圾/$。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)无效图案$(br2)绘制的图案不对应操作。$(br2)产生黄色火花，并向栈顶压入一个$(action)垃圾/$。$(br2)$(li)Iota 过少$(br2)此操作需要的参数不足。$(br2)产生浅灰色火花，并向栈顶压入等同于缺少数量的$(action)垃圾/$。"
+    },
+    {
+      "advancement": "homo:zhouye",
+      "type": "patchouli:text",
+      "text": "$(li)取值无效$(br2)参数类型适合，但内容不符合图案要求。$(br2)产生灰色火花，将无效的 iota 替换为$(action)垃圾/$。$(br2)$(li)目标不合$(br2)目标类型适合，但内容不符合图案要求。$(br2)产生棕色火花，将无效的 iota 替换为$(action)垃圾/$。"
+    },
+    {
+      "advancement": "homo:zhouye",
+      "type": "patchouli:text",
+      "text": "$(li)向量越界$(br2)试图影响在施法范围之外的某一位置。大多法术的范围为距施法者 32 格，头戴探知透镜时为 64 格。$(br2)产生品红色火花，掉落手中物品并飞向对应位置。$(br2)$(li)实体越界$(br2)试图影响在施法范围之外的某一实体。以玩家为目标时不受此限。$(br2)产生粉红色火花，掉落手中物品并飞向对应实体。"
+    },
+    {
+      "advancement": "homo:xinwu",
+      "type": "patchouli:text",
+      "text": "$(li)Iota 过多$(br2)施法栈的 iota 总数超过上限。$(br2)产生黑色火花，将整个施法栈变为$(action)垃圾/$。$(br2)$(li)数学错误$(br2)试图进行无效的数学运算。$(br2)产生红色火花，压入一个$(action)垃圾/$，并扣去我当前生命值的一半。"
+    },
+    {
+      "advancement": "homo:daoshu",
+      "type": "patchouli:text",
+      "text": "$(li)物品错误$(br2)所需物品不合适或缺少。$(br2)产生棕色火花。目标是掉落物时将其弹飞；否则掉落手中物品。$(br2)$(li)实体错误$(br2)目标实体的类型不适合此操作。$(br2)产生棕色火花，掉落手中物品并飞向对应实体。"
+    },
+    {
+      "advancement": "homo:daoshu",
+      "type": "patchouli:text",
+      "text": "$(li)方块错误$(br2)目标位置的方块不合适。$(br2)产生亮绿色火花，并在对应位置产生一次无破坏的爆炸。$(br2)$(li)媒质不足$(br2)所需$(media)媒质/$超过携带量。$(br2)产生红色火花，携带的$(media)媒质/$全部耗尽。"
+    },
+    {
+      "advancement": "homo:daoshu",
+      "type": "patchouli:text",
+      "text": "$(li)钻研过深$(br2)咒术尚能运行的图案数归零。$(br2)产生蓝色火花，并使我窒息。$(br2)$(li)内省缺失$(br2)在绘制$(l:patterns/elements#hexcasting:open_paren)$(action)内省/$前绘制$(l:patterns/elements#hexcasting:close_paren)$(action)反思/$或其他需要内省的图案。$(br2)产生橙色火花，并将所绘制图案作为 iota 压栈。"
+    },
+    {
+      "advancement": "homo:daoshu",
+      "type": "patchouli:text",
+      "text": "$(li)未曾转义$(br2)执行的列表里有非图案 iota。$(br2)产生灰色火花。$(br2)$(li)违犯他人$(br2)试图将其他玩家的真名写入永久性存储元件。$(br2)产生黑色火花，使我失明。"
+    },
+    {
+      "advancement": "homo:unlock/storage_1",
+      "type": "patchouli:text",
+      "text": "$(li)缺失阿卡夏记录$(br2)试图在错误的方块上访问$(l:items/iota_holders)$(item)阿卡夏记录/$。$(br2)产生紫色火花，消耗部分经验。"
+    },
+    {
+      "advancement": "hexcasting:opened_eyes",
+      "type": "patchouli:text",
+      "text": "$(li)缺失咒灵$(br2)只能由咒灵执行的操作，以非咒灵身份执行。$(br2)产生淡蓝色火花，并将物品栏中所有物品散落在地。"
+    },
+    {
+      "advancement": "homo:unlock/spell_1",
+      "type": "patchouli:text",
+      "text": "$(li)维度不同$(br2)自己的哨卫与自己不在同一维度。$(br2)产生品红色火花，并向栈顶压入一个$(action)垃圾/$。"
+    },
+    {
+      "advancement": "homo:unlock/spell_2",
+      "type": "patchouli:text",
+      "text": "$(li)尚未绑定$(br2)物元枢纽未绑定。$(br2)产生亮绿色火花，附近掉落物弹开。$(br2)$(li)储存已满$(br2)物元枢纽已满。$(br2)产生红色火花，物品溢出到身边。"
+    },
+    {
+      "advancement": "hexcasting:y_u_no_cast_angy",
+      "type": "patchouli:text",
+      "text": "$(li)缺失意志$(br2)非玩家施法者执行仅限玩家的操作。$(br2)产生红色火花。$(br2)$(li)缺失法术环$(br2)不在法术环中执行仅限法术环的图案。$(br2)产生淡蓝色火花，并将物品栏中所有物品散落在地。"
+    },
+    {
+      "advancement": "hexcasting:y_u_no_cast_angy",
+      "type": "patchouli:text",
+      "text": "$(li)导向错误$(br2)布尔导向石取值时栈空或栈顶不是布尔值。$(br2)产生灰色火花，法术环停下，导向石被破坏。$(br2)$(li)跳转错误$(br2)跳转目标未设定就执行跳转。$(br2)产生红色火花，并使我窒息。"
+    },
+    {
+      "advancement": "hexcasting:enlightenment",
+      "type": "patchouli:text",
+      "text": "$(li)惰性剥离$(br2)对已被剥除意识的生物剥离或交易。$(br2)产生暗绿色火花，杀死该生物。$(br2)$(li)剥离失败$(br2)方块与目标生物不构成剥离配方。$(br2)产生暗绿色火花，对目标造成少量伤害。"
+    }
+  ]
+}

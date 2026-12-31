@@ -1,0 +1,87 @@
+{
+  "advancement": "homo:unlock/spell_3",
+  "autumnfloods:reveal": "homo:daoshu",
+  "name": "光学",
+  "icon": "minecraft:glowstone",
+  "category": "patchouli:patterns/spells",
+  "sortnum": 9,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "光，纯粹的白光，没有缺失，也没有功能。它如同白昼的天光一般，穿过一定距离便自行止息。$(br2)纯粹的白光经$(l:patterns/spells/light#homo:light_source)$(action)日耀/$发出，由$(l:patterns/spells/light#homo:light_prism)$(action)月虹/$分解，便得到红绿蓝三种原色光，频率依次升高。$(br2)高频的光可由$(l:patterns/spells/light#homo:light_disperse)$(action)星等/$裂变为两份低频的光；低频的光又可由$(l:patterns/spells/light#homo:light_shift)$(action)辰极/$轮换为高频。过程由$(l:patterns/spells/light#homo:light_mirror)$(action)天枢/$折射汇合，最后配比修饰，以一定的份数发出，这就是光炮的原理。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "光束的属性，由颜色、份数与辅色决定。$(br2)颜色决定主要的功能，譬如蓝光伤害生物、挖掘方块；若是两种原色光可以在天枢中复合，得到功能与所缺原色光相反的合色光。$(br2)而将相同颜色的光在天枢中汇合，就可以提升这道光束中蕴含的份数，份数决定功能的数值与光柱的粗细。最后，还能将一种原色光在天枢中修饰于另一种原色光，令其获得某些特性，譬如忽略方块，或提升穿行速度等。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "每名施法者同时只能拥有一个$(l:patterns/spells/light#homo:light_source)$(action)日耀/$作为光源，放置新的光源，原有的光源随之消失。$(br2)四种元件须在光源存在时放置，光源熄灭时一并消失。$(br2)元件与光源、元件与元件之间需要一格间距，若位置相同，则进行替换；元件仅对中心穿过它的光束起作用，若前方 64 格内仍将穿过元件，则该段属于炮身，没有效用，也不受阻挡。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:light_source",
+      "anchor": "homo:light_source",
+      "input": "vec.1, vec.2, num",
+      "output": "",
+      "text": "在 vec.1 处放置光源，使其向 vec.2 射出一束白光，持续时长为 num，单位为秒。消耗 num * 10,000 点媒质。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:light_prism",
+      "anchor": "homo:light_prism",
+      "input": "vec.1, [vec] | vec.2",
+      "output": "vec, vec, vec",
+      "text": "$(br)在 vec.1 处放置月虹，它将射入的光分解为红、绿、蓝三路。各路的去向可以手动指定，也可以按默认方式排布。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "以光源为球心，光源与月虹的距离为半径，记作球 A。各路的去向有两种指定方法：$(br)$(li)给出 vec.2：第一路朝该处射出，落在球 A 上；将此落点绕光源与月虹的连线旋转 120° 和 240°，即得另外两处落点。此图案返回这三处落点。$(li)给出坐标列表：三路依次射向列表中的位置。$(br2)三路依次为红光、绿光与蓝光。仅含两种颜色的合色光或修饰光，只分解出对应颜色的两路。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:light_disperse",
+      "anchor": "homo:light_disperse",
+      "input": "vec.1, [vec] | vec.2",
+      "output": "vec, vec",
+      "text": "$(br)在 vec.1 处放置星等，它将射入的光裂变为两路频率低一级的光，两路各保留原有的份数。各路的去向可以手动指定，也可以按默认方式排布。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "以光源为球心，光源与星等的距离为半径，记作球 A。各路的去向有两种指定方法：$(br)$(li)给出 vec.2：第一路朝该处射出，落在球 A 上；将此落点绕光源与星等的连线旋转 180°，即得另一处落点。此图案返回这两处落点。$(li)给出坐标列表：两路依次射向列表中的位置。$(br2)红光、白光、合色光，以及再次经过同一处星等的光，只会平分为两路。修饰光按照主色裂变，辅色保持不变。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:light_shift",
+      "anchor": "homo:light_shift",
+      "input": "vec.1, vec.2, num",
+      "output": "",
+      "text": "$(br)在 vec.1 处放置辰极，它将射入光的主色轮换 num 次后送往 vec.2。$(br)原色光按红、绿、蓝的次序轮换，合色光按黄、青、品红的次序轮换。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:light_mirror",
+      "anchor": "homo:light_mirror",
+      "input": "vec.1, vec.2, vec.3, num →$(br)vec.1, vec.2, bool?",
+      "output": "",
+      "text": "$(br)在 vec.1 处放置天枢，它可以使射入的光改变去向，或将其结合。其中相同颜色的光汇合在一起后，送往 vec.2。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "射入天枢的光一律送往 vec.2，其中相同颜色的光相互汇合，份数相加。$(br)$(li)若给出 vec.3 与 num，则将比例为 num 的光转向 vec.2，其余的光转向 vec.3。num 是 0 到 1 之间的小数。$(li)若给出 True，则将射入的原色光复合：三色份数相等的部分成为白光，两色份数相等的部分成为合色光，余下的部分仍为原色光。$(li)若给出 False，并且射入的光只含两种原色光，份数之比为 2 : 1，则将较少的一色作为辅色，修饰到另一色上。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "复合时，红与绿合成黄，绿与蓝合成青，蓝与红合成品红。辅红使光束穿透方块与生物，但破坏的方块不会掉落；辅绿使光束无视方块；辅蓝使光束的速度与射程翻倍。$(br2)默认状态下，光束每 tick 前进 1 格，总射程为 128 格。分为各路时，射程随之均分；各路汇合时，射程又会相加。在炮身之中，光每到达一个元件，只扣减前后两处与光源的距离之差另加 1 格。一份光的半径为 0.25 格，份数每翻一倍增加 0.25 格，至多 3 格。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "份数为 n 时，光对生物的效果如下：$(br2)蓝光：每秒造成 n 点伤害。$(br)黄光：每秒进行 n 点治疗。$(br)红光：所受伤害乘以 1 + 0.1n。$(br)青光：所受伤害除以 1 + 0.1n。$(br)绿光：每 tick 沿光束方向为其速度叠加模长为 0.02n 的向量。$(br)品红光：类似于绿光，但方向相反。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "份数为 n 时，光对方块的效果如下：$(br2)蓝光：挖掘方块，相当于速度为 n 的合适工具。$(br)红光：烧炼方块，每个耗时 40 / n 秒。$(br)青光：冻结方块，每个耗时 40 / n 秒。$(br)绿光：每 tick 使机器多运行 n / 16 次，至多 1 次。$(br)黄光：每 tick 有 n / 1,024 的概率触发一次随机刻。"
+    }
+  ]
+}

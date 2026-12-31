@@ -1,0 +1,119 @@
+buildscript {
+    repositories {
+        maven { url = 'https://repo.spongepowered.org/repository/maven-public/' }
+        mavenCentral()
+    }
+    dependencies { classpath 'org.spongepowered:mixingradle:0.7.38' }
+}
+
+plugins {
+    id 'java'
+    id 'net.minecraftforge.gradle' version '6.0.54'
+}
+apply plugin: 'org.spongepowered.mixin'
+
+group = 'com.yhy.autumnfloods'
+version = '2.0.0'
+base.archivesName = 'focus'
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+
+minecraft {
+    mappings channel: 'official', version: '1.20.1'
+}
+
+def packMods = file(findProperty('packMods') ?: '../mods')
+// dependencies.sha256 中 libs/、src/ 开头的条目相对本项目，其余相对包内 mods。
+def lockedFile = { String path -> path.startsWith('libs/') || path.startsWith('src/') ? file(path) : new File(packMods, path) }
+repositories {
+    flatDir { dirs packMods }
+    maven { url = 'https://repo.spongepowered.org/repository/maven-public/' }
+}
+
+// MixinExtras 随源码放在 libs：通用包用于编译，Forge 版随核心 JAR 以 jarJar 分发。
+def mixinExtrasForge = file('libs/mixinextras-forge-0.5.0.jar')
+def mixinExtrasCommon = file('libs/MixinExtras-0.5.0.jar')
+
+dependencies {
+    compileOnly files(mixinExtrasCommon)
+    annotationProcessor files(mixinExtrasCommon)
+    minecraft 'net.minecraftforge:forge:1.20.1-47.4.10'
+    compileOnly fg.deobf('local:hexcasting-forge-1.20.1:0.11.4')
+    compileOnly files(new File(packMods, 'kotlinforforge-4.12.0-all.jar'))
+    compileOnly fg.deobf('local:kubejs-forge:2001.6.5-build.16')
+    compileOnly fg.deobf('local:rhino-forge:2001.2.3-build.10')
+    compileOnly fg.deobf('local:architectury:9.2.14-forge')
+    compileOnly fg.deobf('local:paucal:0.6.0+1.20.1-forge')
+    compileOnly fg.deobf('local:ioticblocks-forge:1.0.2+1.20.1')
+    compileOnly files(new File(packMods, 'moreiotas-forge-1.20.1-0.1.2.jar'))
+    compileOnly files(new File(packMods, 'hexal-forge-1.20.1-0.3.1.jar'))
+    compileOnly fg.deobf('local:Patchouli:1.20.1-84.1-FORGE')
+    compileOnly fg.deobf('local:hexParse-forge-1.20.1:1.12.1.1')
+    annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
+}
+
+mixin {
+    add sourceSets.main, 'autumnfloods.refmap.json'
+    config 'autumnfloods.mixins.json'
+    config 'autumnfloods.shared.mixins.json'
+    config 'autumnfloods.time.mixins.json'
+    config 'autumnfloods.avada.mixins.json'
+}
+
+sourceSets {
+    avadaLoader {
+        compileClasspath += sourceSets.main.compileClasspath
+    }
+}
+
+tasks.register('avadaLoaderJar', Jar) {
+    archiveBaseName.set('blackhand')
+    from sourceSets.avadaLoader.output
+    from('LICENSE')
+    manifest.attributes(
+            'Automatic-Module-Name': 'com.yhy.autumnfloods.loader',
+            'FMLModType': 'GAMELIBRARY',
+            'Implementation-Title': '秋水核心（加载组件）',
+            'Implementation-Version': project.version,
+            'Implementation-Vendor': '爰何云（yhy）',
+            'License': 'MIT',
+            'Description': '黑手！')
+}
+
+tasks.register('verifyPackDependencies') {
+    def manifest = file('dependencies.sha256')
+    inputs.file(manifest)
+    inputs.files(provider { manifest.readLines('UTF-8').findAll { it && !it.startsWith('#') }.collect { lockedFile(it.substring(66)) } })
+    doLast {
+        manifest.readLines('UTF-8').findAll { it && !it.startsWith('#') }.each { line ->
+            def dependency = lockedFile(line.substring(66))
+            def digest = java.security.MessageDigest.getInstance('SHA-256')
+            dependency.withInputStream { stream ->
+                byte[] buffer = new byte[65536]
+                int count
+                while ((count = stream.read(buffer)) != -1) digest.update(buffer, 0, count)
+            }
+            if (digest.digest().encodeHex().toString() != line.substring(0, 64)) {
+                throw new GradleException("依赖与锁定版本不符：${dependency.name}")
+            }
+        }
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    dependsOn 'verifyPackDependencies'
+}
+
+tasks.named('jar', Jar).configure {
+    from('LICENSE')
+    from(mixinExtrasForge) { into 'META-INF/jarjar' }
+    from('jarjar-metadata.json') {
+        into 'META-INF/jarjar'
+        rename { 'metadata.json' }
+    }
+    manifest.attributes('MixinConfigs': 'autumnfloods.mixins.json,autumnfloods.time.mixins.json,autumnfloods.shared.mixins.json,autumnfloods.avada.mixins.json',
+            'Implementation-Version': project.version,
+            'Implementation-Vendor': 'yhy')
+    finalizedBy 'reobfJar'
+}
+tasks.named('build').configure { dependsOn 'reobfJar', 'avadaLoaderJar' }

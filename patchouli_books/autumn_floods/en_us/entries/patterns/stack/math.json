@@ -1,0 +1,203 @@
+{
+  "advancement": "homo:xinwu",
+  "secret": true,
+  "name": "数学",
+  "icon": "minecraft:oak_planks",
+  "category": "patchouli:patterns/stack",
+  "sortnum": 1,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:construct_vec",
+      "anchor": "hexcasting:construct_vec",
+      "input": "num.1, num.2, num.3",
+      "output": "vec",
+      "text": "组成向量 (num.1, num.2, num.3)。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:deconstruct_vec",
+      "anchor": "hexcasting:deconstruct_vec",
+      "input": "vec",
+      "output": "num.1, num.2, num.3",
+      "text": "依次返回指定向量的 x、y、z 分量。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:add",
+      "anchor": "hexcasting:add",
+      "input": "num | vec, num | vec",
+      "output": "num | vec",
+      "text": "$(br)$(li)若为两个数，返回其和。$(li)若为两个向量，将对应分量相加。$(li)若为数和向量，将向量的每个分量与该数相加。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:sub",
+      "anchor": "hexcasting:sub",
+      "input": "num.1 | vec.1, num.2 | vec.2",
+      "output": "num | vec",
+      "text": "$(br)$(li)若为两个数，返回 num.1 - num.2。$(li)若为两个向量，返回向量 vec.1 - vec.2。$(li)若为数和向量，按原次序逐分量相减。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:mul",
+      "anchor": "hexcasting:mul",
+      "input": "num | vec, num | vec",
+      "output": "num | vec",
+      "text": "$(br)$(li)若为两个数，返回其积。$(li)若为两个向量，返回其点积。$(li)若为数和向量，将向量的每个分量与该数相乘。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:div",
+      "anchor": "hexcasting:div",
+      "input": "num | vec, num | vec",
+      "output": "num | vec",
+      "text": "$(br)$(li)若为两个数，返回其商。$(li)若为两个向量，返回其叉积。$(li)若为数和向量，按原次序逐分量相除。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:modulo",
+      "anchor": "hexcasting:modulo",
+      "input": "num.1 | vec.1, num.2 | vec.2",
+      "output": "num | vec",
+      "text": "$(br)返回前者除以后者的余数，符号与前者相同。$(li)若为两个数，直接取余。$(li)若为数和向量，按原次序逐分量取余。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexal:factorial",
+      "anchor": "hexal:factorial",
+      "input": "num",
+      "output": "num",
+      "text": "返回指定数的阶乘。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:pow",
+      "anchor": "hexcasting:pow",
+      "input": "num.1 | vec.1, num.2 | vec.2",
+      "output": "num | vec",
+      "text": "$(br)$(li)若为两个数，返回 num.1 的 num.2 次方。$(li)若为数和向量，按原次序逐分量做乘方。$(li)若为两个向量，返回 vec.1 在 vec.2 上的射影。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:logarithm",
+      "anchor": "hexcasting:logarithm",
+      "input": "num.1, num.2",
+      "output": "num",
+      "text": "返回以 num.2 为底、num.1 的对数。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:abs",
+      "anchor": "hexcasting:abs",
+      "input": "num | vec",
+      "output": "num",
+      "text": "返回指定数的绝对值，或指定向量的模长。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:coerce_axial",
+      "anchor": "hexcasting:coerce_axial",
+      "input": "num | vec",
+      "output": "num | vec",
+      "text": "若为向量，则返回与其夹角最小的轴向单位向量；若为数，则返回其符号，正数为 1，负数为 -1。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:floor",
+      "anchor": "hexcasting:floor",
+      "input": "num | vec",
+      "output": "num | vec",
+      "text": "将指定数向下取整；若为向量，则对每个分量向下取整。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:ceil",
+      "anchor": "hexcasting:ceil",
+      "input": "num | vec",
+      "output": "num | vec",
+      "text": "将指定数向上取整；若为向量，则对每个分量向上取整。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexal:running/sum",
+      "anchor": "hexal:running/sum",
+      "input": "[num]",
+      "output": "[num]",
+      "text": "返回指定列表的前缀和。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexal:running/mul",
+      "anchor": "hexal:running/mul",
+      "input": "[num]",
+      "output": "[num]",
+      "text": "返回指定列表的前缀积。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:sin",
+      "anchor": "hexcasting:sin",
+      "input": "num",
+      "output": "num",
+      "text": "返回指定弧度的正弦。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:cos",
+      "anchor": "hexcasting:cos",
+      "input": "num",
+      "output": "num",
+      "text": "返回指定弧度的余弦。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:tan",
+      "anchor": "hexcasting:tan",
+      "input": "num",
+      "output": "num",
+      "text": "返回指定弧度的正切。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:arcsin",
+      "anchor": "hexcasting:arcsin",
+      "input": "num",
+      "output": "num",
+      "text": "返回指定数的反正弦。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:arccos",
+      "anchor": "hexcasting:arccos",
+      "input": "num",
+      "output": "num",
+      "text": "返回指定数的反余弦。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:arctan",
+      "anchor": "hexcasting:arctan",
+      "input": "num",
+      "output": "num",
+      "text": "返回指定数的反正切。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:arctan2",
+      "anchor": "hexcasting:arctan2",
+      "input": "num.1, num.2",
+      "output": "num",
+      "text": "以 num.2 为横坐标、num.1 为纵坐标取一点，返回原点至该点的射线与 x 轴正方向间的夹角。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:factorize",
+      "anchor": "homo:factorize",
+      "input": "num",
+      "output": "[num]",
+      "text": "返回指定整数的质因数列表，从小到大，重复的照列；1 和质数返回空列表。"
+    }
+  ]
+}

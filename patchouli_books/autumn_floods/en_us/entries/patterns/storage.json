@@ -1,0 +1,164 @@
+{
+  "advancement": "homo:daoshu",
+  "secret": true,
+  "name": "存储",
+  "icon": "minecraft:barrel",
+  "category": "patchouli:patterns",
+  "sortnum": 3,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "anchor": "homo:slot",
+      "text": "数字指定的槽位依照如下的逻辑：快捷栏从左至右对应 0 到 8，背包界面左上角以 9 号槽位起始，由左到右，由上到下依次增加，直至右下角以 35 号结束，足部到头部的盔甲栏对应 36 到 39，副手对应 40。其他指定槽位的图案也依照如此。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:battery",
+      "anchor": "homo:battery",
+      "input": "num",
+      "output": "",
+      "text": "将 num 号槽位的媒质物品整组转化为一个媒质之瓶，放回原槽位。瓶的媒质与上限均为这些物品的总和。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:read",
+      "anchor": "hexcasting:read",
+      "input": "",
+      "output": "any",
+      "text": "返回副手物品中所存的 iota，没有则为 null；法术书与咒术笔记读取当前页。若副手没有合适的物品，则改用施法的手。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:write",
+      "anchor": "hexcasting:write",
+      "input": "any",
+      "output": "",
+      "text": "将 any 写入副手的物品，替换原有内容；法术书与咒术笔记写入当前页。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:num_read",
+      "anchor": "homo:num_read",
+      "input": "num",
+      "output": "any | null",
+      "text": "返回 num 号槽位的物品中所存的 iota。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:num_write",
+      "anchor": "homo:num_write",
+      "input": "any, num",
+      "output": "",
+      "text": "将 any 写入 num 号槽位的物品，替换原有内容。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:page_num",
+      "anchor": "homo:page_num",
+      "input": "",
+      "output": "num | null",
+      "text": "返回副手的法术书或咒术笔记的当前页码，整本为空时为 0；没有持书则为 null。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:page_highest",
+      "anchor": "homo:page_highest",
+      "input": "",
+      "output": "num | null",
+      "text": "返回副手的法术书或咒术笔记中，写有内容的最后一页的页码，整本为空时为 0；没有持书则为 null。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:page_name",
+      "anchor": "homo:page_name",
+      "input": "num",
+      "output": "str | null",
+      "text": "返回副手的法术书第 num 页的名称，没有则为 null。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:page_to",
+      "anchor": "homo:page_to",
+      "input": "num",
+      "output": "",
+      "text": "将副手的法术书或咒术笔记翻至第 num 页，不能超过写有内容的最后一页。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:charge",
+      "anchor": "homo:charge",
+      "input": "mote",
+      "output": "",
+      "text": "取用物元中的紫水晶粉、紫水晶碎片或紫晶辉簇，为副手的缀品、造物或媒质之瓶充能，直至上限。仅取用所需的数量，最后一个多出的媒质不保留。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:artifact",
+      "anchor": "homo:artifact",
+      "input": "num, list",
+      "output": "",
+      "text": "将列表写入副手的缀品或造物，替换原有的列表，并将 num 号槽位的媒质物品整组转化为其中的媒质。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "转化所得的媒质加在原有的媒质之上；若超出上限，则上限随之提高。若槽位中没有媒质物品，则仅替换列表。$(br2)媒质物品为紫水晶粉、紫水晶碎片与紫晶辉簇。$(br2)槽位编号：0 ~ 8 为快捷栏，9 ~ 35 为背包，36 ~ 39 为盔甲，40 为副手。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:erase",
+      "anchor": "hexcasting:erase",
+      "input": "",
+      "output": "",
+      "text": "清空副手的物品：核心清去所存的 iota，法术书与咒术笔记仅清去当前页，已封装的解除封装；缀品与造物清去所写的列表，剩余的媒质一并清去。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:read/entity",
+      "anchor": "hexcasting:read/entity",
+      "input": "entity | vec",
+      "output": "any",
+      "text": "返回指定实体或坐标处方块中所存的 iota，没有则为 null。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:write/entity",
+      "anchor": "hexcasting:write/entity",
+      "input": "entity | vec, any",
+      "output": "",
+      "text": "将 any 写入指定实体或坐标处的方块，替换原有内容。不能写入任何人的真名，包括施法者的。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "ioticblocks:read/index",
+      "anchor": "ioticblocks:read/index",
+      "input": "entity | vec, num",
+      "output": "any",
+      "text": "返回指定实体或方块所存列表中下标为 num 的元素，下标自 0 起，超出则为 null。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "ioticblocks:write/index",
+      "anchor": "ioticblocks:write/index",
+      "input": "entity | vec, num, any",
+      "output": "",
+      "text": "将指定实体或方块所存列表中下标为 num 的元素替换为 any，下标自 0 起；不能借此增加元素。不能写入任何人的真名。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:cycle_variant",
+      "anchor": "hexcasting:cycle_variant",
+      "input": "",
+      "output": "",
+      "text": "将副手物品的外观换为下一种，内容不变。可用于核心、法术书、缀品、造物等有多种外观的物品。消耗 1,000 点媒质。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:colorize",
+      "anchor": "hexcasting:colorize",
+      "input": "",
+      "output": "",
+      "text": "将施法者的意识颜色永久更改为手中绘彩的颜色，用掉一个绘彩。消耗 10,000 点媒质。"
+    }
+  ]
+}

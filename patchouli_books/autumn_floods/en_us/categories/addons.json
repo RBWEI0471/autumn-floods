@@ -1,0 +1,7 @@
+{
+  "secret": true,
+  "name": "附属",
+  "icon": "minecraft:paper",
+  "description": "来者是客，请吧？",
+  "sortnum": 5
+}

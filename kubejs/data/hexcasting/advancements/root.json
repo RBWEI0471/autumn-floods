@@ -1,19 +1,11 @@
 {
   "criteria": {
-    "has_charged_amethyst": {
-      "conditions": {
-        "items": [
-          {
-            "tag": "hexcasting:grants_root_advancement"
-          }
-        ]
-      },
-      "trigger": "minecraft:inventory_changed"
+    "judged": {
+      "trigger": "minecraft:impossible"
     }
   },
   "display": {
     "announce_to_chat": true,
-    "background": "minecraft:textures/block/calcite.png",
     "description": {
       "translate": "advancement.hexcasting:root.desc"
     },
@@ -25,11 +17,12 @@
     "show_toast": true,
     "title": {
       "translate": "advancement.hexcasting:root"
-    }
+    },
+    "background": "minecraft:textures/block/calcite.png"
   },
   "requirements": [
     [
-      "has_charged_amethyst"
+      "judged"
     ]
   ],
   "sends_telemetry_event": true

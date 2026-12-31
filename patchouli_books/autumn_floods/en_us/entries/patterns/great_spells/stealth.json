@@ -1,0 +1,19 @@
+{
+  "advancement": "hexcasting:enlightenment",
+  "secret": true,
+  "name": "忘我",
+  "icon": "minecraft:phantom_membrane",
+  "category": "patchouli:patterns/great_spells",
+  "sortnum": 10,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:stealth",
+      "anchor": "homo:stealth",
+      "input": "",
+      "output": "",
+      "text": "令世界忘却施法者；忘我状态下，不再能被生物或世界察觉与触及，但也不再能造成伤害或与其他生物交互，且自身的 iota 失效。离开世界，再次施放或死亡时解除。进入状态时消耗 100,000 点媒质。"
+    }
+  ]
+}

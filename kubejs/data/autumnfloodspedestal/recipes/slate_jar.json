@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    " P ",
+    "B B",
+    "BBB"
+  ],
+  "key": {
+    "P": {
+      "item": "hexcasting:slate"
+    },
+    "B": {
+      "item": "hexcasting:slate_block"
+    }
+  },
+  "result": {
+    "item": "autumnfloodspedestal:slate_jar"
+  }
+}

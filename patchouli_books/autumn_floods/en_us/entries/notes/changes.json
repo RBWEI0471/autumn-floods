@@ -1,0 +1,81 @@
+{
+  "advancement": "homo:zhouye",
+  "secret": true,
+  "name": "改动",
+  "icon": "minecraft:crafting_table",
+  "category": "patchouli:items",
+  "sortnum": -2,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "咒法之外，这个世界本身也有一些不同。$(br2)按 B 键可以打开一个 54 格的背包，与末影箱各自分开，按键可在控制设置中更改。可堆叠的物品上限提升至 1,024，药水和附魔书也一样。$(br2)打开背包时，合成栏附近有工作台、末影箱、铁砧和切石机的按钮，右下角是垃圾桶，关闭即丢弃。"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "按钮与键位",
+      "text": "合成栏右上方是快捷存放和整理。快捷存放把主背包物品送入附近已有同种物品的容器，木桶除外。$(br2)I、O、P 绑定至 JEI 的复制命名空间、详情和配方 JSON，复制出的命名空间带双引号，接收命名空间的图案不受影响。$(br2)连锁挖掘默认绑定左 Shift，按住 Ctrl 滚轮切换模式。$(br2)Ctrl 还可显示笔画的渐变。",
+      "anchor": "命名空间"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "一些杂项修改如下：$(br)$(li)耕地不会被踩坏。$(br)$(li)活塞可推动方块实体。$(br)$(li)右击成熟的农作物可以收获并重新种植。$(br)$(li)普通难度下，村民被僵尸击杀时也必定发生转化。$(br)$(li)跳跃药水改由羽毛酿造，兔子脚酿出幸运药水。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)木斧可合成无尽手杖，可用来建筑或破坏。$(br)$(li)附魔金苹果额外提供 8 秒抗性提升 V 和饱和 V。$(br)$(li)金质工具自带时运或抢夺，采集等级按钻石计算。$(br)$(li)准星未指到方块时，可往脚下或前方方块背面放置。$(br)$(li)每次触发凋零状态时，至少削减 1%% 的最大生命值。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "以下是对配方和战利品的简要介绍，以及部分配方改动：$(br2)新增各类切石机配方。锁链盔甲由铜锭合成。桶、炼药锅、漏斗、打火石和剪刀有铜锭版本。蛙明灯可以用珊瑚块复制。灯笼和铁链的产量增加。箱子战利品中不再出现铁粒。铜矿有几率额外掉落粗铁。宝箱战利品中添加大量新物品。猪灵易物、猫咪的礼物、村庄英雄的奖励和钓鱼的战利品表重写。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "minecraft:kjs/deepslate",
+      "recipe2": "minecraft:kjs/fishing_rod"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "minecraft:kjs/item_frame",
+      "recipe2": "minecraft:kjs/glow_item_frame"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "minecraft:kjs/beetroot_soup",
+      "recipe2": "minecraft:kjs/glow_ink_sac"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "minecraft:kjs/saddle",
+      "recipe2": "minecraft:kjs/leather_horse_armor"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "minecraft:kjs/iron_horse_armor",
+      "recipe2": "minecraft:kjs/golden_horse_armor"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "minecraft:kjs/diamond_horse_armor",
+      "recipe2": "minecraft:kjs/stone_pickaxe"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "minecraft:kjs/lodestone",
+      "recipe2": "minecraft:kjs/sugar"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "minecraft:kjs/lantern",
+      "recipe2": "minecraft:kjs/chain"
+    },
+    {
+      "type": "patchouli:anvil",
+      "header": "鞘翅强化",
+      "input": "minecraft:elytra",
+      "addition": "minecraft:dragon_head",
+      "result": "minecraft:elytra",
+      "text": "龙首残留的力量可以让鞘翅免于磨损。消耗 1 个龙首和 1 级经验，鞘翅从此无法破坏。名称、附魔和耐久保留。"
+    }
+  ]
+}

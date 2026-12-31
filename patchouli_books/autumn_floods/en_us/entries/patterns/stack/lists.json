@@ -1,0 +1,281 @@
+{
+  "advancement": "homo:daoshu",
+  "secret": true,
+  "name": "列表",
+  "icon": "minecraft:dried_kelp_block",
+  "category": "patchouli:patterns/stack",
+  "sortnum": 2,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:index",
+      "anchor": "hexcasting:index",
+      "input": "list, num",
+      "output": "any | null",
+      "text": "返回 list 中下标为 num 的元素。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:all_index",
+      "anchor": "homo:all_index",
+      "input": "list, any",
+      "output": "[num]",
+      "text": "返回 any 在 list 中出现的全部下标，没有则返回空列表。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:append",
+      "anchor": "hexcasting:append",
+      "input": "list, any",
+      "output": "list",
+      "text": "将 any 添加到 list 的末尾。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:construct",
+      "anchor": "hexcasting:construct",
+      "input": "list, any",
+      "output": "list",
+      "text": "将 any 添加到 list 的开头。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:unappend",
+      "anchor": "hexcasting:unappend",
+      "input": "list",
+      "output": "list, any | null",
+      "text": "取出 list 的末尾元素，依次返回剩余列表与该元素。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:deconstruct",
+      "anchor": "hexcasting:deconstruct",
+      "input": "list",
+      "output": "list, any | null",
+      "text": "取出 list 的开头元素，依次返回剩余列表与该元素。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:last_n_list",
+      "anchor": "hexcasting:last_n_list",
+      "input": "many, num",
+      "output": "list",
+      "text": "将栈顶的 num 个 iota 组成列表。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:splat",
+      "anchor": "hexcasting:splat",
+      "input": "list",
+      "output": "many",
+      "text": "取出 list 的全部元素，依次返回。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:range_list",
+      "anchor": "homo:range_list",
+      "input": "num",
+      "output": "[num]",
+      "text": "组成从 0 开始、步长为 1、不越过 num 的等差数列。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:sequence_list",
+      "anchor": "homo:sequence_list",
+      "input": "num.1, num.2, num.3",
+      "output": "[num]",
+      "text": "组成从 num.1 开始、步长为 num.3、不越过 num.2 的等差数列。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:replace",
+      "anchor": "hexcasting:replace",
+      "input": "list, num, any",
+      "output": "list",
+      "text": "将 list 中下标为 num 的元素替换为 any。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:insert",
+      "anchor": "homo:insert",
+      "input": "list.1, num, list.2",
+      "output": "list",
+      "text": "将 list.1 中下标为 num 的元素替换为 list.2 的全部元素。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:index_of",
+      "anchor": "hexcasting:index_of",
+      "input": "list, any",
+      "output": "num",
+      "text": "返回 any 在 list 中首次出现的下标，没有则返回 -1。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:all_index_of",
+      "anchor": "homo:all_index_of",
+      "input": "list, [num]",
+      "output": "list",
+      "text": "依 [num] 中的下标，取出 list 中对应的元素组成列表。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:uiua_take",
+      "anchor": "homo:uiua_take",
+      "input": "list, num | [num]",
+      "output": "list",
+      "text": "若第二个参数为正数，则取出 list 开头 num 个元素；若为负数，则取出末尾若干个，数量为其绝对值；若为 [num]，则取出对应下标的元素。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:uiua_drop",
+      "anchor": "homo:uiua_drop",
+      "input": "list, num | [num]",
+      "output": "list",
+      "text": "若第二个参数为正数，则移除 list 开头 num 个元素；若为负数，则移除末尾若干个，数量为其绝对值；若为 [num]，则移除对应下标的元素。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:remove_from",
+      "anchor": "hexcasting:remove_from",
+      "input": "list, num",
+      "output": "list",
+      "text": "移除 list 中下标为 num 的元素。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:slice",
+      "anchor": "hexcasting:slice",
+      "input": "list, num.1, num.2",
+      "output": "list",
+      "text": "取出 list 中下标在 num.1 与 num.2 之间的元素，含较小下标，不含较大下标。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:uiua_rotate",
+      "anchor": "homo:uiua_rotate",
+      "input": "list, num",
+      "output": "list",
+      "text": "将 list 末尾的 num 个元素移到开头，num 超过长度则取余。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexflow:build_nested",
+      "anchor": "hexflow:build_nested",
+      "input": "list, num",
+      "output": "list",
+      "text": "将 list 中下标为 num 的元素替换为 list 自身。若 num 为负数，则自末尾计数。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:singleton",
+      "anchor": "hexcasting:singleton",
+      "input": "any",
+      "output": "list",
+      "text": "组成仅含 any 的列表。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "header": "hexcasting.action.hexcasting:abs",
+      "op_id": "hexcasting:abs",
+      "anchor": "hexcasting:abs",
+      "input": "list",
+      "output": "num",
+      "text": "返回 list 的元素数量。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:unique",
+      "anchor": "hexcasting:unique",
+      "input": "list",
+      "output": "list",
+      "text": "移除 list 中重复的元素，保留首次出现的那个。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:reverse",
+      "anchor": "hexcasting:reverse",
+      "input": "list",
+      "output": "list",
+      "text": "倒序排列 list。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "header": "hexcasting.action.hexcasting:add",
+      "op_id": "hexcasting:add",
+      "anchor": "hexcasting:add",
+      "input": "list.1, list.2",
+      "output": "list",
+      "text": "将 list.2 的全部元素添加到 list.1 的末尾。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:xor",
+      "anchor": "hexcasting:xor",
+      "input": "list.1, list.2",
+      "output": "list",
+      "text": "组成由仅在 list.1 或仅在 list.2 中出现的元素构成的列表。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:or",
+      "anchor": "hexcasting:or",
+      "input": "list.1, list.2",
+      "output": "list",
+      "text": "组成由 list.1 的全部元素和 list.2 独有的元素构成的列表。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:and",
+      "anchor": "hexcasting:and",
+      "input": "list.1, list.2",
+      "output": "list",
+      "text": "组成由 list.1 与 list.2 共有元素构成的列表。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:div",
+      "anchor": "hexcasting:div",
+      "input": "list.1, list.2",
+      "output": "[list]",
+      "text": "从 list.1 与 list.2 中各取一个元素组成列表，返回全部组合。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:mul",
+      "anchor": "hexcasting:mul",
+      "input": "list.1, list.2",
+      "output": "[list]",
+      "text": "将 list.1 与 list.2 中下标相同的元素两两组成列表，较长列表多出的元素舍去。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:uiua_where",
+      "anchor": "homo:uiua_where",
+      "input": "list",
+      "output": "[num]",
+      "text": "返回 list 中经$(l:patterns/stack/logic#hexcasting:bool_coerce)$(action)占卜之纯化/$判为 True 的元素的下标。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:transposed_list",
+      "anchor": "homo:transposed_list",
+      "input": "[list]",
+      "output": "[list]",
+      "text": "将若干等长子列表按下标重组：新的第 n 个子列表由原来各子列表的第 n 个元素依次组成。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexflow:nested_modify",
+      "anchor": "hexflow:nested_modify",
+      "input": "list, [num], any",
+      "output": "list",
+      "text": "依照索引列表中的下标顺序，在嵌套列表中逐层深入，将最终定位到的元素替换为栈顶元素，并返回修改后的嵌套列表。负数下标自末尾计数。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "移除一个「包含着列表的嵌套列表」和一个「数字列表」，依次以数字列表中的每个元素作为下标，检视嵌套列表中对应下标的元素。$(br2)若其仍为列表，则取数字列表中下一个元素作为下标，检视此列表中对应下标的元素，直至所有数字均被处理，将最后选中的元素替换为栈顶元素。"
+    }
+  ]
+}

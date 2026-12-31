@@ -1,0 +1,19 @@
+{
+  "advancement": "homo:xinwu",
+  "secret": true,
+  "name": "教程 - 心物",
+  "icon": "minecraft:piston",
+  "category": "patchouli:notes",
+  "sortnum": 3,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "使用法杖绘制时，画布左上角列出的便是具象的栈。栈就像一个收纳袋，最后放入的在最上面，也总最先被下一个图案取走。$(br2)图案从栈顶取用，有结果时也放回栈顶。图案名字的后缀，正是表达进出 iota 的数目。但有时候会遇到次序或类型不对的问题，就要依靠栈操作先行计算处理。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "驱动先要知道推谁，再要知道往哪，若给反了，就用$(l:patterns/stack/order#hexcasting:swap)$(action)弄臣之策略/$调换；构筑光源要一个向量，手里却是三个数，就要用到$(l:patterns/stack/math#hexcasting:construct_vec)$(action)向量之提整/$，把它们合成一个。$(br2)区域之馏化的列表里只有一个 iota 有用，就用$(l:patterns/stack/lists#hexcasting:index)$(action)抉择之馏化/$把它提出来；从这里回家该往哪走，没有图案会直接回答，就要知晓$(l:patterns/stack/math#hexcasting:sub)$(action)向量的减法/$，自己作一番计算。"
+    }
+  ]
+}

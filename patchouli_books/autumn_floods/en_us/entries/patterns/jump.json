@@ -1,0 +1,127 @@
+{
+  "advancement": "hexcasting:y_u_no_cast_angy",
+  "secret": true,
+  "name": "跳转调用",
+  "icon": "minecraft:respawn_anchor",
+  "category": "patchouli:patterns",
+  "sortnum": 8,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "续延",
+      "text": "一次施法尚未走完的全部称为续延。续延 iota 记下续延，显示为 [Jump]，同图案、质性一样是可执行的。运行续延 iota 时，将当前的续延替换为所记的续延；栈与$(l:patterns/memory#hexcasting:write/local)$(thing)渡鸦之思/$保持不变。$(br2)$(l:notes/mishaps)$(thing)事故/$就可以类比为运行了空续延，终止咒术，也就是将续延设为空，于是这个进程随之结束。",
+      "anchor": "hexcasting:continuation"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:eval/cc",
+      "anchor": "hexcasting:eval/cc",
+      "input": "[pattern]",
+      "output": "jump, many",
+      "text": "返回此图案后的$(l:patterns/jump#hexcasting:continuation)$(thing)续延/$，然后运行此图案之前的图案列表。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "caduceus:eval/setup_goto",
+      "anchor": "caduceus:eval/setup_goto",
+      "input": "[pattern]",
+      "output": "many",
+      "text": "运行图案列表，并允许其中的$(l:patterns/jump#caduceus:eval/goto)$(action)普罗米修斯之策略/$在列表内跳转。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "caduceus:eval/goto",
+      "anchor": "caduceus:eval/goto",
+      "input": "num",
+      "output": "",
+      "text": "跳转至列表中下标为 num 的图案，从此处继续运行。若 num 为负数，则自末尾计数。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "caduceus:eval/prompt",
+      "anchor": "caduceus:eval/prompt",
+      "input": "pattern | [pattern]",
+      "output": "many",
+      "text": "运行图案列表，并作为$(l:patterns/jump#caduceus:eval/control)$(action)阿尔刻之策略/$的边界。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "caduceus:eval/control",
+      "anchor": "caduceus:eval/control",
+      "input": "pattern | [pattern]",
+      "output": "call, many",
+      "text": "$(br)类似于$(l:patterns/jump#hexcasting:eval/cc)$(action)伊里斯之策略/$，但仅返回该图案至$(l:patterns/jump#caduceus:eval/prompt)$(action)忒提斯之策略/$为止的帧。该部分称为调用 iota，类似于$(l:patterns/jump#hexcasting:continuation)$(thing)续延/$，但运行时添加而非替换。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "caduceus:eval/prompt_at",
+      "anchor": "caduceus:eval/prompt_at",
+      "input": "pattern | [pattern], any",
+      "output": "many",
+      "text": "类似于$(l:patterns/jump#caduceus:eval/prompt)$(action)忒提斯之策略/$，但设下的边界 ID 为 any。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "caduceus:eval/control_at",
+      "anchor": "caduceus:eval/control_at",
+      "input": "pattern | [pattern], any",
+      "output": "call, many",
+      "text": "$(br)类似于$(l:patterns/jump#caduceus:eval/control)$(action)阿尔刻之策略/$，但截取至 ID 为 any 的边界。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:abs",
+      "anchor": "hexcasting:abs",
+      "input": "jump",
+      "output": "num",
+      "text": "返回指定$(l:patterns/jump#hexcasting:continuation)$(thing)续延/$中帧的数量。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:add",
+      "anchor": "hexcasting:add",
+      "input": "jump.1, jump.2",
+      "output": "jump",
+      "text": "连接两个$(l:patterns/jump#hexcasting:continuation)$(thing)续延/$，返回的续延先运行 jump.1，再运行 jump.2。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:splat",
+      "anchor": "hexcasting:splat",
+      "input": "jump",
+      "output": "many",
+      "text": "将指定$(l:patterns/jump#hexcasting:continuation)$(thing)续延/$逐帧拆开，自最先运行的一帧起，依次返回只含该帧的续延。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:construct",
+      "anchor": "hexcasting:construct",
+      "input": "jump.1, jump.2",
+      "output": "jump",
+      "text": "连接 jump.2 的首帧与 jump.1，返回的$(l:patterns/jump#hexcasting:continuation)$(thing)续延/$先运行首帧。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:deconstruct",
+      "anchor": "hexcasting:deconstruct",
+      "input": "jump",
+      "output": "jump, jump",
+      "text": "取出指定$(l:patterns/jump#hexcasting:continuation)$(thing)续延/$最先运行的一帧，依次返回其余部分和只含该帧的续延。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:depth",
+      "anchor": "homo:depth",
+      "text": "将本次施法尚能运行的图案数量恢复为 100,000。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:otherworld",
+      "anchor": "homo:otherworld",
+      "input": "",
+      "output": "jump",
+      "text": "返回一个混沌的$(l:patterns/jump#hexcasting:continuation)$(thing)续延/$，运行它则结束本次施法。$(br2)栈中每有一个混沌的续延，栈的上限增加 1,024，其自身不占用上限。"
+    }
+  ]
+}

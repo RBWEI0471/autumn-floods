@@ -31,4 +31,11 @@ ShowColorfulNested = true
 ShowUnknownNBT = "KEEP_NBT"
 #randomize property names based on input string
 FairPlayPropNames = false
+#Forced using short ID for patterns even from addons
+AlwaysShortName = true
+#Whether server sends all `en_us` action names to client on player login
+SyncDisplayToClient = false
+#Bitfield config for metadata displayed at beginning of exported code: 1=author, 2=addons list
+#Range: > 0
+AttachCodeMeta = 3
 

@@ -1,0 +1,13 @@
+{
+  "parent": "hexcasting:root",
+  "criteria": {
+    "judged": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "judged"
+    ]
+  ]
+}

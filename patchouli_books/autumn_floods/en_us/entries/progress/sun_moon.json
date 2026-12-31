@@ -1,0 +1,123 @@
+{
+  "advancement": "homo:daoshu",
+  "secret": true,
+  "name": "日月",
+  "icon": "minecraft:music_disc_relic",
+  "category": "patchouli:progress",
+  "sortnum": 4,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "于是第二颗行星燃起了火，诸天的火被指为大光，小光分有大光的映影，行星与长夜谱成太一的显象。$(br2)于是太一的显象摹仿为日月，日月的轨迹书写为秩序，秩序的交错历数为光阴，光阴展开了灵魂的梦。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "—— 至此诸天的火燃尽了它的尺度，神话于是降生为历史。数术解明昼夜的真理，轨迹的终点降生为开端。$(br2)文字表象思维，正如时代选择咒法。初生的精神第一次看见自己——这是它的第二次诞生。$(br2)我分出诸天与环轨，奏响群星的震颤，用数术与天文做解，依次五百七十五声。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "第一声的音色与音高都是零。此后二者各加一；加至顶点则各自归零，周而复始。每声由其音高对应于环，由其音色对应于星，诸环皆共心于眼，诸星皆等分于环。$(br2)周天诸环，初环位内，音高为零，诸星水平，共心于眼，每向外一层，音高便升一阶，并绕东西为轴斡旋，南升北降。直到二十五层诸星竖立，其间周转等分。每环诸星，初星位东，音色为零，其余向南排布，每转过一弧，音色变换一种。直到二十三星等分于环。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "简要说来，仅使用这五篇进度给出的图案，在一次施法内依照次序演奏出全部的音符；也可以将谜题分解为三步，逐步理解完成，最终要求不变。$(br2)音符一共有 23 种乐器、25 种音高，相乘共 575 种不同的音。第一个演奏的是第一种乐器的第一种音，对应参数 0，0；第二个演奏 1，1，直到 22，22；然后是 0，23，周而复始。这是第一步。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "这些音符又要依据乐器和音高散布在以我眼部为中心的一个天球模型上。模型由 25 个以我眼部为中心，半径递增的水平环构成，每一个环上定出正东位置的点，以此为起始向南，沿圆周依次走过 23 段等长弧，恰好回到起点，共得 23 点。$(br2)由内而外的 25 个环对应 0 到 24 的音高，每环依次走过的 23 个点对应 0 到 22 的乐器。这是第二步。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "维持最内层环的水平，其外层每环以东西为轴依次旋转固定角度，至第 25 个环达到竖直，由东向西看共顺时针旋转 90 度，这是第三步。$(br2)于是日月与群星各循其轨，诸天环绕层叠。内外彼此共鸣，震荡出天体的乐声。我思忖灵魂的音律，度量天幕的光影。我拨动繁星流转，奏响诸天的歌。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:for_each",
+      "anchor": "hexcasting:for_each",
+      "input": "[pattern], list",
+      "output": "list",
+      "text": "遍历 list 中的元素。$(br2)每轮以施放时的栈为初始栈，放入 list 中的一个元素，然后运行图案列表，直至依次遍历全部元素。返回由每轮剩余的全部 iota 依次组成的列表。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexal:running/sum",
+      "anchor": "hexal:running/sum",
+      "input": "[num]",
+      "output": "[num]",
+      "text": "返回指定列表的前缀和。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:range_list",
+      "anchor": "homo:range_list",
+      "input": "num",
+      "output": "[num]",
+      "text": "组成从 0 开始、步长为 1、不越过 num 的等差数列。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:modulo",
+      "anchor": "hexcasting:modulo",
+      "input": "num.1 | vec.1, num.2 | vec.2",
+      "output": "num | vec",
+      "text": "$(br)返回前者除以后者的余数，符号与前者相同。$(li)若为两个数，直接取余。$(li)若为数和向量，按原次序逐分量取余。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:const/double/pi",
+      "anchor": "hexcasting:const/double/pi",
+      "input": "",
+      "output": "num",
+      "text": "压入常量 π，即半圆的弧度。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:div",
+      "anchor": "hexcasting:div",
+      "input": "num | vec, num | vec",
+      "output": "num | vec",
+      "text": "$(br)$(li)若为两个数，返回其商。$(li)若为两个向量，返回其叉积。$(li)若为数和向量，按原次序逐分量相除。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:cos",
+      "anchor": "hexcasting:cos",
+      "input": "num",
+      "output": "num",
+      "text": "返回指定弧度的余弦。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:sin",
+      "anchor": "hexcasting:sin",
+      "input": "num",
+      "output": "num",
+      "text": "返回指定弧度的正弦。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:duplicate",
+      "anchor": "hexcasting:duplicate",
+      "input": "any",
+      "output": "any, any",
+      "text": "复制栈顶的元素。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:rotate",
+      "anchor": "hexcasting:rotate",
+      "input": "any.1, any.2, any.3",
+      "output": "any.2, any.3, any.1",
+      "text": "$(br)将栈顶以下第 2 个元素移至栈顶。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:beep",
+      "anchor": "hexcasting:beep",
+      "input": "vec, num.1, num.2",
+      "output": "",
+      "text": "在坐标处奏响一个音符，num.1 选乐器，num.2 定音高。"
+    }
+  ]
+}

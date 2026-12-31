@@ -36,5 +36,7 @@
   "hexcasting.action.hexparse:remove_comments": "压缩之纯化",
   "hexcasting.action.hexparse:create_linebreak": "换行之纯化",
   "hexcasting.action.hexparse:compile": "编译之策略",
-  "hexcasting.action.hexparse:comment_switcher": "注释之纯化"
+  "hexcasting.action.hexparse:switch_comment": "注释之纯化",
+	"hexcasting.action.hexparse:learn_patterns": "内化卓越法术",
+	"hexcasting.action.hexparse:donate": "捐赠"
 }

@@ -1,0 +1,8 @@
+{
+  "secret": true,
+  "name": "卓越法术",
+  "icon": "scholar:textures/item/white_writable_book.png",
+  "description": "$(l)木末芙蓉花，山中发红萼。$(br2)$(br)涧户寂无人，纷纷开且落。/$",
+  "parent": "patchouli:patterns",
+  "sortnum": 2
+}

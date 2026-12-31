@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "facing=up": {"model": "autumnfloodspedestal:block/pedestal"},
+    "facing=down": {"model": "autumnfloodspedestal:block/pedestal", "x": 180},
+    "facing=north": {"model": "autumnfloodspedestal:block/pedestal", "x": 90},
+    "facing=east": {"model": "autumnfloodspedestal:block/pedestal", "x": 90, "y": 90},
+    "facing=south": {"model": "autumnfloodspedestal:block/pedestal", "x": 90, "y": 180},
+    "facing=west": {"model": "autumnfloodspedestal:block/pedestal", "x": 90, "y": 270}
+  }
+}

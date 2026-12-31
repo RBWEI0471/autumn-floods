@@ -1,0 +1,27 @@
+{
+  "advancement": "hexcasting:enlightenment",
+  "secret": true,
+  "name": "索命",
+  "icon": "minecraft:barrier",
+  "category": "patchouli:patterns/great_spells",
+  "sortnum": 4,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:avada_kedavra",
+      "anchor": "homo:avada_kedavra",
+      "input": "list.1, list.2, list.3, entity →$(br)entity",
+      "output": "",
+      "text": "$(br)手持质念法杖时，分解指定的实体。若目标是生物则需逐层分解；非生物只需给出实体即可。消耗 2 ^ 向量数 * 100 点媒质。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "对生物施放时，需要分解的三层边界为生命、空间与时间。生命为目标的当前生命值，空间为目标坐标对 16 取余所得向量的模长，余数取非负值，时间为目标的存在时间，单位为秒；三者均向上取整。$(br2)每层边界由一份对应的列表进行分解，边界依次除以列表中各向量 (x, y, g) 的 g，g 是 x、y 的公因数，若结果为 0、1 或小于 16 的质数，则该层视为分解成功。若数值本身已符合要求，对应的列表留空即可。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "三层边界与三份列表中全部向量的数量、栈已占用的空间与本次施法已消耗的操作数，共计六个参数。每层对应的列表中，向量的 x、y 取自本层边界以外的五个参数。同样的两个参数，整次施法中只能供一个向量使用。$(br2)若三层全部分解成功，且目标距施法者不超过 64 格，其间无方块遮挡，则将其击毙。"
+    }
+  ]
+}

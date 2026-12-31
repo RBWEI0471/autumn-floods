@@ -1,0 +1,13 @@
+{
+  "parent": "homo:zhouye",
+  "criteria": {
+    "judged": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "judged"
+    ]
+  ]
+}

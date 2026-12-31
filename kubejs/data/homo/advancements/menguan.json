@@ -1,0 +1,13 @@
+{
+  "parent": "hexcasting:enlightenment",
+  "criteria": {
+    "judged": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "judged"
+    ]
+  ]
+}

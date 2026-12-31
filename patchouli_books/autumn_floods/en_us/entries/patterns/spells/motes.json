@@ -1,0 +1,282 @@
+{
+  "advancement": "homo:unlock/spell_2",
+  "autumnfloods:reveal": "homo:daoshu",
+  "name": "物元",
+  "icon": "hexal:mediafied_storage",
+  "category": "patchouli:patterns/spells",
+  "sortnum": 5,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "相较实体来讲，物品的概念更抽象，也更单薄。我可以轻松地将一份物品抽象为 iota 的形式，我称之为物元。$(br2)与之相匹配的，是承载物元的容器，物元枢纽。物元枢纽至多能承载 16,384 条物元 iota，每条物元 iota 可以包含任意数量的特定物品。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "minecraft:kjs/hexal_mediafied_storage",
+      "text": "$(br)噢，那不是异次元，那是自由的深渊。$(br2)枢纽默认指代当前绑定的枢纽。$(br2)漏斗可以与其交互，右键可以查看枢纽内前 54 条物元。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:backpack",
+      "anchor": "homo:backpack",
+      "input": "num",
+      "output": "",
+      "text": "打开施法者的 num 号存储空间，共 8 个，各 54 格，第一次打开某个空间时消耗 100,000 点媒质，此后不消耗。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:motes",
+      "anchor": "homo:motes",
+      "input": "",
+      "output": "[mote]",
+      "text": "返回枢纽中的全部物元。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexal:mote/storage/bind",
+      "anchor": "hexal:mote/storage/bind",
+      "input": "vec",
+      "output": "",
+      "text": "将施法者绑定到坐标处的物元枢纽。绑定时枢纽须在施法范围内，但绑定完成后对物元的操作不限距离。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexal:mote/storage/bind/temp",
+      "anchor": "hexal:mote/storage/bind/temp",
+      "input": "vec",
+      "output": "",
+      "text": "将施法者临时绑定到坐标处的物元枢纽，仅在本次施法内有效，优先于$(l:patterns/spells/motes#hexal:mote/storage/bind)$(action)枢机/$。对非枢纽处施放则解除此临时绑定。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:get_all_motes",
+      "anchor": "homo:get_all_motes",
+      "input": "",
+      "output": "[str]",
+      "text": "返回枢纽中各种物品的命名空间，每种一个。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:get_contained_motes",
+      "anchor": "homo:get_contained_motes",
+      "input": "str | mote",
+      "output": "[mote]",
+      "text": "返回枢纽中指定种类的全部物元。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexal:mote/make",
+      "anchor": "hexal:mote/make",
+      "input": "item, mote?",
+      "output": "mote",
+      "text": "上传物品实体，返回其物元。默认另成一条物元；若给出 mote，则并入其中。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexal:mote/return",
+      "anchor": "hexal:mote/return",
+      "input": "mote, vec, num?",
+      "output": "",
+      "text": "将物元下载到坐标处。默认全部下载；若给出 num，则至多下载 num 个。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:cloud",
+      "anchor": "homo:cloud",
+      "input": "num",
+      "output": "mote",
+      "text": "上传 num 号槽位的整组物品，返回其物元。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:download",
+      "anchor": "homo:download",
+      "input": "mote, num",
+      "output": "",
+      "text": "将物元下载到 num 号槽位，直至堆叠上限。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "header": "hexcasting.action.hexal:mote/combine",
+      "op_id": "hexcasting:add",
+      "anchor": "hexal:mote/combine",
+      "input": "mote.1, mote.2",
+      "output": "mote",
+      "text": "将可合并的 mote.2 并入 mote.1，返回合并后的物元。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexal:mote/split",
+      "anchor": "hexal:mote/split",
+      "input": "mote, num",
+      "output": "mote.1, mote.2",
+      "text": "从物元中分出 num 个，依次返回原物元与新物元。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexal:mote/storage/get",
+      "anchor": "hexal:mote/storage/get",
+      "input": "mote",
+      "output": "vec | null",
+      "text": "返回物元所在枢纽的坐标。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexal:mote/storage/set",
+      "anchor": "hexal:mote/storage/set",
+      "input": "mote, vec",
+      "output": "mote | null",
+      "text": "将物元转移至坐标处的枢纽，返回新的物元。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexal:mote/storage/remaining_capacity/get",
+      "anchor": "hexal:mote/storage/remaining_capacity/get",
+      "input": "",
+      "output": "num",
+      "text": "返回枢纽剩余可存放的物元条数。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexal:mote/storage/contains",
+      "anchor": "hexal:mote/storage/contains",
+      "input": "vec, mote",
+      "output": "bool",
+      "text": "判断坐标处的枢纽里是否含有可与给定物元合并的物元，枢纽须在施法范围内。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "header": "hexcasting.action.hexal:mote/count/get",
+      "op_id": "hexcasting:abs",
+      "anchor": "hexal:mote/count/get",
+      "input": "mote",
+      "output": "num",
+      "text": "返回物元中物品的数量。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexal:mote/combinable",
+      "anchor": "hexal:mote/combinable",
+      "input": "mote.1, mote.2 | entity",
+      "output": "bool",
+      "text": "判断 mote.1 是否可与后一物元或物品实体合并。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:slot_name",
+      "anchor": "homo:slot_name",
+      "input": "mote",
+      "output": "str",
+      "text": "返回物元中物品的命名空间。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:slot_nbt",
+      "anchor": "homo:slot_nbt",
+      "input": "mote",
+      "output": "dict",
+      "text": "返回一个键值，记有物元中物品的命名空间、数量与附加数据。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexal:place_type",
+      "anchor": "hexal:place_type",
+      "input": "mote, vec",
+      "output": "",
+      "text": "从物元中取出一个方块，放在坐标处，朝向随施法者。消耗 100 点媒质。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:dispenser",
+      "anchor": "homo:dispenser",
+      "input": "mote, vec.1, vec.2",
+      "output": "",
+      "text": "从物元中取出一个物品，如同发射器一般在 vec.1 处朝 vec.2 方向发射并上传产物，枢纽已满则在使用位置掉落。消耗 1,000 点媒质。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:left_click",
+      "anchor": "homo:left_click",
+      "input": "num | mote, entity | vec | [vec.1, vec.2]",
+      "output": "",
+      "text": "$(br)以 num 号槽位或物元中的物品左键单击目标实体或方块，不受施法范围限制。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:right_click",
+      "anchor": "homo:right_click",
+      "input": "num | mote, entity | vec | [vec.1, vec.2]",
+      "output": "",
+      "text": "$(br)以 num 号槽位或物元中的物品右键单击目标实体或方块，不受施法范围限制。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:restock",
+      "anchor": "homo:restock",
+      "input": "entity",
+      "output": "",
+      "text": "令指定村民立刻补货，消耗 10,000 点媒质。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:merge",
+      "anchor": "homo:merge",
+      "input": "entity.1, entity.2, num.1, num.2",
+      "output": "",
+      "text": "$(br)将 entity.1 的两条交易移给有职业的 entity.2，并将其熟练度升级。num.1、num.2 为交易下标，自 0 起。消耗 100,000 点媒质。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexal:mote/trade",
+      "anchor": "hexal:mote/trade",
+      "input": "entity, mote | [mote], num?",
+      "output": "mote | null",
+      "text": "$(br)用物元同村民交易，消耗 100 点媒质。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "原料可为一条物元，或由至多两条物元组成的列表。默认选择第一条原料吻合且有货的交易，不论原料的次序。$(br2)若给出 num，则选择下标为 num 的交易。反复执行选中的交易，直至原料不够或交易售罄。上传买到的物品，返回其物元。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:recipes",
+      "anchor": "homo:recipes",
+      "input": "str",
+      "output": "[str] | null",
+      "text": "返回 str 对应物品的全部工作台配方，没有则为 null。每条配方为一个字符串，依次写出各原料的命名空间，以英文逗号隔开，空格子为 `*`，可用多种原料的仅写第一种。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:uncrafting",
+      "anchor": "homo:uncrafting",
+      "input": "entity",
+      "output": "",
+      "text": "将指定物品实体拆解为原料。随机选择它的一个合成配方，各原料依常见、少见、稀有、史诗的稀有度，以 4/5 ~ 1/5 的概率返还。消耗 10,000 点媒质。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexal:mote/craft",
+      "anchor": "hexal:mote/craft",
+      "input": "mote | [mote] | [[mote | null]]",
+      "output": "[mote]",
+      "text": "以物元为原料在工作台上重复合成。消耗 100 点媒质。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "若原料为一条物元，则占工作台一格；若为一至三条物元的列表，则竖排为一列；若为一至三个列表组成的列表，则每个列表为一行，空格应填 null。$(br2)同一条物元不能占据两格，需要先行拆分。依次上传产物与剩下的容器，返回其物元，没有对应配方时返回空列表。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:recipe",
+      "anchor": "homo:recipe",
+      "input": "str, num",
+      "output": "[mote] | [str] | null",
+      "text": "照配方字符串从枢纽取料，合成 num 次。材料充足时合成并返回产物的物元；不足时返回缺少的原料的命名空间；配方不成立时为 null。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "字符串从左到右、从上到下写出工作台九格的命名空间，以英文逗号隔开，空格子写 `*`，末尾的空格子可省。$(l:patterns/spells/motes#homo:recipes)$(action)检验/$所得的字符串可直接使用。$(br2)取料只看种类，附魔的物品也会被用掉。剩下的容器也会上传，但不在返回列表中。"
+    }
+  ]
+}

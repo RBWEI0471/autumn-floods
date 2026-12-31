@@ -1,0 +1,64 @@
+{
+  "advancement": "homo:unlock/spell_2",
+  "autumnfloods:reveal": "homo:daoshu",
+  "name": "门径",
+  "icon": "minecraft:beacon",
+  "category": "patchouli:patterns/spells",
+  "sortnum": 7,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexal:gate/make",
+      "anchor": "hexal:gate/make",
+      "input": "vec → gate$(br)vec, entity",
+      "output": "gate",
+      "text": "$(br2)构筑一个门径并返回对应的门径 iota，消耗 800,000 点媒质。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "获得的门径 iota 可重复使用，丢失后不可找回，应妥善保管。$(br2)若给出 vec，则为位置门径，通往该坐标。$(br2)若给出 vec 与 entity，则为实体门径，通往 entity 的位置加上 vec 偏移；至多偏移 32 格。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexal:gate/mark",
+      "anchor": "hexal:gate/mark",
+      "input": "gate, entity",
+      "output": "",
+      "text": "将指定实体标记于指定门径，$(l:patterns/spells/gates#hexal:gate/close)$(action)坍缩/$时传送；可同时标记多个实体。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexal:gate/close",
+      "anchor": "hexal:gate/close",
+      "input": "gate",
+      "output": "",
+      "text": "$(br)将标记的全部实体传送到对应门径处，随后清空标记。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexal:gate/unmark",
+      "anchor": "hexal:gate/unmark",
+      "input": "gate, entity",
+      "output": "",
+      "text": "取消指定实体在对应门径上的标记。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "header": "hexcasting.action.hexal:gate/mark/num/get",
+      "op_id": "hexcasting:abs",
+      "anchor": "hexal:gate/mark/num/get",
+      "input": "gate",
+      "output": "num",
+      "text": "返回门径标记的实体数量。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexal:gate/mark/get",
+      "anchor": "hexal:gate/mark/get",
+      "input": "gate, entity",
+      "output": "bool",
+      "text": "判断指定实体是否被指定门径标记。"
+    }
+  ]
+}

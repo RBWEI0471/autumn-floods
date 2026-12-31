@@ -1,0 +1,32 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "autumnfloodspedestal:slate_jar",
+          "functions": [
+            {
+              "function": "minecraft:copy_nbt",
+              "source": "block_entity",
+              "ops": [
+                {
+                  "source": "attachments[{items:[{}]}]",
+                  "target": "BlockEntityTag.attachments",
+                  "op": "append"
+                },
+                {
+                  "source": "ForgeData.autumnfloods_offhand_slot",
+                  "target": "BlockEntityTag.ForgeData.autumnfloods_offhand_slot",
+                  "op": "replace"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

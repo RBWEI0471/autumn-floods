@@ -1,0 +1,148 @@
+{
+  "advancement": "homo:daoshu",
+  "secret": true,
+  "name": "生物",
+  "icon": "minecraft:jack_o_lantern",
+  "category": "patchouli:patterns/spells",
+  "sortnum": 1,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:name",
+      "anchor": "homo:name",
+      "input": "entity | num, str",
+      "output": "",
+      "text": "命名实体或指定槽位的物品。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:tell",
+      "anchor": "homo:tell",
+      "input": "entity, any",
+      "output": "",
+      "text": "向一个施法者发送内容为 any 的讯息，或高亮命名其他实体。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:yaw",
+      "anchor": "homo:yaw",
+      "input": "entity, vec",
+      "output": "",
+      "text": "令指定实体看向坐标。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:ride",
+      "anchor": "homo:ride",
+      "input": "entity.1, entity.2",
+      "output": "",
+      "text": "令 entity.1 骑乘 entity.2，若二者已经处于相互骑乘的状态，则将其解除。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:blink",
+      "anchor": "hexcasting:blink",
+      "input": "entity, num",
+      "output": "",
+      "text": "将指定实体沿其视线方向传送 num 格。消耗 距离 * 5,000 点媒质。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:add_motion",
+      "anchor": "hexcasting:add_motion",
+      "input": "entity, vec",
+      "output": "",
+      "text": "推动指定实体，将 vec 叠加到其速度上。消耗 vec 模长² * 2,000 点媒质；本次施法中再次驱动同一实体时，每次额外消耗 2,000 点。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:flight/time",
+      "anchor": "hexcasting:flight/time",
+      "input": "entity, num",
+      "output": "",
+      "text": "给予指定玩家自由飞行的能力，持续时长为 num，单位为秒。此能力与$(l:patterns/spells/entity#hexcasting:flight/range)$(action)隐士之飞行/$给予的不能并存。消耗 num * 1,000 点媒质。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:flight/range",
+      "anchor": "hexcasting:flight/range",
+      "input": "entity, num",
+      "output": "",
+      "text": "给予指定玩家在一片区域内自由飞行的能力。区域的中心固定为其当前的坐标，半径为 num，高度不限；一旦离开范围，则失去此能力。消耗 num * 5,000 点媒质，至少 5,000 点。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:high",
+      "anchor": "homo:high",
+      "input": "entity, num",
+      "output": "",
+      "text": "将指定实体向上传送 num 格，保留其速度，落点不受施法范围限制。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:flight",
+      "anchor": "hexcasting:flight",
+      "input": "entity",
+      "output": "",
+      "text": "给予指定玩家滑翔的能力，如同穿戴鞘翅，并将其弹向空中。按下空格即展开；落地或撞上方块时，失去此能力。消耗 10,000 点媒质。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:pos",
+      "anchor": "homo:pos",
+      "input": "entity, vec",
+      "output": "",
+      "text": "将 entity 传送至 vec，距离至多 16 格，消耗 距离² * 1,000 点媒质。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:teleport/great",
+      "anchor": "hexcasting:teleport/great",
+      "input": "entity, vec",
+      "output": "",
+      "hex_size": 8,
+      "text": "传送指定实体，偏移为 vec。消耗 100,000 点媒质。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:control",
+      "anchor": "homo:control",
+      "input": "entity.1, entity.2",
+      "output": "",
+      "text": "令能够攻击的 entity.1 攻击 entity.2。消耗二者当前生命值的较低者 * 1,000 点媒质。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:simulation",
+      "anchor": "homo:simulation",
+      "input": "entity, str, num",
+      "output": "",
+      "text": "假冒 str 对应的生物对指定生物造成 num 点伤害。$(br2)str 为生物的命名空间。每个生物累计至多受此伤害 4 点。消耗 100 点媒质。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:imprison",
+      "anchor": "homo:imprison",
+      "input": "entity, num",
+      "output": "",
+      "text": "囚禁指定实体，禁止其改变维度与坐标，持续时长为 num，单位为 tick；再次施放则重新计时。消耗 num * 100 点媒质。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:rotate",
+      "anchor": "homo:rotate",
+      "input": "entity, vec, num",
+      "output": "",
+      "text": "将 entity 的坐标绕一条轴旋转 num 弧度：轴过世界原点，方向为 vec；从 vec 所指的一端看向原点，旋转为顺时针。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:tear",
+      "anchor": "homo:tear",
+      "input": "entity, vec",
+      "output": "",
+      "text": "将 vec 叠加到指定生物的速度上；若 vec 抵消了它原有的运动，则将其撕裂，伤害数值为原运动方向上被抵消速度的平方。若速率增加不少于 1，则消耗 增加量 * 30,000 点媒质，否则消耗 100 点媒质。"
+    }
+  ]
+}

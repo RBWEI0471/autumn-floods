@@ -1,0 +1,57 @@
+{
+  "advancement": "hexcasting:opened_eyes",
+  "secret": true,
+  "name": "法术环",
+  "icon": "autumnfloodspedestal:slate_jar",
+  "category": "patchouli:items",
+  "sortnum": 4,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "无论是造物还是缀品，都依附于我的意识。但若是能根据条件，在一定范围内独立运行法术，那任何机器与之相比恐怕都要相形失色了。$(br2)我将这样的结构命名为法术环——构建一个回环，过程展示逻辑，而开端也将是终结。法术环的范围是恰好装下整圈的长方体，法术只能影响范围以内。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "法术环由一块促动石或制动石与一串石板围成首尾相接的一圈。以促动石为例：启动后，一道媒质波从促动石的正面出发，沿石板走一圈，回到促动石为止。途中每经过一块有图案的石板，就运行那个图案，没有图案的石板只是路。$(br2)每一步只能有一个去处，有两个以上出口或没有出口，就停下。法术环所需的媒质从促动石取，用漏斗送入即可。"
+    },
+    {
+      "type": "patchouli:crafting_multi",
+      "heading": "促动石与制动石",
+      "recipes": [
+        "minecraft:kjs/hexcasting_impetus_rightclick",
+        "minecraft:kjs/hexcasting_impetus_redstone"
+      ],
+      "text": "右击作为施法者启动促动石。制动石收到红石信号时启动，手持存有施法者的物品右击绑定施法者。绑定后，除了法术环本身的范围，施法者身边以身高为半径的一圈也算在内。空手潜行右击解除绑定。"
+    },
+    {
+      "type": "patchouli:crafting_multi",
+      "heading": "导向石",
+      "recipes": [
+        "minecraft:kjs/hexcasting_directrix_redstone",
+        "minecraft:kjs/hexcasting_directrix_boolean"
+      ],
+      "text": "导向石放在路上，让媒质波依条件改向。红石导向石依红石信号的有无走向相反的两边；布尔导向石取走栈顶的布尔值，依 True 或 False 改向，栈空或栈顶不是布尔值则发生事故，法术环停下。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "autumnfloodspedestal:pedestal",
+      "recipe2": "autumnfloodspedestal:slate_jar"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "支架是法术环路径的一部分，媒质波会从中经过。可以嵌入一个核心或别的能存放 iota 的物品，手持右击放入，空手右击取回。$(br2)媒质波经过支架时，将其中的 iota 放到栈上，物品本身不消耗；若正处在内省之中，则写进正在写的列表。$(br2)板岩罐则是一个有 27 格的容器，通过指派由法术环使用。即使法术环有施法者，指派后依旧可以改用板岩罐的物品和副手。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": ""
+    },
+    {
+      "type": "patchouli:image",
+      "images": [
+        "hexcasting:textures/gui/entries/spell_circle.png"
+      ],
+      "border": true
+    }
+  ]
+}

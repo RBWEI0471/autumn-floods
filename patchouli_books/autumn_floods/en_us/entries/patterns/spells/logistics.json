@@ -1,0 +1,55 @@
+{
+  "advancement": "homo:unlock/spell_2",
+  "autumnfloods:reveal": "homo:daoshu",
+  "name": "物流",
+  "icon": "minecraft:dropper",
+  "category": "patchouli:patterns/spells",
+  "sortnum": 6,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "这一章的图案均不受施法范围限制，用于在容器与物元彼此间输送。$(br2)指定容器时，仅给出坐标则默认指向全部槽位，槽位编号从 0 起始。要仅访问某一面，写作 [vec, vec]，第二个向量从容器中心指向要访问的那一面。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "指定物品有三种方式：$(br)$(li)$(l)num$()：该槽位中的物品。$(li)$(l)str$()：该命名空间的物品。$(li)$(l)dict$()：键值包含它的物品。$(br2)放入容器的次序同样有三种：$(li)$(l)num$()：先放该槽位，再依次放其余槽位。$(li)$(l)True$()：先与相同物品堆叠，再放空槽位。$(li)$(l)False$()：按编号依次放。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:get_contain",
+      "anchor": "homo:get_contain",
+      "input": "vec | [vec, vec], num | str | dict, null | bool",
+      "output": "any",
+      "text": "$(br)依据第三个参数筛选全部或指定物品，依据第二个参数筛选物品或返回的信息格式，返回物品的信息。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "第三个参数若为 null，依据第二个参数的内容和类型返回信息：$(l)0$()返回全部槽位的编号，$(l)负数$()返回空槽位编号，而$(l)正数$()则返回非空槽位编号；任意字符串 iota 返回容器中全部物品的命名空间，而任意键值 iota 则返回全部物品的键值。$(br2)若为布尔值，则对于第二个参数指定的物品返回另两类信息之一。信息由详到略为键值 dict、命名空间 str、槽位编号 num，True 返回更详细的，而 False 返回更简略的。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:contain_mote",
+      "anchor": "homo:contain_mote",
+      "input": "vec | [vec, vec], num.1 | str | dict, num.2",
+      "output": "[mote]",
+      "text": "$(br)将容器中的物品上传，返回其物元。$(br2)参数依次为来源、物品和数量上限。每个槽位各成一条物元。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:mote_contain",
+      "anchor": "homo:mote_contain",
+      "input": "vec | [vec, vec], mote | str | dict, num.1 | bool, num.2",
+      "output": "num",
+      "text": "$(br)将物元下载到容器，返回放入的数量。$(br2)参数依次为去处、物品、放入次序和数量上限；物品用 str、dict 或一条物元指定。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:contain_contain",
+      "anchor": "homo:contain_contain",
+      "input": "vec.1 | [vec, vec], vec.2 | [vec, vec], num.1 | str | dict, num.2 | bool, num.3",
+      "output": "num",
+      "text": "$(br2)将物品从一个容器搬到另一个，返回搬运的数量。$(br2)参数依次为来源、去处、物品、放入次序和数量上限。"
+    }
+  ]
+}

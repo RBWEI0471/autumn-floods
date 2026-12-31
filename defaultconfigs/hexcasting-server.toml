@@ -1,9 +1,3 @@
-#Resource locations of disallowed actions. Trying to cast one of these will result in a mishap.
-actionDenyList = [
-	"hextweaks:infusion","hexcasting:explode/fire","hexcasting:explode","hexoverpowered:factor_cut","hexparse:learn_patterns"
-]
-#Should items fly out of the player's inventory when using Greater Teleport?
-greaterTeleportSplatsItems = false
 #Should villagers take offense when you flay the mind of their fellow villagers?
 villagersOffendedByMindMurder = true
 #Resource locations of dimensions you can't Blink or Greater Teleport in.
@@ -19,15 +13,22 @@ doesTrueNameHaveAmbit = true
 	#0 = wood, 1 = stone, 2 = iron, 3 = diamond, 4 = netherite.
 	#Range: 0 ~ 4
 	opBreakHarvestLevel = 4
+	#Should items fly out of the player's inventory when using Greater Teleport?
+	greaterTeleportSplatsItems = false
+	#Resource locations of disallowed actions. Trying to cast one of these will result in a mishap. For example, hexcasting:get_caster will prevent Mind's Reflection.
+	actionDenyList = []
+	#Maps resource locations to the scaling factor for that specific action's media cost. For example, hexcasting:add_motion 3 will make Impulse cost 3x as much.
+	costRescaleList = ["hexcasting:raycast 0","hexcasting:raycast/entity 0","hexcasting:raycast/axis 0","hexcasting:blink 0.2","hexcasting:add_motion 0.2","hexcasting:flight/range 0.25","hexcasting:flight 0.1","hexcasting:flight/time 0.05","hexcasting:teleport/great 0.1","hexcasting:place_block 0.08","hexcasting:break_block 0.08","hexcasting:create_water 0.01","hexcasting:create_lava 0.01","hexcasting:destroy_water 0.05","hexcasting:ignite 0.01","hexcasting:conjure_block 0.01","hexcasting:conjure_light 0","hexcasting:sentinel/create 0.01","hexcasting:sentinel/create/great 0.01","hexcasting:sentinel/destroy 0","hexcasting:sentinel/get_pos 0","hexcasting:sentinel/wayfind 0","hexcasting:beep 0","hexcasting:erase 0","hexcasting:bonemeal 0.11112","moreiotas:string/block/set 0","hexcasting:summon_rain 0.2","hexcasting:dispel_rain 0.4","hexcasting:lightning 0.4","hexcasting:potion/weakness 0.1","hexcasting:potion/levitation 0.05","hexcasting:potion/wither 0.01","hexcasting:potion/poison 0.030004","hexcasting:potion/slowness 0.030004","hexcasting:potion/regeneration 0.1","hexcasting:potion/night_vision 0.5","hexcasting:potion/absorption 0.1","hexcasting:potion/haste 0.30004","hexcasting:potion/strength 0.30004","hexal:gate/close 0","hexal:gate/mark 0","hexal:gate/unmark 0","hexcasting:akashic/read 0","hexcasting:akashic/write 0","hexcellular:create_property 0","hexcellular:set_property 0","hexal:mote/storage/bind 0","hexal:mote/storage/bind/temp 0","hexal:mote/make 0","hexal:mote/return 0","hexal:wisp/consume 0","hexal:wisp/move/speed/set 0"]
+	#All media costs, except for actions in the #hexcasting:cannot_modify_cost tag, will be multiplied by this value.If you want to modify the cost of an action in that tag, use the per-action list above.
+	#Range: 0.0 ~ 1.7976931348623157E308
+	globalCostScaling = 1.0
 
 ["Spell Circles"]
 	#The maximum number of slates in a spell circle
 	#Range: > 4
 	maxSpellCircleLength = 2147483647
 	#Resource locations of disallowed actions within circles. Trying to cast one of these in a circle will result in a mishap. For example: hexcasting:get_caster will prevent Mind's Reflection.
-	circleActionDenyList = [
-	"hextweaks:infusion","hexcasting:explode/fire","hexcasting:explode","hexoverpowered:factor_cut","hexparse:learn_patterns"
-]
+	circleActionDenyList = []
 
 [Loot]
 	#The chance for wandering traders to sell an Ancient Scroll

@@ -1,0 +1,23 @@
+{
+  "advancement": "hexcasting:enlightenment",
+  "secret": true,
+  "name": "罅隙",
+  "icon": "minecraft:painting",
+  "category": "patchouli:patterns/great_spells",
+  "sortnum": 10,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:space",
+      "anchor": "homo:space",
+      "input": "vec.1, vec.2, vec.3, [str], bool",
+      "output": "",
+      "text": "$(br)偏移一个区域，不受施法范围限制。记偏移的方块数量为 a，湮灭的方块数量为 b，消耗 (log10(a) + 1)² * 100,000 + b * 10 点媒质。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "以 vec.1 与 vec.2 为对角，将长方体区域内的全部实体与符合名单的方块整体偏移 vec.3，[str] 为方块的命名空间组成的名单，若 bool 为 True，则选中所有名称包含于列表内的方块；若为 False，则排除所有名称包含于列表内的方块。偏移的方块会替换掉落点原有的方块；区域内其余的方块直接湮灭。"
+    }
+  ]
+}

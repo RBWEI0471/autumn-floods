@@ -1,0 +1,140 @@
+{
+  "advancement": "hexcasting:opened_eyes",
+  "secret": true,
+  "name": "名象",
+  "icon": "minecraft:name_tag",
+  "category": "patchouli:progress",
+  "sortnum": 5,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "赫尔墨斯与托特合称三重伟大者，共同把守着本质之本质。名字即是事物，是事物在表象王国中存在并有效的样子。$(br2)如同异乡的灵魂安睡于金字塔中，不曾到来也不会离去。二者之间的秘密是一道门关，正如雅努斯的开启即是关闭。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "咒术于是将自己与狂想分开，不能言说的奥秘也不再被发问。凡能划分的便归诸于咒术，凡不能划分的归于诸神。$(br2)直到万物因咒术而得以光辉，诸神的历史归诸于迷狂的大梦……$(br2)但，果真如此吗？"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "存在一个迷狂的咒术，咒术本身包含着图案赫尔墨斯，运行时其中的赫尔墨斯将运行的咒术列表，与这个迷狂的咒术列表本身相同，它自身必须严格由自身构造，每次开始时栈上不存在其他列表和图案，中途不能获取外部的信息，如此接连 7 次后自行停下。$(br2)仅允许使用本页给出的图案。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:construct",
+      "anchor": "hexcasting:construct",
+      "input": "list, any",
+      "output": "list",
+      "text": "将 any 添加到 list 的开头。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:sub",
+      "anchor": "hexcasting:sub",
+      "input": "num.1 | vec.1, num.2 | vec.2",
+      "output": "num | vec",
+      "text": "$(br)$(li)若为两个数，返回 num.1 - num.2。$(li)若为两个向量，返回向量 vec.1 - vec.2。$(li)若为数和向量，按原次序逐分量相减。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:bool_coerce",
+      "anchor": "hexcasting:bool_coerce",
+      "input": "any",
+      "output": "bool",
+      "text": "判断指定 iota 的真假：0、null、False、空列表、空字符串、空键值、零向量、全零矩阵、注释、无效 iota，以及已空的物元为 False；其余为 True。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:if",
+      "anchor": "hexcasting:if",
+      "input": "bool, any.1, any.2",
+      "output": "any",
+      "text": "若 bool 为 True，则返回 any.1；若为 False，则返回 any.2。"
+    },
+    {
+      "type": "patchouli:manual_pattern",
+      "op_id": "hexcasting:number",
+      "anchor": "Numbers",
+      "input": "",
+      "output": "num",
+      "text": "通过图案绘制数字一共有两种可用的方法。",
+      "patterns": [
+        {
+          "startdir": "SOUTH_EAST",
+          "signature": "aqaa"
+        },
+        {
+          "startdir": "NORTH_EAST",
+          "signature": "dedd",
+          "q": 3
+        }
+      ]
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:swap",
+      "anchor": "hexcasting:swap",
+      "input": "any.1, any.2",
+      "output": "any.2, any.1",
+      "text": "交换栈顶的两个元素。"
+    },
+    {
+      "type": "patchouli:manual_pattern",
+      "header": "hexcasting.action.hexcasting:open_paren",
+      "anchor": "hexcasting:open_paren",
+      "text": "将此后绘制的图案写入列表，而不运行，直至绘制$(l:patterns/elements#hexcasting:close_paren)$(action)反思/$。",
+      "patterns": {
+        "startdir": "WEST",
+        "signature": "qqq"
+      }
+    },
+    {
+      "type": "patchouli:manual_pattern",
+      "header": "hexcasting.action.hexcasting:close_paren",
+      "anchor": "hexcasting:close_paren",
+      "text": "结束$(l:patterns/elements#hexcasting:open_paren)$(action)内省/$，返回写成的列表。",
+      "patterns": {
+        "startdir": "EAST",
+        "signature": "eee"
+      }
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:runtime_escape",
+      "anchor": "hexcasting:runtime_escape",
+      "input": "",
+      "output": "any",
+      "text": "将下一个 iota 直接返回，而不运行。$(br2)类似于$(l:patterns/elements#hexcasting:escape)$(action)考察/$，但在$(l:patterns/elements#hexcasting:open_paren)$(action)内省/$中，深思自身写入列表，待列表运行时才生效。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:eval",
+      "anchor": "hexcasting:eval",
+      "input": "pattern | [pattern]",
+      "output": "many",
+      "text": "设立边界后运行图案列表，返回运行结果。接受单个可执行 iota 时也将运行。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:halt",
+      "anchor": "hexcasting:halt",
+      "text": "直至上一处边界为止，停止咒术的运行；若没有边界，则全部停止并清空栈。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:duplicate",
+      "anchor": "hexcasting:duplicate",
+      "input": "any",
+      "output": "any, any",
+      "text": "复制栈顶的元素。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:print",
+      "anchor": "hexcasting:print",
+      "input": "any",
+      "output": "any",
+      "text": "向施法者揭示栈顶的 iota。"
+    }
+  ]
+}

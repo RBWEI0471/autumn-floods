@@ -10,10 +10,6 @@
         },
         {
           "type": "minecraft:item",
-          "name": "quark:flamerang"
-        },
-        {
-          "type": "minecraft:item",
           "name": "minecraft:enchanted_golden_apple"
         },
         {

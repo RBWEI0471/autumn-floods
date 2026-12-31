@@ -1,0 +1,23 @@
+{
+  "advancement": "hexcasting:enlightenment",
+  "secret": true,
+  "name": "反制",
+  "icon": "minecraft:eye_armor_trim_smithing_template",
+  "category": "patchouli:patterns/great_spells",
+  "sortnum": 9,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:reflection",
+      "anchor": "homo:reflection",
+      "input": "",
+      "output": "",
+      "text": "反制施法者受到的伤害，并尝试将伤害反制至其来源。消耗 64,000 点媒质。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "给予施法者 1 秒的反制效果，反制期间取消所有伤害；效果结束后进入 6 秒冷却。反制或冷却期间再次施放，只会令施法者凋零。$(br2)若反制期间受到来自其他实体的伤害，则将伤害反制至该实体，且不进入冷却。"
+    }
+  ]
+}

@@ -14,7 +14,7 @@
 	#Range: 1.0E-4 ~ 10000.0
 	particlesCost = 1.0E-4
 	#Range: 1.0E-4 ~ 10000.0
-	placeTypeCost = 0.125
+	placeTypeCost = 0.01
 	#Range: 1.0E-4 ~ 10000.0
 	smeltCost = 0.1
 

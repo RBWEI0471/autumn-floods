@@ -1,0 +1,27 @@
+{
+  "advancement": "homo:daoshu",
+  "secret": true,
+  "name": "教程 - 道术",
+  "icon": "minecraft:barrel",
+  "category": "patchouli:notes",
+  "sortnum": 4,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "图案一绘制就要运行，就像言语出口就传达了意思。可以说，一个图案本身不只代表了它要进行的操作，还天然地具有运行的本性。可若是咒术本身另有安排，或者时机不对，就要让它们存为信息，缄默不言。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "譬如一段咒术，往往会希望复用，简单的做法是先画内省，此后绘制的每个图案就作为笔顺记下来，这就是图案 iota；到画出反思时，就返回存有全部图案 iota 的列表。$(br2)咒术本身于是也成了一个对象，可以将其存储，修改，或在适当的时候运行。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "而若是想将这个咒术列表重新运行，就需要$(l:patterns/meta#hexcasting:eval)$(action)赫尔墨斯之策略/$这类图案。他们将咒术列表中的 iota 依次执行的操作，就可以称之为狭义的「元运行」。$(br2)咒术列表里的每一项 iota 都要是可执行的，现阶段可执行的 iota 就只有图案 iota。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "譬如「$(l:patterns/constants#hexcasting:const/true)$(action)真之精思/$」是一个返回布尔 iota 「True」 的操作，其图案 iota 执行时就会返回 True。但若是列表里放着 True 本身，运行到它就会出现错误，显然真只是执行判断的结果，而并不是一个说出判断的东西。要让他们只返回栈上但不被执行，在之前绘制一个深思即可。"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "secret": true,
+  "name": "杂项",
+  "icon": "hexcasting:textures/item/cad/3_focus_empty.png",
+  "description": "物质，盲目的物质，没有方向，也没有自由。$(br2)将咒法的沟回镌刻至蕴含潜能的质料之中，便能构造出各司其职的代用品。尽管他们远不如图案接近理念，但在真正且唯一的作品之前，也可以作为显现的中介。",
+  "sortnum": 2
+}

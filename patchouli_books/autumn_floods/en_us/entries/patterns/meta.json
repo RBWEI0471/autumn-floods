@@ -1,0 +1,239 @@
+{
+  "advancement": "homo:daoshu",
+  "secret": true,
+  "name": "元运行",
+  "icon": "minecraft:shulker_box",
+  "category": "patchouli:patterns",
+  "sortnum": 7,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "赫尔墨斯系列的法术在当前咒术里运行图案列表，运行完毕后回到原处继续，剩余的 iota 留在栈中。$(br2)类似于赫尔墨斯的图案会在设立边界后运行图案列表，返回运行结果。但只有赫尔墨斯、汉诺与海奎特之策略可以接收单个图案视为列表运行。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:eval",
+      "anchor": "hexcasting:eval",
+      "input": "pattern | [pattern]",
+      "output": "many",
+      "text": "设立边界后运行图案列表，返回运行结果。接受单个可执行 iota 时也将运行。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:echo",
+      "anchor": "homo:echo",
+      "input": "[pattern], num",
+      "output": "many",
+      "text": "类似于$(l:patterns/meta#hexcasting:eval)$(action)赫尔墨斯之策略/$，运行图案列表 num 次，每次继承上一次的结果。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexflow:call_stack",
+      "anchor": "hexflow:call_stack",
+      "input": "pattern | [pattern], num?",
+      "output": "many",
+      "text": "$(br)类似于$(l:patterns/meta#hexcasting:eval)$(action)赫尔墨斯之策略/$，但初始栈为空；若给出 num，则初始栈为栈顶的 num 个 iota。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:halt",
+      "anchor": "hexcasting:halt",
+      "text": "直至上一处边界为止，停止咒术的运行；若没有边界，则全部停止并清空栈。"
+    },
+    {
+      "advancement": "hexcasting:opened_eyes",
+      "type": "patchouli:pattern",
+      "op_id": "homo:while",
+      "anchor": "homo:while",
+      "input": "pattern | [pattern]",
+      "output": "many",
+      "text": "检视栈顶的 iota，若$(l:patterns/stack/logic#hexcasting:bool_coerce)$(action)占卜之纯化/$判断栈顶 iota 为真，则运行图案列表，如此反复，直至为假。"
+    },
+    {
+      "advancement": "hexcasting:opened_eyes",
+      "type": "patchouli:text",
+      "text": "托特系列的法术设立边界后遍历一组元素，逐个运行图案列表，每轮处理一个，最后返回一个列表。$(br2)各图案的区别在于每轮的初始栈与最后返回的内容；各轮之间，渡鸦之思始终保留。与赫尔墨斯系列不同，这一系列只接收图案列表。$(br2)类似于托特的图案会在设立边界后遍历一组元素，返回各轮的结果。"
+    },
+    {
+      "advancement": "hexcasting:opened_eyes",
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:for_each",
+      "anchor": "hexcasting:for_each",
+      "input": "[pattern], list",
+      "output": "list",
+      "text": "遍历 list 中的元素。每轮以施放时的栈为初始栈，放入 list 中的一个元素，然后运行图案列表，直至依次遍历全部元素。返回由每轮剩余的全部 iota 依次组成的列表。"
+    },
+    {
+      "advancement": "hexcasting:opened_eyes",
+      "type": "patchouli:pattern",
+      "op_id": "hexflow:pure_map",
+      "anchor": "hexflow:pure_map",
+      "input": "[pattern], list",
+      "output": "list",
+      "text": "类似于$(l:patterns/meta#hexcasting:for_each)$(action)托特之策略/$，但初始栈为空。"
+    },
+    {
+      "advancement": "hexcasting:opened_eyes",
+      "type": "patchouli:pattern",
+      "op_id": "hexflow:pure_reduce",
+      "anchor": "hexflow:pure_reduce",
+      "input": "[pattern], list",
+      "output": "list",
+      "text": "类似于$(l:patterns/meta#hexcasting:for_each)$(action)托特之策略/$，但初始栈中先放入 list 的首个元素；每轮在上一轮剩余的栈上放入下一个元素，然后运行图案列表。返回由最后一轮剩余的全部 iota 组成的列表。"
+    },
+    {
+      "advancement": "hexcasting:opened_eyes",
+      "type": "patchouli:pattern",
+      "op_id": "hexflow:sort_by/key",
+      "anchor": "hexflow:sort_by/key",
+      "input": "[pattern], list",
+      "output": "list",
+      "text": "依照图案列表的规则，升序排列 list 中的元素。$(br)每轮以 list 中的一个元素为初始栈，然后运行图案列表，取栈顶的数。返回将各元素按其数升序排列的列表。"
+    },
+    {
+      "advancement": "hexcasting:opened_eyes",
+      "type": "patchouli:pattern",
+      "op_id": "hexflow:sort_by/cmp",
+      "anchor": "hexflow:sort_by/cmp",
+      "input": "[pattern], list",
+      "output": "list",
+      "text": "依照图案列表的规则，排列 list 中的元素。$(br)每轮以 list 中的两个元素为初始栈，然后运行图案列表：若栈顶为 True，则靠近栈底的元素在前，否则在后。"
+    },
+    {
+      "advancement": "hexcasting:opened_eyes",
+      "type": "patchouli:pattern",
+      "op_id": "hexflow:for_range/line",
+      "anchor": "hexflow:for_range/line",
+      "input": "[pattern], vec.1, vec.2, num.1?, num.2?",
+      "output": "list",
+      "text": "$(br)遍历 vec.1 至 vec.2 的线段上等距的点。$(br2)类似于$(l:patterns/meta#hexcasting:for_each)$(action)托特之策略/$，但每轮向初始栈放入的是一点的坐标。"
+    },
+    {
+      "advancement": "hexcasting:opened_eyes",
+      "type": "patchouli:text",
+      "text": "num.1 为取点的方式，由下列数值相加而成：1 为包含起点，2 为包含终点，4 为将各点移至所在方块的中心，重合的点仅取一次。默认取 2。$(br2)num.2 为线段等分的段数。默认在线段跨度最大的坐标轴上，约每格取一点。$(br2)起笔时如$(l:patterns/meta#hexflow:pure_map)$(action)玛特之策略/$般加一段折线，即为无初始栈的版本。"
+    },
+    {
+      "advancement": "hexcasting:opened_eyes",
+      "type": "patchouli:pattern",
+      "op_id": "hexflow:for_range/cube",
+      "anchor": "hexflow:for_range/cube",
+      "input": "[pattern], vec.1, vec.2, num?",
+      "output": "list",
+      "text": "$(br)遍历长方体区域内的每一格，区域以 vec.1 与 vec.2 为对角。类似于$(l:patterns/meta#hexcasting:for_each)$(action)托特之策略/$，每轮放入一格的坐标。"
+    },
+    {
+      "advancement": "hexcasting:opened_eyes",
+      "type": "patchouli:text",
+      "text": "num 为遍历的次序：1 为由近及远，2 为由远及近，距离均以施法者为准；3 为随机。$(br2)默认取 0：坐标由小到大，先沿 x 轴走完一行，再沿 y 轴换行，最后沿 z 轴换面。$(br2)起笔时如$(l:patterns/meta#hexflow:pure_map)$(action)玛特之策略/$般加一段折线，即为无初始栈的版本。"
+    },
+    {
+      "advancement": "hexcasting:opened_eyes",
+      "type": "patchouli:pattern",
+      "op_id": "hexflow:for_range/floodfill",
+      "anchor": "hexflow:for_range/floodfill",
+      "input": "[pattern], vec, num.1?, num.2?",
+      "output": "list",
+      "text": "$(br)自坐标处的方块起，遍历相连的同种方块。类似于$(l:patterns/meta#hexcasting:for_each)$(action)托特之策略/$，每轮放入一个方块的坐标，由近及远，不超出施法范围。"
+    },
+    {
+      "advancement": "hexcasting:opened_eyes",
+      "type": "patchouli:text",
+      "text": "num.1 为相连的方式，由下列数值相加而成：1 为共面，2 为共棱，4 为共顶点。默认取 1。$(br2)num.2 为至多连锁的方块数量，包括坐标处的方块；默认不限。$(br2)起笔时如$(l:patterns/meta#hexflow:pure_map)$(action)玛特之策略/$般加一段折线，即为无初始栈的版本。"
+    },
+    {
+      "advancement": "hexcasting:opened_eyes",
+      "type": "patchouli:text",
+      "text": "拖延系列的法术另起进程运行图案列表，原咒术继续向下，各法术的区别在于何时运行。$(br2)新进程有自己的栈，其中的 iota 不会回到原咒术；要带过去的数据，可先写入渡鸦之思，事件触发的进程除外。$(br2)类似于修普诺斯的图案会另起进程运行图案列表。"
+    },
+    {
+      "advancement": "hexcasting:opened_eyes",
+      "type": "patchouli:pattern",
+      "op_id": "homo:time",
+      "anchor": "homo:time",
+      "input": "[pattern], num",
+      "output": "",
+      "text": "延迟 num tick，然后创建新进程运行图案列表。新进程的初始记存等同于创建时的记存。"
+    },
+    {
+      "advancement": "hexcasting:opened_eyes",
+      "type": "patchouli:pattern",
+      "op_id": "hexoverpowered:mind_env/schedule",
+      "anchor": "hexoverpowered:mind_env/schedule",
+      "input": "pattern | [pattern], num",
+      "output": "",
+      "text": "类似于$(l:patterns/meta#homo:time)$(action)修普诺斯之策略/$，但进程的环境无声音与提示，记存仅继承渡鸦之思，每名施法者同时仅能存在一个拖延进程，再次施放则替换。"
+    },
+    {
+      "advancement": "hexcasting:opened_eyes",
+      "type": "patchouli:pattern",
+      "op_id": "hexoverpowered:mind_env/running_code",
+      "anchor": "hexoverpowered:mind_env/running_code",
+      "input": "",
+      "output": "[pattern] | null",
+      "text": "返回$(l:patterns/meta#hexoverpowered:mind_env/schedule)$(action)拖延之策略/$正在延迟或运行的图案列表。"
+    },
+    {
+      "advancement": "hexcasting:opened_eyes",
+      "type": "patchouli:pattern",
+      "op_id": "homo:key",
+      "anchor": "homo:key",
+      "input": "[pattern]",
+      "output": "",
+      "text": "类似于$(l:patterns/meta#homo:time)$(action)修普诺斯之策略/$，将图案列表绑定至 G 键，每当按下时运行；再次施放则替换。按键可在控制设置中更改。"
+    },
+    {
+      "advancement": "hexcasting:opened_eyes",
+      "type": "patchouli:pattern",
+      "op_id": "homo:link",
+      "anchor": "homo:link",
+      "input": "[pattern], str, num.1?, num.2?",
+      "output": "",
+      "text": "类似于$(l:patterns/meta#homo:time)$(action)修普诺斯之策略/$，在聊天栏发出名为 str 的链接，点击时运行图案列表。默认整段可点；若给出 num.1、num.2，则仅两下标之间的字可点，含较小下标，不含较大下标。"
+    },
+    {
+      "advancement": "hexcasting:opened_eyes",
+      "type": "patchouli:pattern",
+      "op_id": "homo:forever",
+      "anchor": "homo:forever",
+      "input": "[pattern], num, str →$(br)[pattern], num →$(br)null → [str]$(br)null, str → bool$(br)num, str",
+      "output": "",
+      "text": "$(br2)$(br2)循环运行图案列表，或管理已有的循环。"
+    },
+    {
+      "advancement": "hexcasting:opened_eyes",
+      "type": "patchouli:text",
+      "text": "以下是几种输入对应的操作：$(li)$(l)[pattern]$(), num, str：建立名为 str 的循环，每隔 num tick 运行一次图案列表；同名则替换。$(li)num, str：将循环 str 的间隔改为 num；num 为 0 则移除该循环。$(li)[pattern], num：每 tick 运行一次图案列表，共 num 次。$(li)null：返回全部循环的名称。$(li)null, str：返回循环 str 是否存在。$(br2)记存与施放时相同。施法者死亡时，移除循环。"
+    },
+    {
+      "advancement": "hexcasting:opened_eyes",
+      "type": "patchouli:pattern",
+      "op_id": "homo:event",
+      "anchor": "homo:event",
+      "input": "[pattern].1 | null, [pattern].2, str, num →$(br)bool | null, str, num →$(br)num, bool | null → [str]$(br)num, str",
+      "output": "[pattern]",
+      "text": "$(br2)$(br2)每当事件发生时运行图案列表；或管理已有的触发。"
+    },
+    {
+      "advancement": "hexcasting:opened_eyes",
+      "type": "patchouli:text",
+      "text": "为编号为 num 的事件设下名为 str 的触发，同名则替换。每当事件发生，先运行条件 [pattern].1，若栈顶为 True，则运行 [pattern].2；条件为 null 则直接运行。运行另起进程，初始栈中仅有一个键值，记有事件对应的数据，见后表。$(br2)对已有的触发，True 将其开启，False 将其关闭，null 将其移除。查询时，True 返回该事件中已开启的触发的名称，False 返回已关闭的，null 返回全部；str 返回该触发的图案列表。"
+    },
+    {
+      "advancement": "hexcasting:opened_eyes",
+      "type": "patchouli:text",
+      "text": "触发咒术引发的事件不做特殊处理。以下是事件与键值表的键与值的类型：$(br2)零个参数：$(br)$(li)1.玩家维度改变$(li)2.玩家重生$(li)3.玩家登入$(li)4.玩家退出$(br2)一个参数：$(br)$(li)5.物品右键：物品$(li)6.聊天：内容$(li)7.物品拾取：物品$(li)8.物品丢弃：物品"
+    },
+    {
+      "advancement": "hexcasting:opened_eyes",
+      "type": "patchouli:text",
+      "text": "两个参数：$(br)$(li)9.实体交互：实体、物品$(li)10.方块放置：方块、位置$(li)11.方块破坏：方块、位置$(li)12.击杀：实体、伤害类型$(br2)三个参数：$(br)$(li)13.方块右键：方块、物品、位置$(li)14.方块左键：方块、物品、位置$(li)15.受到伤害：实体、伤害类型、数值$(li)16.进行攻击：实体、伤害类型、数值"
+    },
+    {
+      "advancement": "hexcasting:opened_eyes",
+      "type": "patchouli:text",
+      "text": "各值对应的类型如下：$(br)$(li)实体：实体 iota$(li)位置：向量$(li)数值：数$(br2)物品、方块、伤害类型、内容均表示为字符串$(br2)受到伤害和进行攻击只在伤害生效时触发，数值为结算前的初始值；受到伤害时若无来源实体，则返回 null。"
+    }
+  ]
+}

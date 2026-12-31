@@ -1,0 +1,10 @@
+{
+	"hexcasting.action.hexoverpowered:factor_cut": "因数切割",
+	"hexcasting.action.hexoverpowered:get_personal_media": "法力之精思",
+	"hexcasting.action.hexoverpowered:get_personal_media_max": "奥术之精思",
+	"hexcasting.action.hexoverpowered:mind_patterns": "象形之精思",
+	"hexcasting.action.hexoverpowered:mind_stack/pop": "出脑之策略",
+	"hexcasting.action.hexoverpowered:mind_stack/push": "入脑之策略",
+	"hexcasting.action.hexoverpowered:mind_stack/size": "脑深之精思",
+	"hexcasting.action.hexoverpowered:yjsp_media": "沼气驱动"
+}

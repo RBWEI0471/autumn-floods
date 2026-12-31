@@ -1,0 +1,355 @@
+{
+  "advancement": "homo:zhouye",
+  "secret": true,
+  "name": "世界",
+  "icon": "minecraft:grass_block",
+  "category": "patchouli:patterns",
+  "sortnum": 1,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexal:current_tick",
+      "anchor": "hexal:current_tick",
+      "input": "",
+      "output": "num",
+      "text": "返回世界创建后经过的总时间，单位为 tick。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:world",
+      "anchor": "homo:world",
+      "input": "",
+      "output": "str",
+      "text": "返回当前维度的命名空间。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexal:light_level",
+      "anchor": "hexal:light_level",
+      "input": "vec",
+      "output": "num",
+      "text": "返回坐标处的方块光照强度，不含天光。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:sky",
+      "anchor": "homo:sky",
+      "input": "vec",
+      "output": "bool",
+      "text": "判断坐标处是否露天。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:raycast/entity",
+      "anchor": "hexcasting:raycast/entity",
+      "input": "vec.1, vec.2",
+      "output": "entity | null",
+      "text": "返回从 vec.1 沿 vec.2 方向的射线触及的第一个实体，射线不受方块阻挡。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:raycast",
+      "anchor": "hexcasting:raycast",
+      "input": "vec.1, vec.2",
+      "output": "vec | null",
+      "text": "返回从 vec.1 沿 vec.2 方向的射线触及的第一个有碰撞体积的方块的坐标，射线不受生物和流体阻挡。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:block_id",
+      "anchor": "homo:block_id",
+      "input": "vec",
+      "output": "str | null",
+      "text": "返回坐标处方块的命名空间。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:block_state",
+      "anchor": "homo:block_state",
+      "input": "vec",
+      "output": "dict | null",
+      "text": "返回坐标处方块的方块状态，形如 {Name: 命名空间, Properties: {属性: 值}}，属性值均为字符串。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:block_data",
+      "anchor": "homo:block_data",
+      "input": "vec",
+      "output": "dict | null",
+      "text": "返回坐标处方块实体的数据。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:is_air",
+      "anchor": "homo:is_air",
+      "input": "vec",
+      "output": "bool",
+      "text": "判断坐标处方块是否属于空气。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:replaceable",
+      "anchor": "homo:replaceable",
+      "input": "vec",
+      "output": "bool",
+      "text": "判断坐标处方块是否可被替换。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:shape",
+      "anchor": "homo:shape",
+      "input": "vec | entity",
+      "output": "vec",
+      "text": "返回坐标处方块或指定实体的碰撞箱尺寸，三个分量依次为 x、y、z 方向的长度。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:chunk_state",
+      "anchor": "homo:chunk_state",
+      "input": "vec",
+      "output": "num",
+      "text": "返回坐标所在区块的运行程度：0 为未加载，1 为已加载而未运行，2 为方块运行而实体静止，3 为完全运行。不受施法范围限制。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:found",
+      "anchor": "homo:found",
+      "input": "vec, num, str",
+      "output": "[vec]",
+      "text": "在以坐标为平面中心、边长 2 * num + 1、y 轴不高于该坐标且不低于 -64 的区域中，返回所有指定命名空间方块的坐标列表。按 y 从大到小排序，同一层内先按 x、再按 z 从小到大排序。不受施法范围限制。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:raycast/axis",
+      "anchor": "hexcasting:raycast/axis",
+      "input": "vec.1, vec.2",
+      "output": "vec | null",
+      "text": "返回从 vec.1 沿 vec.2 方向的射线触及的方块面的法向量。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:range",
+      "anchor": "homo:range",
+      "input": "vec | entity",
+      "output": "bool",
+      "text": "判断指定实体或坐标是否处于施法范围内。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:comparator_read",
+      "anchor": "homo:comparator_read",
+      "input": "vec",
+      "output": "num",
+      "text": "读出比较器直接读取指定方块时所得的信号，返回 0 到 15。箱子、熔炉等方块优先给出自己的比较器读数。普通红石信号取从四个水平方向读取的最大值。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:circle_block",
+      "anchor": "homo:circle_block",
+      "input": "vec, num, bool",
+      "output": "[vec]",
+      "text": "返回以坐标为球心、半径为 num 的球中方块的坐标列表：True 为整个球体，False 为球面。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:ray_block",
+      "anchor": "homo:ray_block",
+      "input": "vec.1, vec.2, bool",
+      "output": "[vec]",
+      "text": "返回射线或线段沿途经过的方块坐标列表，从起点至多延伸 1,024 步。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "若 bool 为 False，则返回从 vec.1 到 vec.2 的线段经过的方块。$(br2)若为 True，则从 vec.1 沿 vec.2 方向延伸，返回经过的方块，数量为 vec.2 的模长四舍五入。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:rectangle_block",
+      "anchor": "homo:rectangle_block",
+      "input": "vec.1, vec.2, bool | null",
+      "output": "[vec]",
+      "text": "$(br)以 vec.1 与 vec.2 为对角确定一个长方体，返回其中方块的坐标列表。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "若 bool 为 True，则返回全部方块；若为 False，则返回六个面上的方块；若为 null，则返回十二条棱上的方块。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:get_entity",
+      "anchor": "hexcasting:get_entity",
+      "input": "vec",
+      "output": "entity | null",
+      "text": "返回坐标处的实体。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:get_entity/player",
+      "anchor": "hexcasting:get_entity/player",
+      "input": "vec",
+      "output": "entity | null",
+      "text": "返回坐标处的玩家。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:get_entity/not_player",
+      "anchor": "homo:get_entity/not_player",
+      "input": "vec",
+      "output": "entity | null",
+      "text": "返回坐标处的非玩家实体。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:get_entity/living",
+      "anchor": "hexcasting:get_entity/living",
+      "input": "vec",
+      "output": "entity | null",
+      "text": "返回坐标处的生物实体。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:get_entity/monster",
+      "anchor": "hexcasting:get_entity/monster",
+      "input": "vec",
+      "output": "entity | null",
+      "text": "返回坐标处的敌对生物。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:get_entity/item",
+      "anchor": "hexcasting:get_entity/item",
+      "input": "vec",
+      "output": "entity | null",
+      "text": "返回坐标处的物品实体。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:get_entity/animal",
+      "anchor": "hexcasting:get_entity/animal",
+      "input": "vec",
+      "output": "entity | null",
+      "text": "返回坐标处的动物实体。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexal:get_entity/wisp",
+      "anchor": "hexal:get_entity/wisp",
+      "input": "vec",
+      "output": "entity | null",
+      "text": "返回坐标处的咒灵。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:zone_entity",
+      "anchor": "hexcasting:zone_entity",
+      "input": "vec, num",
+      "output": "[entity]",
+      "text": "返回以坐标为中心、半径为 num 的范围内所有实体组成的列表，由近及远排列。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:zone_block",
+      "anchor": "homo:zone_block",
+      "input": "vec, num",
+      "output": "[vec]",
+      "text": "返回以坐标为中心、半径为 num 的范围内所有方块实体的坐标列表。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:zone_entity/player",
+      "anchor": "hexcasting:zone_entity/player",
+      "input": "vec, num",
+      "output": "[entity]",
+      "text": "返回以坐标为中心、半径为 num 的范围内所有玩家组成的列表，由近及远排列。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:zone_entity/not_player",
+      "anchor": "hexcasting:zone_entity/not_player",
+      "input": "vec, num",
+      "output": "[entity]",
+      "text": "返回以坐标为中心、半径为 num 的范围内所有非玩家实体组成的列表，由近及远排列。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:zone_entity/living",
+      "anchor": "hexcasting:zone_entity/living",
+      "input": "vec, num",
+      "output": "[entity]",
+      "text": "返回以坐标为中心、半径为 num 的范围内所有生物组成的列表，由近及远排列。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:zone_entity/not_living",
+      "anchor": "hexcasting:zone_entity/not_living",
+      "input": "vec, num",
+      "output": "[entity]",
+      "text": "返回以坐标为中心、半径为 num 的范围内所有非生物实体组成的列表，由近及远排列。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:zone_entity/monster",
+      "anchor": "hexcasting:zone_entity/monster",
+      "input": "vec, num",
+      "output": "[entity]",
+      "text": "返回以坐标为中心、半径为 num 的范围内所有敌对生物组成的列表，由近及远排列。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:zone_entity/not_monster",
+      "anchor": "hexcasting:zone_entity/not_monster",
+      "input": "vec, num",
+      "output": "[entity]",
+      "text": "返回以坐标为中心、半径为 num 的范围内所有非敌对生物实体组成的列表，由近及远排列。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:zone_entity/item",
+      "anchor": "hexcasting:zone_entity/item",
+      "input": "vec, num",
+      "output": "[entity]",
+      "text": "返回以坐标为中心、半径为 num 的范围内所有物品组成的列表，由近及远排列。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:zone_entity/not_item",
+      "anchor": "hexcasting:zone_entity/not_item",
+      "input": "vec, num",
+      "output": "[entity]",
+      "text": "返回以坐标为中心、半径为 num 的范围内所有非物品实体组成的列表，由近及远排列。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:zone_entity/animal",
+      "anchor": "hexcasting:zone_entity/animal",
+      "input": "vec, num",
+      "output": "[entity]",
+      "text": "返回以坐标为中心、半径为 num 的范围内所有动物组成的列表，由近及远排列。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:zone_entity/not_animal",
+      "anchor": "hexcasting:zone_entity/not_animal",
+      "input": "vec, num",
+      "output": "[entity]",
+      "text": "返回以坐标为中心、半径为 num 的范围内所有非动物实体组成的列表，由近及远排列。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexal:zone_entity/wisp",
+      "anchor": "hexal:zone_entity/wisp",
+      "input": "vec, num",
+      "output": "[entity]",
+      "text": "返回以坐标为中心、半径为 num 的范围内所有咒灵组成的列表，由近及远排列。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexal:zone_entity/not_wisp",
+      "anchor": "hexal:zone_entity/not_wisp",
+      "input": "vec, num",
+      "output": "[entity]",
+      "text": "返回以坐标为中心、半径为 num 的范围内所有非咒灵实体组成的列表，由近及远排列。"
+    }
+  ]
+}

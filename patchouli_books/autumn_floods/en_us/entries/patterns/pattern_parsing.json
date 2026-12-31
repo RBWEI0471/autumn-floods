@@ -1,0 +1,91 @@
+{
+  "advancement": "homo:unlock/storage_1",
+  "autumnfloods:reveal": "homo:daoshu",
+  "name": "图案解析",
+  "icon": "minecraft:loom",
+  "category": "patchouli:patterns",
+  "sortnum": 9,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "法术同样有其注册名，在对应的图案页面按住左 Shift 时显示于标题之下，例如，意识之精思名为 get_caster，故此，通过指令或图案就可以将文本与图案列表相互转换：$(p)指令 $(c:/hexParse get_caster)/hexParse get_caster/$$(p)即可将存有图案-意识之精思的列表写入副手核心之中，图案列表中，图案的注册名之间以逗号相连即可。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)/hexParse \"代码文本\"$(br)或 /hexParse clipboard [重命名]：$(br)将输入的文本或剪贴板内容解析至手持核心，若提供了重命名参数则会同时将核心重命名$(br)$(li)/hexParse read：$(br)将手持核心的内容解析至聊天窗口$(br)$(li)/hexParse mind_stack push \"代码文本\"：$(br)将输入的文本解析至法杖思维栈"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexparse:focus2code",
+      "anchor": "hexparse:focus2code",
+      "input": "",
+      "output": "",
+      "text": "将手持的核心等物品中的 iota 转化为代码文字，发送至施法者的聊天栏，点击即可复制；优先取用副手。仅能以法杖施放。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexparse:code2focus",
+      "anchor": "hexparse:code2focus",
+      "input": "",
+      "output": "",
+      "text": "将剪贴板中的代码文字转化为 iota 列表，写入手持的核心等物品，优先写入副手。仅能以法杖施放，写入的内容在本次施法内无法读取。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexparse:compile",
+      "anchor": "hexparse:compile",
+      "input": "str",
+      "output": "list",
+      "text": "将代码文字转化为 iota 列表，格式与 /hexParse 相同。消耗 100,000 点媒质。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexparse:remove_comments",
+      "anchor": "hexparse:remove_comments",
+      "input": "list",
+      "output": "list",
+      "text": "移除列表中的全部注释。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexparse:create_linebreak",
+      "anchor": "hexparse:create_linebreak",
+      "input": "num",
+      "output": "comment",
+      "text": "返回一个用于换行的注释，新的一行以 num 个空格开头。仅用于代码排版，运行时没有效果。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexparse:switch_comment",
+      "anchor": "hexparse:switch_comment",
+      "input": "str | any → comment$(br)comment",
+      "output": "str",
+      "text": "$(br)将字符串转化为注释，或将注释转化为字符串；其他 iota 则以其显示的文字转化为注释。注释运行时没有效果。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:pat_num",
+      "anchor": "homo:pat_num",
+      "input": "pattern",
+      "output": "[num]",
+      "text": "将图案转化为数的列表。第一项为起始方向：东北为 0，顺时针依次至西北为 5；此后每项为一次转角：左后方为 -2，左前方为 -1，直行为 0，右前方为 1，右后方为 2。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:num_pat",
+      "anchor": "homo:num_pat",
+      "input": "[num]",
+      "output": "pattern",
+      "text": "$(l:patterns/pattern_parsing#homo:pat_num)$(action)临摹之纯化/$的逆操作，依照起始方向与各次转角拼出图案。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:exhaustive",
+      "anchor": "homo:exhaustive",
+      "input": "pattern, num",
+      "output": "pattern",
+      "text": "返回指定图案的某种对应笔顺，形状不变。"
+    }
+  ]
+}

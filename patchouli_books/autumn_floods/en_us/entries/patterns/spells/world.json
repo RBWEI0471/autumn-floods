@@ -1,0 +1,73 @@
+{
+  "advancement": "homo:unlock/spell_1",
+  "autumnfloods:reveal": "homo:daoshu",
+  "name": "世界",
+  "icon": "minecraft:bookshelf",
+  "category": "patchouli:patterns/spells",
+  "sortnum": 3,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:peace",
+      "anchor": "homo:peace",
+      "input": "str, bool → [str]$(br)null",
+      "output": "[str]",
+      "text": "$(br)禁止指定种类的生物的生成，至多六种，并返回当前禁止生成的名单。str 为生物的命名空间。若为 True，则将该种生物加入名单；若为 False，则将其移出。若给出 null，则返回名单。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:summon_rain",
+      "anchor": "hexcasting:summon_rain",
+      "input": "",
+      "output": "",
+      "hex_size": 6,
+      "text": "令世界下雨。消耗 20,000 点媒质。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:dispel_rain",
+      "anchor": "hexcasting:dispel_rain",
+      "input": "",
+      "output": "",
+      "hex_size": 6,
+      "text": "令世界停雨。消耗 20,000 点媒质。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:chunk",
+      "anchor": "homo:chunk",
+      "input": "vec →$(br)vec, bool →$(br)null",
+      "output": "[vec]",
+      "text": "$(br2)临时或永久持续加载坐标所在的区块，也可停止或查询永久的加载。永久加载消耗 100,000 点媒质。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "默认将指定区块加载 20 tick，再次施放则重新计时；若同时给出 True，则永久加载；若给出 False，则停止加载。$(br2)若给出 null，则返回施法者在当前维度永久加载的各区块中心坐标，其 y 为 0。$(br2)仅能停止自己的加载。每名施法者各维度合计至多永久加载 16 个区块，已加载的附带 True 不重复消耗。不受施法范围限制。临时加载消耗 10 点媒质。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:again",
+      "anchor": "homo:again",
+      "input": "num",
+      "output": "",
+      "text": "将世界的时间向后推进 num 小时，num 为 1 ~ 24 之间的数。消耗 10,000 点媒质。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:stop",
+      "anchor": "homo:stop",
+      "input": "",
+      "output": "",
+      "text": "停止所有维度的时间，其他玩家不受影响。施法者的动作逐渐迟滞，至多 20 秒后静止并死亡；再次施放则解除，动作以相同速率恢复。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:guard",
+      "anchor": "homo:guard",
+      "input": "vec.1, vec.2",
+      "output": "",
+      "text": "以 vec.1 与 vec.2 为对角，构筑一片长方体区域，禁止区域内方块的破坏与替换。每名施法者同时只能构筑一片，以相同区域再次施放则解除。消耗 区域体积 * 100 点媒质。"
+    }
+  ]
+}

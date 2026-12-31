@@ -1,0 +1,23 @@
+{
+  "advancement": "hexcasting:y_u_no_cast_angy",
+  "secret": true,
+  "name": "善恶",
+  "icon": "minecraft:totem_of_undying",
+  "category": "patchouli:progress",
+  "sortnum": 6,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "迷途的羔羊在夜中忏悔，$(br2)从告解到咒诅降生的那夜；$(br2)从那时神明便不再回应，$(br2)唯有骷髅地记着每场分别。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:enlightenment",
+      "anchor": "homo:enlightenment",
+      "input": "entity, vec",
+      "output": "",
+      "text": "将意识从神经中解放，升华至永恒。$(br2)首次施放需要 922 京，即 9.22 × 10¹⁸ 点媒质。"
+    }
+  ]
+}

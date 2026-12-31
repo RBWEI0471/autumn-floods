@@ -1,0 +1,135 @@
+{
+  "advancement": "homo:unlock/spell_1",
+  "autumnfloods:reveal": "homo:daoshu",
+  "name": "召唤",
+  "icon": "hexcasting:quenched_allay",
+  "category": "patchouli:patterns/spells",
+  "sortnum": 2,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:sentinel/create",
+      "anchor": "hexcasting:sentinel/create",
+      "input": "vec",
+      "output": "",
+      "text": "在坐标处召唤一个哨卫，每名施法者只有一个，再次召唤则移动到新位置。消耗 100 点媒质。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:sentinel/create/great",
+      "anchor": "hexcasting:sentinel/create/great",
+      "input": "vec",
+      "output": "",
+      "text": "类似于$(l:patterns/spells/summon#hexcasting:sentinel/create)$(action)召唤哨卫/$，但卓越哨卫能将其周围 16 格纳入施法范围，头戴探知透镜时为 32 格，消耗 200 点媒质。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:sentinel/destroy",
+      "anchor": "hexcasting:sentinel/destroy",
+      "input": "",
+      "output": "",
+      "text": "驱除施法者的哨卫。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:sentinel/get_pos",
+      "anchor": "hexcasting:sentinel/get_pos",
+      "input": "",
+      "output": "vec | null",
+      "text": "返回施法者哨卫的坐标，没有哨卫时为 null。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:sentinel/wayfind",
+      "anchor": "hexcasting:sentinel/wayfind",
+      "input": "vec",
+      "output": "vec | null",
+      "text": "返回从坐标指向施法者哨卫的方向，模长为 1，没有哨卫时为 null。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:isgreatersent",
+      "anchor": "homo:isgreatersent",
+      "input": "",
+      "output": "bool | null",
+      "text": "判断施法者的哨卫是否为卓越哨卫，没有哨卫时为 null。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:creeper",
+      "anchor": "homo:creeper",
+      "input": "vec, num",
+      "output": "",
+      "text": "在坐标处产生一场强度为 num 的爆炸，消耗 (num² * 10,000, 至多 360,000) 点媒质。大于三级的爆炸将延迟 (num, 至多 20) tick，十级以内的爆炸不伤及施法者。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:ender_pearl",
+      "anchor": "homo:ender_pearl",
+      "input": "vec.1, vec.2",
+      "output": "",
+      "text": "在 vec.1 处召唤一颗属于施法者的末影珍珠，若 vec.2 不为零向量，则沿其方向飞出；否则停在原处。消耗 10,000 点媒质。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:arrow",
+      "anchor": "homo:arrow",
+      "input": "vec, num",
+      "output": "entity",
+      "text": "在坐标处召唤一支无视重力的光灵箭，基础伤害为 num，num 为 0 ~ 5，并返回其实体 iota，消耗 num² * 1,000 点媒质。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:vex",
+      "anchor": "homo:vex",
+      "input": "vec, num",
+      "output": "",
+      "text": "在坐标处构筑一道形似哨卫的标记，持续时长为 num，单位为 tick。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexal:particles",
+      "anchor": "hexal:particles",
+      "input": "vec | [vec]",
+      "output": "",
+      "text": "在坐标处放出粒子；若给出列表，则依次连成线，相邻两点至多相距 32 格。每个坐标消耗 1 点媒质。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:beep",
+      "anchor": "hexcasting:beep",
+      "input": "vec, num.1, num.2",
+      "output": "",
+      "text": "在坐标处奏响一个音符，num.1 选乐器，num.2 定音高。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:lightning",
+      "anchor": "hexcasting:lightning",
+      "input": "vec",
+      "output": "",
+      "text": "在坐标处召唤一道闪电，该闪电对潮湿的目标存在特殊判定。消耗 60,000 点媒质。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "干燥状态下，该闪电与普通闪电无异，在短时间内造成数次 5 点伤害，而当目标的身体接触水，或在雨中露天时视为潮湿状态。$(br2)此时每道闪电每次的伤害为（闪电原伤害 + 目标护甲值）* 目标身高，不受护甲与减伤影响，每造成一次伤害便令目标陷入 1 秒的麻痹状态，麻痹期间无法行动，且失去受击后无敌帧。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:contract",
+      "anchor": "homo:contract",
+      "input": "vec",
+      "output": "entity | null",
+      "text": "在坐标处随机召唤一只生物，从最大生命值超过施法者当前生命值 10 倍、且媒质足够的生物中抽取，并返回其实体 iota。消耗其最大生命值 * 1,000 点媒质。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:impression",
+      "anchor": "homo:impression",
+      "input": "any, vec.1, vec.2 → entity$(br)entity",
+      "output": "",
+      "text": "$(br)在 vec.1 处构筑一个显示其内容的屏幕实体，朝向 vec.2 方向，显示并存储 any，返回此实体 iota。若仅给出印象实体，则将其驱散。"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "required": true,
+  "minVersion": "0.8.5",
+  "package": "com.yhy.autumnfloods.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "refmap": "autumnfloods.refmap.json",
+  "mixins": [
+    "imprison.EntityImprisonMixin",
+    "imprison.LivingImprisonMixin",
+    "imprison.PlayerImprisonMixin",
+    "imprison.PacketImprisonMixin",
+    "guard.LevelGuardMixin",
+    "guard.BlockGuardMixin",
+    "guard.PacketGuardMixin",
+    "illusion.ChunkIllusionMixin",
+    "illusion.LevelChunkIllusionMixin",
+    "illusion.StateIllusionMixin",
+    "illusion.ForgeStateIllusionMixin",
+    "illusion.LightIllusionMixin",
+    "illusion.SectionBlocksPacketAccess",
+    "illusion.PacketIllusionMixin",
+    "illusion.ChunkDataIllusionMixin",
+    "illusion.MovingIllusionMixin",
+    "illusion.PistonPredictionMixin",
+    "illusion.MovingPredictionMixin"
+  ],
+  "client": [
+    "illusion.ClientChunkIllusionMixin",
+    "illusion.PredictionIllusionMixin",
+    "illusion.ClientLevelIllusionMixin",
+    "illusion.LightEngineIllusionAccess",
+    "illusion.ClientLightIllusionMixin",
+    "illusion.ClientEventIllusionMixin"
+  ],
+  "injectors": {"defaultRequire": 1}
+}

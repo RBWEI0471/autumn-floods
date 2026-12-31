@@ -1,0 +1,94 @@
+{
+  "advancement": "homo:unlock/stack_1",
+  "autumnfloods:reveal": "homo:daoshu",
+  "name": "键值",
+  "icon": "minecraft:chiseled_bookshelf",
+  "category": "patchouli:patterns/stack",
+  "sortnum": 3,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "读写是从指定的媒介中映射出对应的结果。如果希望将这些结果用列表去记录，查找时则需记住每一个结果对应的下标，这对思维来说实在是……舍近求远。$(br2)既然如此，不妨直接关联结果与语义：就如同在构造列表之时，将用作索引的下标替换为任意 iota 代表的键那般，此后每当查找用做索引的键，便可映射出对应的结果。这就是某种新的 iota 类型，键值。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "续延与垃圾不能作键。查找时，键须与写入的完全相同，数也不容许误差；没有这个键，则得到 null。键表与值表的次序彼此对应。$(br2)当写入与移除直接改动原来的键值时，在同一次施法中，若它曾被复制，则复制所得的一并改变。将键值存入另一键值时，存入的则是当时的副本，此后互不影响。$(br2)内容相同的两个键值并不相等，只有同一个键值才与自身相等。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:empty_dict",
+      "anchor": "homo:empty_dict",
+      "output": "dict",
+      "text": "返回一个空键值。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:index_of",
+      "anchor": "hexcasting:index_of",
+      "input": "dict, key",
+      "output": "any | null",
+      "text": "返回 dict 中 key 对应的值。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:replace",
+      "anchor": "hexcasting:replace",
+      "input": "dict, key, any",
+      "output": "dict",
+      "text": "将 key 与 any 写入 dict，已有该键则替换其值；写入 null 会移除这个键。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:remove_from",
+      "anchor": "hexcasting:remove_from",
+      "input": "dict, key",
+      "output": "dict, any | null",
+      "text": "移除 dict 中的 key，依次返回新键值与该键对应的值。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:dict_keys",
+      "anchor": "homo:dict_keys",
+      "input": "dict",
+      "output": "list",
+      "text": "返回键值的全部键组成的列表。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:dict_vals",
+      "anchor": "homo:dict_vals",
+      "input": "dict",
+      "output": "list",
+      "text": "返回键值的全部值组成的列表。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:dict_ents",
+      "anchor": "homo:dict_ents",
+      "input": "dict",
+      "output": "list",
+      "text": "返回键值的全部 [键, 值] 组成的列表。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:abs",
+      "anchor": "hexcasting:abs",
+      "input": "dict",
+      "output": "num",
+      "text": "返回键值中键的数量。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:_nbt_",
+      "anchor": "homo:_nbt_",
+      "input": "dict | list, list",
+      "output": "any | null",
+      "text": "从一份数据里按路径取出其中某一项。路径是一个列表，从左到右每一项向里走一层：字符串取该键的值，数取该下标的元素。如路径 [\"Items\", 0, \"id\"]：先取 Items，再取其中第 0 个，再取它的 id。取不到则为 null。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "路径中还可以放键值，用来筛选列表：只留下含有这些键值对的元素。筛选之后的每一步分别作用于筛出的每个元素，返回各自结果组成的列表。$(br2)地质、法相、格物读出的数据里，复合数据为$(thing)键值/$，列表与数组为列表，数字都是数。"
+    }
+  ]
+}

@@ -27,9 +27,12 @@
 	#if not, mind environment series patterns will be disabled
 	EnablesMindEnvActions = true
 	#level 1 enables extra `setHealth` method call;
-	#level 2 adds saved data searching & replacing if lv.1 failed
-	#Range: 0 ~ 2
+	#level 2 adds saved data searching & replacing if lv.1 failed;
+	#level 3 skips all custom health logics and calls the most basic dying logic, runs if lv.2 failed and target is mob, §4§lMIGHT CAUSE SEVERE GLITCHES, USE WITH CAUTION§r
+	#Range: 0 ~ 3
 	TrulyHurtLevel = 0
+	#enable to remove silenced casting for `Delay` pattern, and see mishaps and prints inside
+	BypassesSilencedEnvRestrictions = false
 
 	[Pattern.FactorCut]
 		#if not, Factor Cut pattern will be disabled
@@ -51,6 +54,8 @@
 		#entities with health under hou many points can be wiped for free
 		#Range: > 0
 		FactorCutKillingBlowLine = 1
+		#Whether players immune to Factor Cut (throwing TrueName mishaps)
+		FactorCutPlayerProtection = true
 
 ["Personal Media"]
 	#Enables player's personal media pool

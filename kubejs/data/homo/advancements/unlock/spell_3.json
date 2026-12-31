@@ -1,0 +1,7 @@
+{
+  "criteria": {
+    "judged": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

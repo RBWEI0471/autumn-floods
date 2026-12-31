@@ -1,0 +1,192 @@
+{
+  "advancement": "homo:unlock/stack_1",
+  "autumnfloods:reveal": "homo:daoshu",
+  "name": "字符",
+  "icon": "minecraft:chiseled_quartz_block",
+  "category": "patchouli:patterns/stack",
+  "sortnum": 4,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "patchouli:pattern",
+      "op_id": "moreiotas:string/chat/caster",
+      "anchor": "moreiotas:string/chat/caster",
+      "input": "",
+      "output": "str",
+      "text": "返回施法者最后一次在聊天栏发送的讯息，没有则为空字符串。若设有$(l:patterns/stack/strings#moreiotas:string/chat/prefix/set)$(action)筛具之策略/$的前缀，则仅读取以其开头的讯息，返回时去掉前缀。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "moreiotas:string/parse",
+      "anchor": "moreiotas:string/parse",
+      "input": "str",
+      "output": "num | null",
+      "text": "返回指定字符串表示的数，若其中字符含有数字以外的内容则返回 null。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:iota_str",
+      "anchor": "homo:iota_str",
+      "input": "any",
+      "output": "str",
+      "text": "返回指定 iota 类型的命名空间。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "moreiotas:string/iota",
+      "anchor": "moreiotas:string/iota",
+      "input": "any",
+      "output": "str",
+      "text": "返回指定 iota 的内容。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:all_index",
+      "anchor": "homo:all_index",
+      "input": "str.1, str.2",
+      "output": "[num]",
+      "text": "返回字符 str.2 在 str.1 中出现的全部下标，没有则返回空列表。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:all_index_of",
+      "anchor": "homo:all_index_of",
+      "input": "str, [num]",
+      "output": "str",
+      "text": "依 [num] 中的下标，取出字符串中对应的字符组成字符串。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:num_to_str",
+      "anchor": "homo:num_to_str",
+      "input": "num | [num]",
+      "output": "str",
+      "text": "将数字 1 ~ 26 转化为 a ~ z；若为列表，则逐个转化后相连。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:str_to_num",
+      "anchor": "homo:str_to_num",
+      "input": "str",
+      "output": "[num]",
+      "text": "将只含 a ~ z 的指定字符串逐字符转化为数字 1 ~ 26，组成列表。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "header": "hexcasting.action.moreiotas:string/index",
+      "op_id": "hexcasting:index",
+      "anchor": "moreiotas:string/index",
+      "input": "str, num",
+      "output": "str | null",
+      "text": "返回字符串中下标为 num 的字符。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "header": "hexcasting.action.moreiotas:string/find",
+      "op_id": "hexcasting:index_of",
+      "anchor": "moreiotas:string/find",
+      "input": "str.1, str.2",
+      "output": "num",
+      "text": "返回 str.2 在 str.1 中首次出现的下标，没有则返回 -1。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "header": "hexcasting.action.moreiotas:string/sub",
+      "op_id": "hexcasting:slice",
+      "anchor": "moreiotas:string/sub",
+      "input": "str, num.1, num.2",
+      "output": "str",
+      "text": "取出字符串中下标在 num.1 与 num.2 之间的字符，含较小下标，不含较大下标。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "moreiotas:string/split",
+      "anchor": "moreiotas:string/split",
+      "input": "str.1, str.2",
+      "output": "[str]",
+      "text": "以 str.2 为分隔符拆分 str.1，返回拆分所得的字符串列表。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "header": "hexcasting.action.moreiotas:string/add",
+      "op_id": "hexcasting:add",
+      "anchor": "moreiotas:string/add",
+      "input": "str.1, str.2",
+      "output": "str",
+      "text": "将 str.2 连接至 str.1 的末尾。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "header": "hexcasting.action.moreiotas:string/mul",
+      "op_id": "hexcasting:mul",
+      "anchor": "moreiotas:string/mul",
+      "input": "str, num",
+      "output": "str",
+      "text": "返回由 num 个 str 相连而成的字符串。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:abs",
+      "anchor": "moreiotas:string/len",
+      "input": "str",
+      "output": "num",
+      "text": "返回字符串的长度。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "moreiotas:string/case",
+      "anchor": "moreiotas:string/case",
+      "input": "str, bool | null",
+      "output": "str",
+      "text": "切换指定字符串的大小写：True 全部大写，False 全部小写，null 逐字符对调。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:id_to_display_name",
+      "anchor": "homo:id_to_display_name",
+      "input": "str",
+      "output": "str | null",
+      "text": "输入完整的命名空间，返回它在施法者所用语言中的名称。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:display_name_to_id",
+      "anchor": "homo:display_name_to_id",
+      "input": "str",
+      "output": "str | null",
+      "text": "按原样匹配施法者所用语言中的名称，返回完整的命名空间。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "moreiotas:string/block/get",
+      "anchor": "moreiotas:string/block/get",
+      "input": "vec",
+      "output": "str | [str] | null",
+      "text": "返回坐标处告示牌的文字，或讲台上书的文字。返回一个字符串，各行以换行隔开；书返回列表，每页为一个字符串。没有则为 null。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "moreiotas:string/block/set",
+      "anchor": "moreiotas:string/block/set",
+      "input": "vec, str | [str]",
+      "output": "",
+      "text": "将文字写入坐标处的告示牌，或讲台上的书与笔，替换原有内容。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "moreiotas:string/chat/prefix/set",
+      "anchor": "moreiotas:string/chat/prefix/set",
+      "input": "str | null",
+      "output": "",
+      "text": "为施法者设下聊天前缀。此后以 str 开头的讯息不再公开显示，仅供$(l:patterns/stack/strings#moreiotas:string/chat/caster)$(action)耳语之精思/$读取；其余讯息照常显示，不被读取。若为 null，则取消前缀。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "moreiotas:string/chat/prefix/get",
+      "anchor": "moreiotas:string/chat/prefix/get",
+      "input": "",
+      "output": "str | null",
+      "text": "返回$(l:patterns/stack/strings#moreiotas:string/chat/prefix/set)$(action)筛具之策略/$所设的前缀，没有则为 null。"
+    }
+  ]
+}

@@ -11,4 +11,10 @@ gridSnapThreshold = 0.8
 clickingTogglesDrawing = true
 #Whether all iota types should be comma-separated in lists (by default, pattern iotas don't use commas)
 alwaysShowListCommas = false
+#Disable scrolling input for spellbooks and abaci in the normal world, keeping keybinds and staff screen scrolling normal
+disableInworldScrolling = false
+#Whether enabling advanced tooltips (F3+H) should display the full NBT of iotas stored in items like foci and spellbooks
+advancedTooltipsShowsIotaNBT = false
+#Whether patterns on active slates should be rendered without wobble (improves performance with lots of active slates)
+staticActiveSlates = false
 

@@ -1,0 +1,155 @@
+{
+  "advancement": "homo:unlock/storage_1",
+  "autumnfloods:reveal": "homo:daoshu",
+  "name": "记忆",
+  "icon": "hexcasting:akashic_bookshelf",
+  "category": "patchouli:patterns",
+  "sortnum": 4,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:stack/push",
+      "anchor": "homo:stack/push",
+      "input": "any",
+      "output": "",
+      "text": "将 any 写入法杖栈中。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:stack/pop",
+      "anchor": "homo:stack/pop",
+      "input": "",
+      "output": "any",
+      "text": "取出并返回法杖栈顶的 iota。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:write/local",
+      "anchor": "hexcasting:write/local",
+      "input": "any",
+      "output": "",
+      "text": "将 any 写入$(l:patterns/memory#hexcasting:write/local)$(thing)渡鸦之思/$，替换原有内容；若为 null，则将其清空。渡鸦之思是数种以咒术自身为存储空间的图案之一，仅能存放一个 iota，本次施法结束时清除。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:read/local",
+      "anchor": "hexcasting:read/local",
+      "input": "",
+      "output": "any",
+      "text": "返回$(l:patterns/memory#hexcasting:write/local)$(thing)渡鸦之思/$中的 iota，没有则为 null。其他图案亦可以咒术自身为存储空间，并相互独立。这个随咒术消失的存储空间，就简称为记存。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:id_write",
+      "anchor": "homo:id_write",
+      "input": "num, any",
+      "output": "",
+      "text": "以 num 为编号，将 any 写入咒术自身；编号相同则替换。可写入多份，与$(l:patterns/memory#hexcasting:write/local)$(thing)渡鸦之思/$互不影响，本次施法结束时清除。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:id_read",
+      "anchor": "homo:id_read",
+      "input": "num",
+      "output": "any",
+      "text": "返回咒术自身中编号为 num 的 iota，没有则为 null。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:data_add",
+      "anchor": "homo:data_add",
+      "input": "",
+      "output": "",
+      "text": "将咒术自身的计数加一。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:data_sub",
+      "anchor": "homo:data_sub",
+      "input": "",
+      "output": "",
+      "text": "将咒术自身的计数减一，可以减至负数。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:data_get",
+      "anchor": "homo:data_get",
+      "input": "",
+      "output": "num",
+      "text": "返回咒术自身的计数。计数起初为 0，本次施法结束时清除。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:data_set",
+      "anchor": "homo:data_set",
+      "input": "num",
+      "output": "",
+      "text": "将咒术自身的计数设为 num。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:akashic/write",
+      "anchor": "hexcasting:akashic/write",
+      "input": "vec, pattern, any",
+      "output": "",
+      "text": "类似于键值，以某个笔顺的图案 iota 为键，any 为值，将 any 写入坐标处的阿卡夏记录所连的图书馆，与图案对应。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcasting:akashic/read",
+      "anchor": "hexcasting:akashic/read",
+      "input": "vec, pattern",
+      "output": "any",
+      "text": "从坐标处的阿卡夏记录所连的图书馆中，返回图案对应的 iota，没有则为 null。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcellular:create_property",
+      "anchor": "hexcellular:create_property",
+      "input": "",
+      "output": "property",
+      "text": "构筑一个质性并返回，初始内容为 null。质性存于世界之中，复制所得仍为同一个质性，改写一处，处处随之改变。丢失后无法找回。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcellular:observe_property",
+      "anchor": "hexcellular:observe_property",
+      "input": "property",
+      "output": "any",
+      "text": "返回质性当前的内容。$(br2)质性也可直接运行，等同于运行其中的图案或图案列表。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "hexcellular:set_property",
+      "anchor": "hexcellular:set_property",
+      "input": "property, any",
+      "output": "",
+      "text": "将质性的内容替换为 any。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:let_in",
+      "anchor": "homo:let_in",
+      "input": "any, num | str",
+      "output": "",
+      "text": "将 any 写入世界，以数或字符串为编号，替换原有内容；若为 null，则移除该编号。数与同值的字符串为同一编号。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:let_read",
+      "anchor": "homo:let_read",
+      "input": "num | str, num",
+      "output": "num | null",
+      "text": "限制世界中指定编号的读取次数，返回剩余次数，编号不存在则为 null。若原本不限，则设为 num 次；若已有限制，则增加 num 次，num 可为负数。次数用尽则移除该编号。"
+    },
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:let_out",
+      "anchor": "homo:let_out",
+      "input": "num | str",
+      "output": "any",
+      "text": "返回世界中编号对应的 iota，没有则为 null。若读取次数有限，则每次读取减少一次，用尽后移除。"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "advancement": "hexcasting:enlightenment",
+  "secret": true,
+  "name": "全视",
+  "icon": "minecraft:heart_of_the_sea",
+  "category": "patchouli:patterns/great_spells",
+  "sortnum": 2,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "patchouli:pattern",
+      "op_id": "homo:eye_of_providence",
+      "anchor": "homo:eye_of_providence",
+      "input": "str",
+      "output": "",
+      "text": "令本次施法在指定维度施放，不限位置，消耗 100,000 点媒质，并将施法者的生命值设为 0.01。"
+    }
+  ]
+}

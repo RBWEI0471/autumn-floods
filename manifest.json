@@ -1,4 +1,10 @@
 {
+  "manifestType": "minecraftModpack",
+  "manifestVersion": 1,
+  "name": "autumn floods",
+  "version": "1.12.1",
+  "author": "爰何云",
+  "overrides": "overrides",
   "minecraft": {
     "version": "1.20.1",
     "modLoaders": [
@@ -6,309 +12,296 @@
         "id": "forge-47.4.10",
         "primary": true
       }
-    ],
-    "recommendedRam": 7168
+    ]
   },
-  "manifestType": "minecraftModpack",
-  "manifestVersion": 1,
-  "name": "autumn floods",
-  "version": "1.7.10",
-  "author": "爰何云",
   "files": [
     {
       "projectID": 961802,
       "fileID": 7124702,
+      "fileName": "scholar-1.20.1-1.1.9-forge.jar",
+      "url": "https://edge.forgecdn.net/files/7124/702/scholar-1.20.1-1.1.9-forge.jar",
       "required": true,
-      "isLocked": false
-    },
-    {
-      "projectID": 918052,
-      "fileID": 4775791,
-      "required": true,
-      "isLocked": false
+      "addonQueried": false
     },
     {
       "projectID": 569849,
-      "fileID": 7250896,
+      "fileID": 8744394,
+      "fileName": "hexcasting-forge-1.20.1-0.11.4.jar",
+      "url": "https://edge.forgecdn.net/files/8744/394/hexcasting-forge-1.20.1-0.11.4.jar",
       "required": true,
-      "isLocked": false
+      "addonQueried": false
     },
     {
       "projectID": 238222,
       "fileID": 6600311,
+      "fileName": "jei-1.20.1-forge-15.20.0.112.jar",
+      "url": "https://edge.forgecdn.net/files/6600/311/jei-1.20.1-forge-15.20.0.112.jar",
       "required": true,
-      "isLocked": false
+      "addonQueried": false
     },
     {
       "projectID": 570630,
       "fileID": 7551186,
+      "fileName": "lootjs-forge-1.20.1-2.13.1.jar",
+      "url": "https://edge.forgecdn.net/files/7551/186/lootjs-forge-1.20.1-2.13.1.jar",
       "required": true,
-      "isLocked": false
+      "addonQueried": false
     },
     {
       "projectID": 399558,
       "fileID": 4684054,
+      "fileName": "constructionwand-1.20.1-2.11.jar",
+      "url": "https://edge.forgecdn.net/files/4684/54/constructionwand-1.20.1-2.11.jar",
       "required": true,
-      "isLocked": false
-    },
-    {
-      "projectID": 531761,
-      "fileID": 7420617,
-      "required": true,
-      "isLocked": false
+      "addonQueried": false
     },
     {
       "projectID": 306770,
       "fileID": 6164575,
+      "fileName": "Patchouli-1.20.1-84.1-FORGE.jar",
+      "url": "https://edge.forgecdn.net/files/6164/575/Patchouli-1.20.1-84.1-FORGE.jar",
       "required": true,
-      "isLocked": false
+      "addonQueried": false
     },
     {
       "projectID": 1292445,
-      "fileID": 7466585,
+      "fileID": 8509063,
+      "fileName": "caduceus-forge-0.3.0+1.20.1.jar",
+      "url": "https://edge.forgecdn.net/files/8509/63/caduceus-forge-0.3.0%2b1.20.1.jar",
       "required": true,
-      "isLocked": false
+      "addonQueried": false
     },
     {
       "projectID": 32274,
       "fileID": 5789363,
+      "fileName": "journeymap-1.20.1-5.10.3-forge.jar",
+      "url": "https://edge.forgecdn.net/files/5789/363/journeymap-1.20.1-5.10.3-forge.jar",
       "required": true,
-      "isLocked": false
-    },
-    {
-      "projectID": 238659,
-      "fileID": 6667866,
-      "required": true,
-      "isLocked": false
+      "addonQueried": false
     },
     {
       "projectID": 1173074,
-      "fileID": 7617613,
+      "fileID": 9207587,
+      "fileName": "HexOverpowered-forge-1.20.1-0.12.3.jar",
+      "url": "https://edge.forgecdn.net/files/9207/587/HexOverpowered-forge-1.20.1-0.12.3.jar",
       "required": true,
-      "isLocked": false
+      "addonQueried": false
     },
     {
       "projectID": 351264,
       "fileID": 7291067,
+      "fileName": "kotlinforforge-4.12.0-all.jar",
+      "url": "https://edge.forgecdn.net/files/7291/67/kotlinforforge-4.12.0-all.jar",
       "required": true,
-      "isLocked": false
-    },
-    {
-      "projectID": 1184318,
-      "fileID": 7511299,
-      "required": true,
-      "isLocked": false
-    },
-    {
-      "projectID": 243121,
-      "fileID": 6427817,
-      "required": true,
-      "isLocked": false
+      "addonQueried": false
     },
     {
       "projectID": 324717,
       "fileID": 6855440,
+      "fileName": "Jade-1.20.1-Forge-11.13.2.jar",
+      "url": "https://edge.forgecdn.net/files/6855/440/Jade-1.20.1-Forge-11.13.2.jar",
       "required": true,
-      "isLocked": false
+      "addonQueried": false
     },
     {
       "projectID": 1375689,
       "fileID": 7364314,
+      "fileName": "JEI Copy Recipe Json-1.1.2-fix.jar",
+      "url": "https://edge.forgecdn.net/files/7364/314/JEI%20Copy%20Recipe%20Json-1.1.2-fix.jar",
       "required": true,
-      "isLocked": false
+      "addonQueried": false
     },
     {
       "projectID": 597824,
       "fileID": 5687007,
+      "fileName": "paucal-0.6.0+1.20.1-forge.jar",
+      "url": "https://edge.forgecdn.net/files/5687/7/paucal-0.6.0%2b1.20.1-forge.jar",
       "required": true,
-      "isLocked": false
+      "addonQueried": false
     },
     {
       "projectID": 824725,
       "fileID": 7168104,
+      "fileName": "hexal-forge-1.20.1-0.3.1.jar",
+      "url": "https://edge.forgecdn.net/files/7168/104/hexal-forge-1.20.1-0.3.1.jar",
       "required": true,
-      "isLocked": false
+      "addonQueried": false
     },
     {
       "projectID": 404465,
       "fileID": 7296748,
+      "fileName": "ftb-library-forge-2001.2.12.jar",
+      "url": "https://edge.forgecdn.net/files/7296/748/ftb-library-forge-2001.2.12.jar",
       "required": true,
-      "isLocked": false
-    },
-    {
-      "projectID": 344787,
-      "fileID": 5465675,
-      "required": true,
-      "isLocked": false
-    },
-    {
-      "projectID": 301051,
-      "fileID": 5070502,
-      "required": true,
-      "isLocked": false
+      "addonQueried": false
     },
     {
       "projectID": 250702,
       "fileID": 7411324,
+      "fileName": "jecharacters-1.20.1-forge-4.6.3.jar",
+      "url": "https://edge.forgecdn.net/files/7411/324/jecharacters-1.20.1-forge-4.6.3.jar",
       "required": true,
-      "isLocked": false
+      "addonQueried": false
     },
     {
       "projectID": 982671,
       "fileID": 6707703,
+      "fileName": "great_scrollable_tooltips-15.5.0+forge.jar",
+      "url": "https://edge.forgecdn.net/files/6707/703/great_scrollable_tooltips-15.5.0%2bforge.jar",
       "required": true,
-      "isLocked": false
+      "addonQueried": false
     },
     {
       "projectID": 416294,
       "fileID": 6186971,
+      "fileName": "rhino-forge-2001.2.3-build.10.jar",
+      "url": "https://edge.forgecdn.net/files/6186/971/rhino-forge-2001.2.3-build.10.jar",
       "required": true,
-      "isLocked": false
-    },
-    {
-      "projectID": 1387372,
-      "fileID": 7484433,
-      "required": true,
-      "isLocked": false
+      "addonQueried": false
     },
     {
       "projectID": 971167,
       "fileID": 6556850,
+      "fileName": "inline-forge-1.20.1-1.2.2.jar",
+      "url": "https://edge.forgecdn.net/files/6556/850/inline-forge-1.20.1-1.2.2.jar",
       "required": true,
-      "isLocked": false
-    },
-    {
-      "projectID": 1016340,
-      "fileID": 7196743,
-      "required": true,
-      "isLocked": false
+      "addonQueried": false
     },
     {
       "projectID": 666198,
       "fileID": 6542592,
+      "fileName": "morejs-forge-1.20.1-0.10.1.jar",
+      "url": "https://edge.forgecdn.net/files/6542/592/morejs-forge-1.20.1-0.10.1.jar",
       "required": true,
-      "isLocked": false
+      "addonQueried": false
     },
     {
       "projectID": 824728,
-      "fileID": 7027592,
+      "fileID": 8256480,
+      "fileName": "moreiotas-forge-1.20.1-0.1.2.jar",
+      "url": "https://edge.forgecdn.net/files/8256/480/moreiotas-forge-1.20.1-0.1.2.jar",
       "required": true,
-      "isLocked": false
+      "addonQueried": false
     },
     {
       "projectID": 1148731,
-      "fileID": 7566674,
+      "fileID": 9666259,
+      "fileName": "hexParse-forge-1.20.1-1.12.1.1.jar",
+      "url": "https://edge.forgecdn.net/files/9666/259/hexParse-forge-1.20.1-1.12.1.1.jar",
       "required": true,
-      "isLocked": false
+      "addonQueried": false
     },
     {
       "projectID": 238086,
       "fileID": 5853326,
+      "fileName": "kubejs-forge-2001.6.5-build.16.jar",
+      "url": "https://edge.forgecdn.net/files/5853/326/kubejs-forge-2001.6.5-build.16.jar",
       "required": true,
-      "isLocked": false
-    },
-    {
-      "projectID": 245755,
-      "fileID": 7643653,
-      "required": true,
-      "isLocked": false
+      "addonQueried": false
     },
     {
       "projectID": 388172,
       "fileID": 7553267,
+      "fileName": "geckolib-forge-1.20.1-4.8.3.jar",
+      "url": "https://edge.forgecdn.net/files/7553/267/geckolib-forge-1.20.1-4.8.3.jar",
       "required": true,
-      "isLocked": false
+      "addonQueried": false
     },
     {
       "projectID": 419699,
       "fileID": 5137938,
+      "fileName": "architectury-9.2.14-forge.jar",
+      "url": "https://edge.forgecdn.net/files/5137/938/architectury-9.2.14-forge.jar",
       "required": true,
-      "isLocked": false
+      "addonQueried": false
     },
     {
       "projectID": 1239463,
       "fileID": 7012296,
+      "fileName": "ioticblocks-forge-1.0.2+1.20.1.jar",
+      "url": "https://edge.forgecdn.net/files/7012/296/ioticblocks-forge-1.0.2%2b1.20.1.jar",
       "required": true,
-      "isLocked": false
+      "addonQueried": false
     },
     {
       "projectID": 585406,
       "fileID": 5227399,
+      "fileName": "probejs-6.0.1-forge.jar",
+      "url": "https://edge.forgecdn.net/files/5227/399/probejs-6.0.1-forge.jar",
       "required": true,
-      "isLocked": false
+      "addonQueried": false
     },
     {
       "projectID": 564896,
       "fileID": 7573043,
+      "fileName": "biggerstacks-1.20.1-2026.02.04-all.jar",
+      "url": "https://edge.forgecdn.net/files/7573/43/biggerstacks-1.20.1-2026.02.04-all.jar",
       "required": true,
-      "isLocked": false
+      "addonQueried": false
     },
     {
       "projectID": 348521,
       "fileID": 5729105,
+      "fileName": "cloth-config-11.1.136-forge.jar",
+      "url": "https://edge.forgecdn.net/files/5729/105/cloth-config-11.1.136-forge.jar",
       "required": true,
-      "isLocked": false
+      "addonQueried": false
     },
     {
       "projectID": 594387,
       "fileID": 6302185,
+      "fileName": "kubejsadditions-forge-4.3.4.jar",
+      "url": "https://edge.forgecdn.net/files/6302/185/kubejsadditions-forge-4.3.4.jar",
       "required": true,
-      "isLocked": false
-    },
-    {
-      "projectID": 968868,
-      "fileID": 7335229,
-      "required": true,
-      "isLocked": false
+      "addonQueried": false
     },
     {
       "projectID": 60089,
       "fileID": 5338457,
+      "fileName": "MouseTweaks-forge-mc1.20.1-2.25.1.jar",
+      "url": "https://edge.forgecdn.net/files/5338/457/MouseTweaks-forge-mc1.20.1-2.25.1.jar",
       "required": true,
-      "isLocked": false
-    },
-    {
-      "projectID": 402924,
-      "fileID": 6832591,
-      "required": true,
-      "isLocked": false
+      "addonQueried": false
     },
     {
       "projectID": 1192840,
-      "fileID": 7516637,
+      "fileID": 8947799,
+      "fileName": "hexFlow-forge-1.20.1-0.7.0.jar",
+      "url": "https://edge.forgecdn.net/files/8947/799/hexFlow-forge-1.20.1-0.7.0.jar",
       "required": true,
-      "isLocked": false
-    },
-    {
-      "projectID": 454372,
-      "fileID": 7521769,
-      "required": true,
-      "isLocked": false
+      "addonQueried": false
     },
     {
       "projectID": 386134,
       "fileID": 6899418,
+      "fileName": "ftb-ultimine-forge-2001.1.7.jar",
+      "url": "https://edge.forgecdn.net/files/6899/418/ftb-ultimine-forge-2001.1.7.jar",
       "required": true,
-      "isLocked": false
-    },
-    {
-      "projectID": 438332,
-      "fileID": 4715408,
-      "required": true,
-      "isLocked": false
+      "addonQueried": false
     },
     {
       "projectID": 354522,
       "fileID": 4691510,
+      "fileName": "quickstack-1.20.1-1.jar",
+      "url": "https://edge.forgecdn.net/files/4691/510/quickstack-1.20.1-1.jar",
       "required": true,
-      "isLocked": false
+      "addonQueried": false
     },
     {
       "projectID": 308989,
       "fileID": 5281700,
+      "fileName": "caelus-forge-3.2.0+1.20.1.jar",
+      "url": "https://edge.forgecdn.net/files/5281/700/caelus-forge-3.2.0%2b1.20.1.jar",
       "required": true,
-      "isLocked": false
+      "addonQueried": false
+    },
+    {
+      "projectID": 280510,
+      "fileID": 7612291,
+      "fileName": "AttributeFix-Forge-1.20.1-21.0.5.jar",
+      "url": "https://edge.forgecdn.net/files/7612/291/AttributeFix-Forge-1.20.1-21.0.5.jar",
+      "required": true,
+      "addonQueried": false
     }
-  ],
-  "overrides": "overrides"
+  ]
 }

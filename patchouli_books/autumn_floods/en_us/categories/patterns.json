@@ -1,0 +1,7 @@
+{
+  "secret": true,
+  "name": "图案",
+  "icon": "hexcasting:ancient_colorizer",
+  "description": "最初的铭文更早于金石，$(br)舞者的神形即是言说。$(br2)而当神形磨灭为分别，$(br)隐没的路只向行人敞开。",
+  "sortnum": 1
+}
