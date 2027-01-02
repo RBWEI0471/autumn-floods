@@ -16,6 +16,15 @@
 !/options.txt
 !/journeymap/
 !/秋水核心/
+!/hexdoc/
+
+# hexdoc 在线手册构建产物与缓存
+/hexdoc/.venv/
+/hexdoc/.generated/
+/hexdoc/.cache/
+/hexdoc/_site/
+/hexdoc/src/hexdoc_autumn_floods/_export/
+/hexdoc/**/__pycache__/
 
 # 第三方模组靠 manifest.json 下载
 /mods/*

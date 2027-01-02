@@ -1,0 +1,36 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "hexdoc-autumn-floods"
+version = "1.12.1"
+description = "hexdoc web book builder for the Autumn Floods (秋水) Hex Casting modpack"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "hexdoc-hexcasting==0.11.4.1.0",
+    "hexdoc-hexal==0.3.1.1.0",
+    "hexdoc-moreiotas==0.1.2.1.0",
+    "hexdoc-hexflow==0.7.0.1.0.1",
+    "hexdoc-caduceus==0.3.0.1.20.1.1.0",
+    "hexdoc-hexparse==1.12.1.1.1.1",
+    "hexdoc-hexcellular==1.0.3.1.0.0",
+    "hexdoc-hexoverpowered==0.12.3.1.1",
+    "hexdoc-ioticblocks==1.0.2.1.20.1.1.1",
+]
+
+[project.entry-points.hexdoc]
+autumn_floods = "hexdoc_autumn_floods:AutumnFloodsPlugin"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/hexdoc_autumn_floods"]
+
+[tool.uv]
+prerelease = "allow"
+# Some older 1.20.1 addon plugins pin `hexdoc-hexcasting~=0.11.2.1.0` (PEP 440
+# compatible release excludes 0.11.4.1.0), while newer ones require 0.11.4.1.0.
+# All 1.20.1 plugins are runtime-compatible with hexdoc-hexcasting 0.11.4.1.0.
+override-dependencies = [
+    "hexdoc-hexcasting==0.11.4.1.0",
+    "hexdoc-moreiotas==0.1.2.1.0",
+]

@@ -1,0 +1,98 @@
+name: Build and Deploy Web Book (hexdoc)
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "patchouli_books/**"
+      - "kubejs/**"
+      - "resourcepacks/**"
+      - "manifest.json"
+      - "秋水核心/src/main/java/com/yhy/autumnfloods/hex/**"
+      - "秋水核心/src/main/resources/assets/**"
+      - "hexdoc/**"
+      - ".github/workflows/hexdoc.yml"
+  pull_request:
+    paths:
+      - "patchouli_books/**"
+      - "kubejs/**"
+      - "resourcepacks/**"
+      - "manifest.json"
+      - "秋水核心/src/main/java/com/yhy/autumnfloods/hex/**"
+      - "秋水核心/src/main/resources/assets/**"
+      - "hexdoc/**"
+      - ".github/workflows/hexdoc.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      pages_enabled: ${{ steps.pages.outcome == 'success' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+          enable-cache: true
+          cache-dependency-glob: "hexdoc/pyproject.toml"
+
+      - name: Setup GitHub Pages
+        id: pages
+        if: github.event_name != 'pull_request'
+        continue-on-error: true
+        uses: actions/configure-pages@v5
+
+      - name: Install headless OpenGL dependencies
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends xvfb libgl1-mesa-dri libegl1
+
+      - name: Install hexdoc dependencies
+        working-directory: hexdoc
+        run: uv sync --python 3.12
+
+      - name: Prepare Autumn Floods resources
+        working-directory: hexdoc
+        run: uv run python prepare.py
+
+      - name: Build web book
+        working-directory: hexdoc
+        env:
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_SHA: ${{ github.sha }}
+          GITHUB_PAGES_URL: ${{ steps.pages.outputs.base_url || format('https://{0}.github.io/{1}', github.repository_owner, github.event.repository.name) }}
+        run: |
+          xvfb-run -a uv run hexdoc build --branch "${{ github.ref_name }}"
+          uv run hexdoc merge
+
+      - name: Upload Pages artifact
+        if: github.event_name != 'pull_request' && steps.pages.outcome == 'success'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: hexdoc/_site/dst/docs
+
+  deploy:
+    if: github.event_name != 'pull_request' && needs.build.outputs.pages_enabled == 'true'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

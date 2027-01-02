@@ -1,0 +1,46 @@
+modid = "autumn_floods"
+book = "patchouli:autumn_floods"
+default_lang = "zh_cn"
+default_branch = "main"
+
+resource_dirs = [
+    ".generated",
+    { modid="hexcasting" },
+    { modid="hexal" },
+    { modid="moreiotas" },
+    { modid="hexflow" },
+    { modid="caduceus" },
+    { modid="hexparse" },
+    { modid="hexcellular" },
+    { modid="hexoverpowered" },
+    { modid="ioticblocks" },
+    { modid="minecraft" },
+    { modid="hexdoc" },
+]
+
+[template]
+icon = "../kubejs/assets/kubejs/textures/item/autumn_floods_book.png"
+include = [
+    "autumn_floods",
+    "hexcasting",
+    "hexdoc",
+]
+
+[template.args]
+mod_name = "秋水（Autumn Floods）"
+author = "爰何云"
+show_landing_text = true
+
+[extra.hexcasting]
+allow_duplicates = true
+
+[[extra.hexcasting.pattern_stubs]]
+type = "json"
+path = ".generated/patterns-homo.json"
+
+[textures]
+strict = false
+missing = [
+    "scholar:textures/item/white_writable_book.png",
+    "hexal:slipway",
+]
