@@ -37,6 +37,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      pages_enabled: ${{ steps.pages.outcome == 'success' }}
     steps:
       - uses: actions/checkout@v4
 
@@ -53,7 +55,11 @@ jobs:
       - name: Setup GitHub Pages
         id: pages
         if: github.event_name != 'pull_request'
+        continue-on-error: true
         uses: actions/configure-pages@v5
+
+      - name: Install headless OpenGL dependencies
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends xvfb libgl1-mesa-dri libegl1
 
       - name: Install hexdoc dependencies
         working-directory: hexdoc
@@ -70,17 +76,17 @@ jobs:
           GITHUB_SHA: ${{ github.sha }}
           GITHUB_PAGES_URL: ${{ steps.pages.outputs.base_url || format('https://{0}.github.io/{1}', github.repository_owner, github.event.repository.name) }}
         run: |
-          uv run hexdoc build --branch "${{ github.ref_name }}"
+          xvfb-run -a uv run hexdoc build --branch "${{ github.ref_name }}"
           uv run hexdoc merge
 
       - name: Upload Pages artifact
-        if: github.event_name != 'pull_request'
+        if: github.event_name != 'pull_request' && steps.pages.outcome == 'success'
         uses: actions/upload-pages-artifact@v3
         with:
           path: hexdoc/_site/dst/docs
 
   deploy:
-    if: github.event_name != 'pull_request'
+    if: github.event_name != 'pull_request' && needs.build.outputs.pages_enabled == 'true'
     needs: build
     runs-on: ubuntu-latest
     environment:
